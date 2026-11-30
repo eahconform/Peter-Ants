@@ -1390,16 +1390,386 @@ document.addEventListener("keydown", event => {
 
 $("year").textContent = new Date().getFullYear();
 
+
+/* ========== OPTIMISATION IPHONE / ANDROID ========== */
+
+/* Compatibilité avec les anciennes versions de Safari */
+
+if (!Element.prototype.replaceChildren) {
+  Element.prototype.replaceChildren = function() {
+    while (this.firstChild) {
+      this.removeChild(this.firstChild);
+    }
+
+    for (var i = 0; i < arguments.length; i++) {
+      this.appendChild(arguments[i]);
+    }
+  };
+}
+
+/* Identification des images Google Drive */
+
+function paDriveId(value) {
+  var url = String(value || "").trim();
+
+  var match = url.match(
+    /drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/
+  );
+
+  if (!match) {
+    match = url.match(/[?&]id=([A-Za-z0-9_-]+)/);
+  }
+
+  return match ? match[1] : "";
+}
+
+/* Nouveau chargement optimisé des images */
+
+paImageUrl = function(value) {
+  var url = String(value || "").trim();
+
+  if (!url) return "";
+
+  var id = paDriveId(url);
+
+  if (id) {
+    return "https://lh3.googleusercontent.com/d/" +
+      encodeURIComponent(id) + "=w900";
+  }
+
+  return url;
+};
+
+/* Chargement avec solutions de secours */
+
+function paChargerImage(img, value, largeur, eager) {
+
+  var id = paDriveId(value);
+  var sources = [];
+
+  largeur = largeur || 900;
+
+  if (id) {
+
+    sources.push(
+      "https://lh3.googleusercontent.com/d/" +
+      encodeURIComponent(id) + "=w" + largeur
+    );
+
+    sources.push(
+      "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(id) + "&sz=w" + largeur
+    );
+
+  } else if (value) {
+    sources.push(paImageUrl(value));
+  }
+
+  var tentative = 0;
+
+  img.setAttribute("decoding", "async");
+  img.setAttribute("loading", eager ? "eager" : "lazy");
+  img.setAttribute("referrerpolicy", "no-referrer");
+
+  img.onerror = function() {
+
+    tentative++;
+
+    if (tentative < sources.length) {
+      img.src = sources[tentative];
+    } else {
+
+      img.onerror = null;
+
+      img.removeAttribute("src");
+      img.alt = "Photo temporairement indisponible";
+
+    }
+  };
+
+  if (sources.length) {
+    img.src = sources[0];
+  } else {
+    img.removeAttribute("src");
+    img.alt = "Photo non disponible";
+  }
+}
+
+/* Galerie optimisée pour téléphone et ordinateur */
+
+paAfficherCreations = function() {
+
+  var gallery = $("paGallery");
+
+  gallery.innerHTML = "";
+
+  if (!PA.creations.length) {
+    gallery.textContent =
+      "Aucune création active actuellement.";
+    return;
+  }
+
+  var fragment = document.createDocumentFragment();
+
+  PA.creations.forEach(function(item, index) {
+
+    var card = document.createElement("article");
+    card.className = "art-card";
+    card.tabIndex = 0;
+
+    card.setAttribute("role", "button");
+
+    card.setAttribute(
+      "aria-label",
+      "Découvrir " + (item.title || "l'œuvre")
+    );
+
+    var imageBox = document.createElement("div");
+    imageBox.className = "art-image";
+
+    var img = document.createElement("img");
+
+    img.alt = item.title || "Œuvre Peter Ants";
+
+    paChargerImage(
+      img,
+      item.image,
+      900,
+      index < 2
+    );
+
+    var number = document.createElement("span");
+    number.className = "art-number";
+
+    number.textContent = item.number ||
+      "ŒUVRE " + String(index + 1).padStart(2, "0");
+
+    imageBox.appendChild(img);
+    imageBox.appendChild(number);
+
+    var info = document.createElement("div");
+    info.className = "art-info";
+
+    var title = document.createElement("h3");
+    title.textContent = item.title || "";
+
+    var subtitle = document.createElement("div");
+    subtitle.className = "art-subtitle";
+    subtitle.textContent = item.subtitle || "";
+
+    var price = document.createElement("div");
+    price.className = "price";
+    price.textContent = item.price || "";
+
+    var discover = document.createElement("div");
+    discover.className = "discover";
+    discover.textContent = "Découvrir l'œuvre";
+
+    info.appendChild(title);
+    info.appendChild(subtitle);
+    info.appendChild(price);
+    info.appendChild(discover);
+
+    card.appendChild(imageBox);
+    card.appendChild(info);
+
+    card.addEventListener("click", function() {
+      paOuvrirOeuvre(item.id);
+    });
+
+    card.addEventListener("keydown", function(event) {
+
+      if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+        paOuvrirOeuvre(item.id);
+
+      }
+
+    });
+
+    fragment.appendChild(card);
+
+  });
+
+  gallery.appendChild(fragment);
+
+};
+
+/* Optimisation des photos dans les fiches œuvres */
+
+var paAncienneOuverture = paOuvrirOeuvre;
+
+paOuvrirOeuvre = function(id) {
+
+  paAncienneOuverture(id);
+
+  var item = PA.byId[id];
+
+  if (item && !paVideoUrl(item.video)) {
+
+    paChargerImage(
+      $("modalImage"),
+      item.image,
+      1600,
+      true
+    );
+
+  }
+
+};
+
+/* Connexion Google Sheets avec nouvelle tentative */
+
+paChargerDonnees = function(tentative) {
+
+  tentative = typeof tentative === "number"
+    ? tentative : 0;
+
+  var callbackName =
+    "PA_JSONP_" + Date.now() + "_" +
+    Math.floor(Math.random() * 100000);
+
+  var script = document.createElement("script");
+  var completed = false;
+
+  script.async = true;
+
+  var timeout = setTimeout(function() {
+    terminer(new Error("Délai dépassé"));
+  }, 25000);
+
+  function terminer(error) {
+
+    if (completed) return;
+
+    completed = true;
+
+    clearTimeout(timeout);
+
+    if (script.parentNode) {
+      script.parentNode.removeChild(script);
+    }
+
+    window[callbackName] = function() {};
+
+    setTimeout(function() {
+      delete window[callbackName];
+    }, 60000);
+
+    if (error) {
+
+      console.error("Peter Ants :", error);
+
+      if (tentative < 1) {
+
+        setTimeout(function() {
+          paChargerDonnees(tentative + 1);
+        }, 1000);
+
+      } else {
+
+        var gallery = $("paGallery");
+
+        gallery.innerHTML = "";
+
+        var message = document.createElement("p");
+
+        message.textContent =
+          "Connexion indisponible. Veuillez réessayer.";
+
+        var button = document.createElement("button");
+
+        button.className = "gold-button";
+        button.textContent = "Recharger les œuvres";
+
+        button.onclick = function() {
+
+          gallery.textContent =
+            "Chargement des créations...";
+
+          paChargerDonnees(0);
+
+        };
+
+        gallery.appendChild(message);
+        gallery.appendChild(button);
+
+      }
+    }
+  }
+
+  window[callbackName] = function(data) {
+
+    if (completed) return;
+
+    if (!data || data.success !== true ||
+        !Array.isArray(data.creations)) {
+
+      terminer(new Error("Réponse API invalide"));
+      return;
+
+    }
+
+    try {
+
+      PA.creations = data.creations;
+
+      PA.byId = {};
+
+      PA.creations.forEach(function(item) {
+        PA.byId[item.id] = item;
+      });
+
+      paAfficherCreations();
+
+      PA.loaded = true;
+
+      try {
+        paAppliquerConfiguration(data);
+      } catch (error) {
+        console.warn("Configuration :", error);
+      }
+
+      terminer();
+
+    } catch (error) {
+      terminer(error);
+    }
+
+  };
+
+  script.onerror = function() {
+    terminer(new Error("Connexion API impossible"));
+  };
+
+  script.src = PA_API_URL +
+    "?callback=" + encodeURIComponent(callbackName) +
+    "&t=" + Date.now();
+
+  document.head.appendChild(script);
+
+};
+
 /* ================= DEMARRAGE ================= */
 
 if (document.readyState === "loading") {
+
   document.addEventListener(
-    "DOMContentLoaded", paChargerDonnees
+    "DOMContentLoaded",
+    function() {
+      paChargerDonnees(0);
+    }
   );
+
 } else {
-  paChargerDonnees();
+
+  paChargerDonnees(0);
+
 }
+
 </script>
+
 
 </body>
 </html>
