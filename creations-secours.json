@@ -1,0 +1,290 @@
+{
+  "success": true,
+  "updatedAt": "2026-11-30T20:16:09.280Z",
+  "creations": [
+    {
+      "id": "naissance",
+      "ordre": 1,
+      "number": "ŒUVRE 01",
+      "title": "La Naissance",
+      "subtitle": "Le commencement",
+      "price": "",
+      "image": "naissance.jpg",
+      "video": "",
+      "story": "Une fourmi émerge de son cocon et découvre pour la première fois le monde qui l'entoure. La scène représente cet instant fragile où quelque chose de nouveau apparaît, encore vulnérable mais déjà prêt à évoluer.",
+      "parallel": "La naissance ne représente pas uniquement l'arrivée au monde. Elle évoque également le début d'une idée, d'un projet, d'une entreprise ou d'une nouvelle étape dans une vie. Toutes les grandes réalisations commencent par quelque chose de petit et de fragile.",
+      "message": "Chaque commencement possède un potentiel immense. Il faut parfois protéger, nourrir et laisser grandir une idée avant qu'elle puisse révéler toute sa force."
+    },
+    {
+      "id": "tank",
+      "ordre": 2,
+      "number": "ŒUVRE 02",
+      "title": "Le Tank",
+      "subtitle": "La force du collectif",
+      "price": "",
+      "image": "tank.jpg",
+      "video": "https://www.youtube-nocookie.com/embed/Dj1sy4topLk",
+      "story": "Plusieurs fourmis avancent ensemble dans un environnement hostile. Leur organisation et leur puissance collective les transforment symboliquement en une véritable unité capable d'affronter les ennemis.",
+      "parallel": "Dans la vie humaine, les grandes réalisations reposent rarement sur une personne seule. Une entreprise, une équipe, une famille ou un groupe progresse lorsque chacun apporte une partie de sa force au collectif.",
+      "message": "Individuellement petite, la fourmi devient redoutablement puissante lorsqu'elle agit avec les autres. L'union, l'organisation et la détermination permettent de franchir des obstacles qui semblaient impossibles."
+    },
+    {
+      "id": "guide",
+      "ordre": 3,
+      "number": "ŒUVRE 03",
+      "title": "La Fourmi Guide",
+      "subtitle": "Éclairer le chemin",
+      "price": "",
+      "image": "guide.jpg",
+      "video": "",
+      "story": "Une fourmi traverse l'obscurité en transportant une lanterne. Autour d'elle, le chemin reste inconnu. La lumière qu'elle porte devient son seul repère et lui permet d'avancer.",
+      "parallel": "Dans notre vie, certaines personnes deviennent des guides : un parent, un professeur, un entraîneur, un ami ou un mentor. Ils ne parcourent pas nécessairement le chemin à notre place, mais ils nous permettent de mieux voir la direction à prendre.",
+      "message": "Être un guide ne signifie pas connaître toutes les réponses. Cela signifie parfois simplement apporter suffisamment de lumière pour permettre à quelqu'un de continuer à avancer."
+    },
+    {
+      "id": "serveuse",
+      "ordre": 4,
+      "number": "ŒUVRE 04",
+      "title": "Fourmizenbouteille",
+      "subtitle": "L'art du service",
+      "price": "",
+      "image": "serveuse.jpg",
+      "video": "https://www.youtube-nocookie.com/embed/lAeWiWQLU5w",
+      "story": "Dans l'atmosphère chaleureuse d'une cave ou d'un restaurant, une fourmi présente une bouteille de vin. L'insecte adopte ici un rôle profondément humain : accueillir, servir et participer à un moment de convivialité.",
+      "parallel": "Le service semble parfois être une succession de petits gestes. Pourtant, dans un restaurant, un hôtel ou un commerce, ces détails construisent l'expérience vécue par le client. Une attention peut transformer un instant ordinaire en souvenir.",
+      "message": "Cette création célèbre les métiers du service, l'attention portée aux autres et la valeur des petits détails. Le soin donné à une expérience peut être aussi important que le produit lui-même."
+    },
+    {
+      "id": "eclosion",
+      "ordre": 5,
+      "number": "ŒUVRE 05",
+      "title": "L'éclosion de la vie ",
+      "subtitle": "La reproduction",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1UpJHSwsiSu2Qw-PiHsuOjy8KibQrRr_s&sz=w1600",
+      "video": "https://www.youtube-nocookie.com/embed/8IgOIPNq-iY",
+      "story": "Deux fourmis réunies dans un instant nuptial, au cœur du cycle de la reproduction. La femelle s’apprête à devenir reine, tandis que le mâle, après l’accouplement, disparaîtra. Un acte éphémère qui participe à la continuité de la vie.",
+      "parallel": "L’union de ces deux individus est bien plus qu’un acte de plaisir. Elle est aussi l’expression du désir et de l’amour, et le merveilleux chemin par lequel la vie se transmet et se perpétue",
+      "message": "Dans la rencontre, il y a la promesse de la vie, dans cette action il n’y pas de place pour la guerre"
+    },
+    {
+      "id": "La Fourminute",
+      "ordre": 6,
+      "number": "ŒUVRE 06",
+      "title": "La fourminute",
+      "subtitle": "Le temps",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1FNDslnLZ2sKDXYMzJyvhdXwUqWq8XnpQ&sz=w1600",
+      "video": "",
+      "story": "La fourminute court, infatigable, mais son horloge lui rappelle qu’aucun instant ne revient. Elle travaille, elle s’affaire, et nous montre que chaque seconde compte",
+      "parallel": "La Fourminut fait partie de la  collection « les Fourmidables » par ailleurs elle est également  intégrée dans l’esprit artistique créé par Peter «  l’art fonctionnel ». À la fois sculpture et oeuvre utile, elle donne l’heure et permet de poser ou de présenter les montres de la famille!",
+      "message": "La Fourminute nous rappelle que le temps n’est pas un décor, c’est une matière de vie. Entre deux courses s’accorder un instant pour ceux qu’on aime vaut plus que n’importe quelle montre qu’on posséderait."
+    },
+    {
+      "id": "La Fourmignonne",
+      "ordre": 7,
+      "number": "ŒUVRE 07",
+      "title": "La Fourmignonne",
+      "subtitle": "La beauté",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1WjGeJlZ33jUUEgNzn7aUj_qHIQgFM_XW&sz=w1600",
+      "video": "",
+      "story": "La Fourmignonne met en scène une fourmi féminisée qui se pare, se regarde et s’accorde une attention personnelle, loin de la simple routine. Le miroir devient le symbole de cette pause, une parenthèse qui affirme l’importance de se regarder et de prendre soin de soi.",
+      "parallel": "La Fourmignonne nous chuchote de ne pas laisser le travail éteindre notre charme ni notre pouvoir de plaire. Un petit miroir, et hop, on se souvient de se choisir, ne serait-ce que le temps d’un regard",
+      "message": "La Fourmignonne sort du rôle traditionnel de la fourmi travailleuse. Elle ne transporte rien, ne construit rien, ne travaille pas : elle prend simplement du temps pour elle et cultive sa personnalité.\nÀ nous, en passant devant elle, de nous inspirer de sa légèreté et de nous rappeler qu’il est parfois bon de sortir du quotidien pour simplement profiter de soi-même."
+    },
+    {
+      "id": "La Fourmillardaire",
+      "ordre": 8,
+      "number": "ŒUVRE 08",
+      "title": "La Fourmillardaire",
+      "subtitle": "La richesse",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1TD_xPvh5ftquxDwA9yHlWLnsgHL3KBck&sz=w1600",
+      "video": "",
+      "story": " La fourmilliardaire est une fourmi au reflet doré et au corps de lingot. Elle incarne l’opulence, figée dans un éclat jaune brillant qui semble posé, plus détaché, comme une richesse qui n’a plus rien à prouver.",
+      "parallel": "Chez les humains, la richesse est souvent le fruit d’un parcours, d’une ambition et d’une réussite. Elle offre la liberté de choisir, de réaliser ses rêves et de profiter pleinement des plaisirs de la vie. Mais elle prend toute sa valeur lorsqu’elle s’accompagne de générosité et de partage.",
+      "message": "La richesse est un privilège, le bonheur est une richesse."
+    },
+    {
+      "id": "La Fourmillionaire",
+      "ordre": 9,
+      "number": "ŒUVRE 09",
+      "title": "La Fourmillionaire",
+      "subtitle": "La richesse",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1pjVyn76WPD8QAbZaVn19pd_Hli_IIDYE&sz=w1600",
+      "video": "",
+      "story": "La Fourmillionnaire est une fourmi aux reflets argentés, au corps métallique, qui occupe une place d’organisation du travail, juste en dessous de la reine, mais au-dessus des ouvrières",
+      "parallel": "La Fourmillionnaire symbolise l’énergie de celles qui avancent encore, pleines de responsabilité et de mouvement, au même titre qu’un entrepreneur qui se soucie de la rentabilité de son entreprise",
+      "message": "La réussite, c’est aussi la beauté de ce que l’on fait grandir et l’équilibre de vie que l’on cultive"
+    },
+    {
+      "id": "La Fourmi-hauteur",
+      "ordre": 10,
+      "number": "ŒUVRE 10",
+      "title": "La Fourmi-hauteur",
+      "subtitle": "La nature",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1VxqNWDdDeHqGQUY5EwZ9YAZ7dwE3SOFj&sz=w1600",
+      "video": "",
+      "story": "La Fourmi hauteur représente une fourmi en pleine ascension sur une brindille, au cœur de son environnement naturel. Dans son univers terreux, elle progresse avec détermination, explorant son territoire à la recherche de nourriture ou d’une nouvelle découverte. Une scène de vie miniature saisie dans toute sa dynamique",
+      "parallel": "comme la fourmi qui s’élève le long de sa brindille, nous avançons nous aussi, pas à pas, à travers les étapes de la vie, avec la volonté de construire et de protéger ceux qui comptent",
+      "message": "Ce n’est pas seulement arriver au sommet qui compte, mais tout ce qu’on a accompli pour y parvenir."
+    },
+    {
+      "id": "La Fourmizomonde",
+      "ordre": 11,
+      "number": "ŒUVRE 11",
+      "title": "La Fourmizomonde",
+      "subtitle": "La Naissance",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1NpCMVUGOcK5_cvLo2hl7AuNbRwxNu370&sz=w1600",
+      "video": "",
+      "story": "Une fourmi noire posée sur son enveloppe nymphale, juste au moment de son éclosion, capturant l’instant précis où la vie sur terre commence",
+      "parallel": "vivre, ce n’est pas seulement avancer, mais apprendre à regarder derrière soi, à reconnaître ce qu’on a déjà traversé, avant de tracer la suite. Comme si le fait de se retourner un instant permettait de ralentir sans s’arrêter d’avancer",
+      "message": "grandir est une étape de la vie, mais rester jeune dans son cœur est un choix"
+    },
+    {
+      "id": "La Fourmiam",
+      "ordre": 12,
+      "number": "ŒUVRE 12",
+      "title": "La Fourmiam",
+      "subtitle": "Nourir ",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1ESHAx2FJtgthEDtQ8p2wZwkkKWs6yX2T&sz=w1600",
+      "video": "",
+      "story": "Deux fourmis en posture d’échange, s’adonnant à la trophallaxie, dans une version humanisée où leur geste évoque à la fois la solidarité animale et une tendresse presque humaine",
+      "parallel": "Deux figures en posture de partage, symbole d’un couple uni dans la responsabilité familiale, transmettant la vie, soutenant les siens, dans un geste de tendresse et de protection.",
+      "message": "la vraie richesse n’est pas ce que l’on possède, mais ce que l’on donne. Quoi de plus beau que d’offrir en cadeau ce à quoi on tiens le plus !"
+    },
+    {
+      "id": "La Fourmi de pain ",
+      "ordre": 13,
+      "number": "ŒUVRE 13",
+      "title": "La Fourmi de pain",
+      "subtitle": "Le travail",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1l40XykfvRH5ZyKhXgV3jg_RuJw843Hio&sz=w1600",
+      "video": "",
+      "story": "La fourmi de pain représente une fourmi noire et brillante qui transporte sur son dos un morceau de nourriture pour le ramener à la fourmilière et nourrir les autres.",
+      "parallel": "Comme cette fourmi qui rapporte de quoi nourrir la fourmilière, nous aussi, nous travaillons pour apporter à ceux qu’on aime de quoi grandir, vivre et s’épanouir.",
+      "message": "Rien n’est trop lourd lorsqu’on porte pour les autres"
+    },
+    {
+      "id": "L'Ouvriere ",
+      "ordre": 14,
+      "number": "ŒUVRE 14",
+      "title": "L'Ouvriere ",
+      "subtitle": "Le travail",
+      "price": "",
+      "image": "https://drive.google.com/thumbnail?id=1Xum6FEhE1ZkpbOVbfNdaIf4s7FQjTcOu&sz=w1600",
+      "video": "",
+      "story": "Une fourmi ouvrière, représentée en pleine marche, symbole du travail quotidien et de l’activité incessante qui font vivre la fourmilière",
+      "parallel": "Grâce à l’ouvrière, la fourmilière reste vivante et active sans arrêt. Chaque petite action contribue à la force du collectif.",
+      "message": "L’union fait la force"
+    }
+  ],
+  "accueil": {
+    "HERO_LABEL": {
+      "texte": "CRÉATIONS ARTISTIQUES",
+      "image": ""
+    },
+    "HERO_TITRE": {
+      "texte": "PETER ANTS",
+      "image": ""
+    },
+    "HERO_SOUS_TITRE": {
+      "texte": "L'ART EN MINUSCULE",
+      "image": ""
+    },
+    "HERO_DESCRIPTION": {
+      "texte": "Des fourmis sculptées et mises en scène dans des univers miniatures inspirés de notre quotidien. Chaque œuvre raconte une histoire et transforme l'univers des fourmis en miroir de la vie humaine.",
+      "image": ""
+    },
+    "HERO_IMAGE": {
+      "texte": "",
+      "image": "guide.jpg"
+    },
+    "COLLECTION_TITRE": {
+      "texte": "LES CRÉATIONS",
+      "image": ""
+    },
+    "COLLECTION_DESCRIPTION": {
+      "texte": "Entrez dans l'univers de Peter Ants. Cliquez sur une œuvre pour découvrir son histoire et le parallèle qu'elle établit avec notre propre vie.",
+      "image": ""
+    }
+  },
+  "apropos": {
+    "TITRE": {
+      "texte": "Des petites fourmis. De grandes histoires.",
+      "image": ""
+    },
+    "PARAGRAPHE_1": {
+      "texte": "Peter Ants détourne l'image de la fourmi pour raconter notre propre quotidien.",
+      "image": ""
+    },
+    "PARAGRAPHE_2": {
+      "texte": "Travail, naissance, entraide, ambition, orientation, service et vie collective deviennent des scènes artistiques miniatures.",
+      "image": ""
+    },
+    "PARAGRAPHE_3": {
+      "texte": "Dans chaque création, la fourmi prend une place habituellement réservée à l'être humain. Elle devient alors un personnage capable de raconter une histoire universelle.",
+      "image": ""
+    },
+    "IMAGE": {
+      "texte": "",
+      "image": "tank.jpg"
+    },
+    "SUR_MESURE_TITRE": {
+      "texte": "Une création unique pour vous",
+      "image": ""
+    },
+    "SUR_MESURE_DESCRIPTION": {
+      "texte": "Une profession, un souvenir, une passion ou une histoire particulière ? Peter Ants imagine des scènes de fourmis personnalisées et crée une œuvre autour de votre univers.",
+      "image": ""
+    },
+    "SUR_MESURE_IMAGE": {
+      "texte": "",
+      "image": "naissance.jpg"
+    }
+  },
+  "parametres": {
+    "NOM_SITE": {
+      "texte": "PETER ANTS",
+      "image": ""
+    },
+    "SOUS_TITRE": {
+      "texte": "Créations de Fourmis",
+      "image": ""
+    },
+    "EMAIL_CONTACT": {
+      "texte": "lionel.cassis@free.fr",
+      "image": ""
+    },
+    "INSTAGRAM": {
+      "texte": "https://instagram.com/",
+      "image": ""
+    },
+    "FACEBOOK": {
+      "texte": "https://facebook.com/",
+      "image": ""
+    },
+    "GOOGLE": {
+      "texte": "https://google.com/",
+      "image": ""
+    },
+    "CONTACT_TITRE": {
+      "texte": "CONTACTER PETER ANTS",
+      "image": ""
+    },
+    "CONTACT_DESCRIPTION": {
+      "texte": "Pour l'achat d'une œuvre, une création personnalisée ou une demande d'information.",
+      "image": ""
+    },
+    "FOOTER_DESCRIPTION": {
+      "texte": "Des œuvres miniatures qui racontent de grandes histoires.",
+      "image": ""
+    }
+  }
+}
