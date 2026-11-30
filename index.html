@@ -1391,12 +1391,26 @@ document.addEventListener("keydown", event => {
 $("year").textContent = new Date().getFullYear();
 
 
-/* ========== OPTIMISATION IPHONE / ANDROID ========== */
+/* ==============================================
+   PETER ANTS V5
+   CHARGEMENT MULTIPLATEFORME
+   IPHONE / SAFARI / ANDROID / TABLETTE / PC
+   ============================================== */
 
-/* Compatibilité avec les anciennes versions de Safari */
+var PA_CACHE_KEY = "PETER_ANTS_COLLECTION_V5";
+var PA_SECOURS_URL = "./creations-secours.json";
+
+var paEnCours = false;
+var paLiveLoaded = false;
+
+/* ==============================================
+   COMPATIBILITE SAFARI
+   ============================================== */
 
 if (!Element.prototype.replaceChildren) {
+
   Element.prototype.replaceChildren = function() {
+
     while (this.firstChild) {
       this.removeChild(this.firstChild);
     }
@@ -1404,28 +1418,41 @@ if (!Element.prototype.replaceChildren) {
     for (var i = 0; i < arguments.length; i++) {
       this.appendChild(arguments[i]);
     }
+
   };
+
 }
 
-/* Identification des images Google Drive */
+/* ==============================================
+   IDENTIFICATION DES IMAGES
+   ============================================== */
 
 function paDriveId(value) {
+
   var url = String(value || "").trim();
 
+  if (!/drive\.google\.com|googleusercontent\.com/i.test(url)) {
+    return "";
+  }
+
   var match = url.match(
-    /drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/
+    /\/(?:file\/d|d)\/([A-Za-z0-9_-]+)/
   );
 
   if (!match) {
-    match = url.match(/[?&]id=([A-Za-z0-9_-]+)/);
+
+    match = url.match(
+      /[?&]id=([A-Za-z0-9_-]+)/
+    );
+
   }
 
   return match ? match[1] : "";
+
 }
 
-/* Nouveau chargement optimisé des images */
-
 paImageUrl = function(value) {
+
   var url = String(value || "").trim();
 
   if (!url) return "";
@@ -1433,69 +1460,121 @@ paImageUrl = function(value) {
   var id = paDriveId(url);
 
   if (id) {
+
     return "https://lh3.googleusercontent.com/d/" +
-      encodeURIComponent(id) + "=w900";
+      encodeURIComponent(id) + "=w1200";
+
+  }
+
+  if (/^javascript:|^data:/i.test(url)) {
+    return "";
   }
 
   return url;
+
 };
 
-/* Chargement avec solutions de secours */
+/* ==============================================
+   CHARGEMENT DES IMAGES AVEC SECOURS
+   ============================================== */
 
 function paChargerImage(img, value, largeur, eager) {
 
-  var id = paDriveId(value);
+  var url = String(value || "").trim();
+  var id = paDriveId(url);
   var sources = [];
 
-  largeur = largeur || 900;
+  largeur = largeur || 1200;
 
   if (id) {
 
     sources.push(
       "https://lh3.googleusercontent.com/d/" +
-      encodeURIComponent(id) + "=w" + largeur
+      encodeURIComponent(id) +
+      "=w" + largeur
     );
 
     sources.push(
       "https://drive.google.com/thumbnail?id=" +
-      encodeURIComponent(id) + "&sz=w" + largeur
+      encodeURIComponent(id) +
+      "&sz=w" + largeur
     );
 
-  } else if (value) {
-    sources.push(paImageUrl(value));
+    if (url && sources.indexOf(url) === -1) {
+      sources.push(url);
+    }
+
+  } else if (paImageUrl(url)) {
+
+    sources.push(paImageUrl(url));
+
   }
 
   var tentative = 0;
 
   img.setAttribute("decoding", "async");
-  img.setAttribute("loading", eager ? "eager" : "lazy");
-  img.setAttribute("referrerpolicy", "no-referrer");
+
+  img.setAttribute(
+    "loading",
+    eager ? "eager" : "lazy"
+  );
+
+  img.setAttribute(
+    "referrerpolicy",
+    "no-referrer"
+  );
 
   img.onerror = function() {
 
     tentative++;
 
     if (tentative < sources.length) {
+
       img.src = sources[tentative];
+
     } else {
 
       img.onerror = null;
-
       img.removeAttribute("src");
-      img.alt = "Photo temporairement indisponible";
+
+      img.alt =
+        "Photo temporairement indisponible";
 
     }
+
   };
 
   if (sources.length) {
+
     img.src = sources[0];
+
   } else {
+
+    img.onerror = null;
     img.removeAttribute("src");
     img.alt = "Photo non disponible";
+
   }
+
 }
 
-/* Galerie optimisée pour téléphone et ordinateur */
+/* Images de présentation */
+
+paImage = function(id, value) {
+
+  var img = $(id);
+
+  if (img && value) {
+
+    paChargerImage(img, value, 1600, true);
+
+  }
+
+};
+
+/* ==============================================
+   AFFICHAGE DES OEUVRES
+   ============================================== */
 
 paAfficherCreations = function() {
 
@@ -1504,16 +1583,22 @@ paAfficherCreations = function() {
   gallery.innerHTML = "";
 
   if (!PA.creations.length) {
+
     gallery.textContent =
       "Aucune création active actuellement.";
+
     return;
+
   }
 
-  var fragment = document.createDocumentFragment();
+  var fragment =
+    document.createDocumentFragment();
 
   PA.creations.forEach(function(item, index) {
 
-    var card = document.createElement("article");
+    var card =
+      document.createElement("article");
+
     card.className = "art-card";
     card.tabIndex = 0;
 
@@ -1524,46 +1609,67 @@ paAfficherCreations = function() {
       "Découvrir " + (item.title || "l'œuvre")
     );
 
-    var imageBox = document.createElement("div");
+    var imageBox =
+      document.createElement("div");
+
     imageBox.className = "art-image";
 
-    var img = document.createElement("img");
+    var img =
+      document.createElement("img");
 
-    img.alt = item.title || "Œuvre Peter Ants";
+    img.alt =
+      item.title || "Œuvre Peter Ants";
 
     paChargerImage(
       img,
       item.image,
-      900,
-      index < 2
+      1000,
+      index < 4
     );
 
-    var number = document.createElement("span");
+    var number =
+      document.createElement("span");
+
     number.className = "art-number";
 
-    number.textContent = item.number ||
-      "ŒUVRE " + String(index + 1).padStart(2, "0");
+    number.textContent =
+      item.number ||
+      "ŒUVRE " +
+      ("0" + (index + 1)).slice(-2);
 
     imageBox.appendChild(img);
     imageBox.appendChild(number);
 
-    var info = document.createElement("div");
+    var info =
+      document.createElement("div");
+
     info.className = "art-info";
 
-    var title = document.createElement("h3");
+    var title =
+      document.createElement("h3");
+
     title.textContent = item.title || "";
 
-    var subtitle = document.createElement("div");
-    subtitle.className = "art-subtitle";
-    subtitle.textContent = item.subtitle || "";
+    var subtitle =
+      document.createElement("div");
 
-    var price = document.createElement("div");
+    subtitle.className = "art-subtitle";
+
+    subtitle.textContent =
+      item.subtitle || "";
+
+    var price =
+      document.createElement("div");
+
     price.className = "price";
     price.textContent = item.price || "";
 
-    var discover = document.createElement("div");
+    var discover =
+      document.createElement("div");
+
     discover.className = "discover";
-    discover.textContent = "Découvrir l'œuvre";
+    discover.textContent =
+      "Découvrir l'œuvre";
 
     info.appendChild(title);
     info.appendChild(subtitle);
@@ -1573,20 +1679,30 @@ paAfficherCreations = function() {
     card.appendChild(imageBox);
     card.appendChild(info);
 
-    card.addEventListener("click", function() {
-      paOuvrirOeuvre(item.id);
-    });
-
-    card.addEventListener("keydown", function(event) {
-
-      if (event.key === "Enter" || event.key === " ") {
-
-        event.preventDefault();
+    card.addEventListener(
+      "click",
+      function() {
         paOuvrirOeuvre(item.id);
+      }
+    );
+
+    card.addEventListener(
+      "keydown",
+      function(event) {
+
+        if (
+          event.key === "Enter" ||
+          event.key === " "
+        ) {
+
+          event.preventDefault();
+
+          paOuvrirOeuvre(item.id);
+
+        }
 
       }
-
-    });
+    );
 
     fragment.appendChild(card);
 
@@ -1596,20 +1712,61 @@ paAfficherCreations = function() {
 
 };
 
-/* Optimisation des photos dans les fiches œuvres */
-
-var paAncienneOuverture = paOuvrirOeuvre;
+/* ==============================================
+   FICHES DES OEUVRES
+   ============================================== */
 
 paOuvrirOeuvre = function(id) {
 
-  paAncienneOuverture(id);
-
   var item = PA.byId[id];
 
-  if (item && !paVideoUrl(item.video)) {
+  if (!item) return;
+
+  $("modalNumber").textContent =
+    item.number || "";
+
+  $("modalTitle").textContent =
+    item.title || "";
+
+  $("modalSubtitle").textContent =
+    item.subtitle || "";
+
+  $("modalPrice").textContent =
+    item.price || "";
+
+  $("modalStory").textContent =
+    item.story || "";
+
+  $("modalParallel").textContent =
+    item.parallel || "";
+
+  $("modalMessage").textContent =
+    item.message || "";
+
+  var img = $("modalImage");
+  var video = $("modalVideo");
+
+  var videoUrl = paVideoUrl(item.video);
+
+  img.onerror = null;
+
+  if (videoUrl) {
+
+    img.style.display = "none";
+
+    video.style.display = "block";
+    video.src = videoUrl;
+
+  } else {
+
+    video.src = "about:blank";
+    video.style.display = "none";
+
+    img.style.display = "block";
+    img.alt = item.title || "";
 
     paChargerImage(
-      $("modalImage"),
+      img,
       item.image,
       1600,
       true
@@ -1617,160 +1774,37 @@ paOuvrirOeuvre = function(id) {
 
   }
 
-};
+  $("antModal").classList.add("active");
 
-/* Connexion Google Sheets avec nouvelle tentative */
+  document.body.classList.add("locked");
 
-paChargerDonnees = function(tentative) {
-
-  tentative = typeof tentative === "number"
-    ? tentative : 0;
-
-  var callbackName =
-    "PA_JSONP_" + Date.now() + "_" +
-    Math.floor(Math.random() * 100000);
-
-  var script = document.createElement("script");
-  var completed = false;
-
-  script.async = true;
-
-  var timeout = setTimeout(function() {
-    terminer(new Error("Délai dépassé"));
-  }, 25000);
-
-  function terminer(error) {
-
-    if (completed) return;
-
-    completed = true;
-
-    clearTimeout(timeout);
-
-    if (script.parentNode) {
-      script.parentNode.removeChild(script);
-    }
-
-    window[callbackName] = function() {};
-
-    setTimeout(function() {
-      delete window[callbackName];
-    }, 60000);
-
-    if (error) {
-
-      console.error("Peter Ants :", error);
-
-      if (tentative < 1) {
-
-        setTimeout(function() {
-          paChargerDonnees(tentative + 1);
-        }, 1000);
-
-      } else {
-
-        var gallery = $("paGallery");
-
-        gallery.innerHTML = "";
-
-        var message = document.createElement("p");
-
-        message.textContent =
-          "Connexion indisponible. Veuillez réessayer.";
-
-        var button = document.createElement("button");
-
-        button.className = "gold-button";
-        button.textContent = "Recharger les œuvres";
-
-        button.onclick = function() {
-
-          gallery.textContent =
-            "Chargement des créations...";
-
-          paChargerDonnees(0);
-
-        };
-
-        gallery.appendChild(message);
-        gallery.appendChild(button);
-
-      }
-    }
-  }
-
-  window[callbackName] = function(data) {
-
-    if (completed) return;
-
-    if (!data || data.success !== true ||
-        !Array.isArray(data.creations)) {
-
-      terminer(new Error("Réponse API invalide"));
-      return;
-
-    }
-
-    try {
-
-      PA.creations = data.creations;
-
-      PA.byId = {};
-
-      PA.creations.forEach(function(item) {
-        PA.byId[item.id] = item;
-      });
-
-      paAfficherCreations();
-
-      PA.loaded = true;
-
-      try {
-        paAppliquerConfiguration(data);
-      } catch (error) {
-        console.warn("Configuration :", error);
-      }
-
-      terminer();
-
-    } catch (error) {
-      terminer(error);
-    }
-
-  };
-
-  script.onerror = function() {
-    terminer(new Error("Connexion API impossible"));
-  };
-
-  script.src = PA_API_URL +
-    "?callback=" + encodeURIComponent(callbackName) +
-    "&t=" + Date.now();
-
-  document.head.appendChild(script);
+  $("fermerOeuvre").focus();
 
 };
 
+/* ==============================================
+   VERIFICATION DES DONNEES
+   ============================================== */
 
-/* ============================================
-   PETER ANTS - CHARGEMENT SECURISE V4
-   IPHONE / ANDROID / TABLETTE / PC
-   ============================================ */
+function paDonneesValides(data) {
 
-var paLiveLoaded = false;
-var paEnCours = false;
+  return Boolean(
 
-const PA_SECOURS_URL = "./creations-secours.json?v=14";
+    data &&
+    data.success === true &&
+    Array.isArray(data.creations)
 
-/* AFFICHAGE DES DONNEES */
+  );
+
+}
 
 function paAfficherDonnees(data) {
 
-  if (!data ||
-      data.success !== true ||
-      !Array.isArray(data.creations)) {
+  if (!paDonneesValides(data)) {
 
-    throw new Error("Données invalides");
+    throw new Error(
+      "Données de collection invalides."
+    );
 
   }
 
@@ -1793,118 +1827,168 @@ function paAfficherDonnees(data) {
 
   } catch (error) {
 
-    console.warn("Configuration :", error);
+    console.warn(
+      "Configuration secondaire :",
+      error
+    );
 
   }
 
 }
 
-/* LECTURE JSON AVEC DELAI MAXIMUM */
+/* ==============================================
+   CACHE LOCAL DU TELEPHONE
+   ============================================== */
+
+function paSauvegarderCache(data) {
+
+  try {
+
+    localStorage.setItem(
+      PA_CACHE_KEY,
+      JSON.stringify(data)
+    );
+
+  } catch (error) {
+
+    console.warn(
+      "Cache local non disponible."
+    );
+
+  }
+
+}
+
+function paLireCache() {
+
+  try {
+
+    var contenu =
+      localStorage.getItem(PA_CACHE_KEY);
+
+    if (!contenu) return null;
+
+    var data = JSON.parse(contenu);
+
+    if (paDonneesValides(data)) {
+
+      return data;
+
+    }
+
+  } catch (error) {
+
+    console.warn(
+      "Cache local inaccessible."
+    );
+
+  }
+
+  return null;
+
+}
+
+/* ==============================================
+   REQUETE JSON COMPATIBLE SAFARI
+   ============================================== */
 
 function paLireJSON(url, delai) {
 
   return new Promise(function(resolve, reject) {
 
-    var controller =
-      typeof AbortController !== "undefined"
-        ? new AbortController()
-        : null;
+    var xhr = new XMLHttpRequest();
 
-    var timer = setTimeout(function() {
+    xhr.open("GET", url, true);
 
-      if (controller) controller.abort();
+    xhr.timeout = delai || 10000;
+    xhr.withCredentials = false;
 
-      reject(new Error("Délai dépassé"));
+    xhr.onload = function() {
 
-    }, delai);
+      if (
+        xhr.status < 200 ||
+        xhr.status >= 300
+      ) {
 
-    var options = {
+        reject(
+          new Error("Erreur HTTP " + xhr.status)
+        );
 
-      method: "GET",
-      mode: "cors",
-      credentials: "omit",
-      cache: "no-store",
-      redirect: "follow"
+        return;
 
-    };
+      }
 
-    if (controller) {
-      options.signal = controller.signal;
-    }
+      try {
 
-    fetch(url, options)
+        var data =
+          JSON.parse(xhr.responseText);
 
-      .then(function(response) {
+        if (!paDonneesValides(data)) {
 
-        if (!response.ok) {
-
-          throw new Error("Connexion impossible");
+          throw new Error(
+            "Réponse JSON invalide"
+          );
 
         }
 
-        return response.json();
-
-      })
-
-      .then(function(data) {
-
-        clearTimeout(timer);
         resolve(data);
 
-      })
+      } catch (error) {
 
-      .catch(function(error) {
-
-        clearTimeout(timer);
         reject(error);
 
-      });
+      }
+
+    };
+
+    xhr.onerror = function() {
+
+      reject(
+        new Error("Connexion inaccessible")
+      );
+
+    };
+
+    xhr.ontimeout = function() {
+
+      reject(
+        new Error("Délai de connexion dépassé")
+      );
+
+    };
+
+    xhr.send();
 
   });
 
 }
 
-/* GALERIE DE SECOURS GITHUB */
-
-function paChargerSecours() {
-
-  return paLireJSON(PA_SECOURS_URL, 8000)
-
-    .then(function(data) {
-
-      if (!paLiveLoaded) {
-
-        paAfficherDonnees(data);
-
-      }
-
-      console.log(
-        "Peter Ants : collection de secours disponible"
-      );
-
-    })
-
-    .catch(function(error) {
-
-      console.warn("Secours :", error);
-
-    });
-
-}
-
-/* CONNEXION JSONP ALTERNATIVE */
+/* ==============================================
+   CONNEXION JSONP DE SECOURS
+   ============================================== */
 
 function paConnexionJSONP() {
 
   return new Promise(function(resolve, reject) {
 
     var callbackName =
-      "PA_JSONP_" + Date.now() + "_" +
+      "PA_CALLBACK_" +
+      Date.now() +
+      "_" +
       Math.floor(Math.random() * 100000);
 
-    var script = document.createElement("script");
+    var script =
+      document.createElement("script");
 
     var completed = false;
+
+    var timer = setTimeout(function() {
+
+      terminer(
+        new Error("Google ne répond pas")
+      );
+
+    }, 12000);
 
     function terminer(error, data) {
 
@@ -1940,30 +2024,38 @@ function paConnexionJSONP() {
 
     }
 
-    var timer = setTimeout(function() {
-
-      terminer(new Error("Google ne répond pas"));
-
-    }, 15000);
-
     window[callbackName] = function(data) {
+
+      if (!paDonneesValides(data)) {
+
+        terminer(
+          new Error("Données Google invalides")
+        );
+
+        return;
+
+      }
 
       terminer(null, data);
 
     };
 
+    script.async = true;
+
     script.onerror = function() {
 
-      terminer(new Error("Connexion JSONP impossible"));
+      terminer(
+        new Error("Connexion JSONP impossible")
+      );
 
     };
 
-    script.async = true;
-
-    script.src = PA_API_URL +
+    script.src =
+      PA_API_URL +
       "?callback=" +
       encodeURIComponent(callbackName) +
-      "&t=" + Date.now();
+      "&t=" +
+      Date.now();
 
     document.head.appendChild(script);
 
@@ -1971,41 +2063,47 @@ function paConnexionJSONP() {
 
 }
 
-/* ACTUALISATION GOOGLE SHEETS */
+/* ==============================================
+   CHARGEMENT DU FICHIER GITHUB
+   ============================================== */
 
-function paActualiserDepuisGoogle() {
+function paChargerSecours() {
 
   return paLireJSON(
-    PA_API_URL + "?t=" + Date.now(),
-    8000
+    PA_SECOURS_URL + "?v=" + Date.now(),
+    10000
   )
 
   .then(function(data) {
 
-    paAfficherDonnees(data);
+    if (paLiveLoaded) return;
 
-    paLiveLoaded = true;
+    var cache = paLireCache();
 
-  })
+    var dateCache = cache
+      ? Date.parse(cache.updatedAt || "") || 0
+      : 0;
 
-  .catch(function() {
+    var dateFichier =
+      Date.parse(data.updatedAt || "") || 0;
 
-    return paConnexionJSONP()
+    if (!PA.loaded || dateFichier >= dateCache) {
 
-      .then(function(data) {
+      paAfficherDonnees(data);
+      paSauvegarderCache(data);
 
-        paAfficherDonnees(data);
+    }
 
-        paLiveLoaded = true;
-
-      });
+    console.log(
+      "Peter Ants : collection GitHub disponible."
+    );
 
   })
 
   .catch(function(error) {
 
     console.warn(
-      "Google indisponible : conservation de la galerie",
+      "Fichier GitHub :",
       error
     );
 
@@ -2013,22 +2111,135 @@ function paActualiserDepuisGoogle() {
 
 }
 
-/* CHARGEMENT PRINCIPAL */
+/* ==============================================
+   ACTUALISATION GOOGLE SHEETS
+   ============================================== */
+
+function paActualiserDepuisGoogle() {
+
+  return paLireJSON(
+
+    PA_API_URL +
+    "?t=" +
+    Date.now(),
+
+    10000
+
+  )
+
+  .catch(function() {
+
+    return paConnexionJSONP();
+
+  })
+
+  .then(function(data) {
+
+    paAfficherDonnees(data);
+
+    paLiveLoaded = true;
+
+    paSauvegarderCache(data);
+
+    console.log(
+      "Peter Ants : collection Google actualisée."
+    );
+
+  })
+
+  .catch(function(error) {
+
+    console.warn(
+      "Google indisponible. Collection conservée.",
+      error
+    );
+
+  });
+
+}
+
+/* ==============================================
+   MESSAGE DE SECOURS
+   ============================================== */
+
+function paAfficherErreur() {
+
+  if (PA.loaded) return;
+
+  var gallery = $("paGallery");
+
+  gallery.innerHTML = "";
+
+  var box =
+    document.createElement("div");
+
+  box.style.gridColumn = "1 / -1";
+  box.style.textAlign = "center";
+  box.style.padding = "35px";
+
+  var message =
+    document.createElement("p");
+
+  message.textContent =
+    "La collection est temporairement indisponible.";
+
+  var button =
+    document.createElement("button");
+
+  button.type = "button";
+  button.className = "gold-button";
+  button.textContent = "Actualiser la collection";
+
+  button.onclick = function() {
+
+    paChargerDonnees();
+
+  };
+
+  box.appendChild(message);
+  box.appendChild(button);
+
+  gallery.appendChild(box);
+
+}
+
+/* ==============================================
+   DEMARRAGE PRINCIPAL
+   ============================================== */
 
 paChargerDonnees = function() {
 
   if (paEnCours) return;
 
   paEnCours = true;
-
   paLiveLoaded = false;
+
+  /* 1. Affichage immédiat du cache existant */
+
+  var cache = paLireCache();
+
+  if (cache && !PA.loaded) {
+
+    try {
+
+      paAfficherDonnees(cache);
+
+    } catch (error) {
+
+      console.warn(error);
+
+    }
+
+  }
 
   if (!PA.loaded) {
 
     $("paGallery").textContent =
-      "Chargement des créations...";
+      "Découverte de la collection Peter Ants...";
 
   }
+
+  /* 2. Collection GitHub et Google en parallèle */
 
   Promise.all([
 
@@ -2044,29 +2255,21 @@ paChargerDonnees = function() {
 
     if (!PA.loaded) {
 
-      var gallery = $("paGallery");
+      paAfficherErreur();
 
-      gallery.innerHTML = "";
+    }
 
-      var message = document.createElement("p");
+  })
 
-      message.textContent =
-        "La collection est temporairement indisponible.";
+  .catch(function(error) {
 
-      var button = document.createElement("button");
+    paEnCours = false;
 
-      button.className = "gold-button";
+    console.warn(error);
 
-      button.textContent = "Recharger les œuvres";
+    if (!PA.loaded) {
 
-      button.onclick = function() {
-
-        paChargerDonnees();
-
-      };
-
-      gallery.appendChild(message);
-      gallery.appendChild(button);
+      paAfficherErreur();
 
     }
 
@@ -2074,7 +2277,18 @@ paChargerDonnees = function() {
 
 };
 
-/* ================= DEMARRAGE ================= */
+/* Actualisation au retour de la connexion */
+
+window.addEventListener(
+  "online",
+  function() {
+
+    paChargerDonnees();
+
+  }
+);
+
+/* Lancement du site */
 
 if (document.readyState === "loading") {
 
@@ -2096,5 +2310,6 @@ if (document.readyState === "loading") {
 
 
 
-</body>
-</html>
+
+
+
