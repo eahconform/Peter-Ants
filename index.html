@@ -1751,24 +1751,349 @@ paChargerDonnees = function(tentative) {
 
 };
 
+
+/* ============================================
+   PETER ANTS - CHARGEMENT SECURISE V4
+   IPHONE / ANDROID / TABLETTE / PC
+   ============================================ */
+
+var paLiveLoaded = false;
+var paEnCours = false;
+
+const PA_SECOURS_URL = "./creations-secours.json?v=14";
+
+/* AFFICHAGE DES DONNEES */
+
+function paAfficherDonnees(data) {
+
+  if (!data ||
+      data.success !== true ||
+      !Array.isArray(data.creations)) {
+
+    throw new Error("Données invalides");
+
+  }
+
+  PA.creations = data.creations;
+  PA.byId = Object.create(null);
+
+  PA.creations.forEach(function(item) {
+
+    PA.byId[item.id] = item;
+
+  });
+
+  paAfficherCreations();
+
+  PA.loaded = true;
+
+  try {
+
+    paAppliquerConfiguration(data);
+
+  } catch (error) {
+
+    console.warn("Configuration :", error);
+
+  }
+
+}
+
+/* LECTURE JSON AVEC DELAI MAXIMUM */
+
+function paLireJSON(url, delai) {
+
+  return new Promise(function(resolve, reject) {
+
+    var controller =
+      typeof AbortController !== "undefined"
+        ? new AbortController()
+        : null;
+
+    var timer = setTimeout(function() {
+
+      if (controller) controller.abort();
+
+      reject(new Error("Délai dépassé"));
+
+    }, delai);
+
+    var options = {
+
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "follow"
+
+    };
+
+    if (controller) {
+      options.signal = controller.signal;
+    }
+
+    fetch(url, options)
+
+      .then(function(response) {
+
+        if (!response.ok) {
+
+          throw new Error("Connexion impossible");
+
+        }
+
+        return response.json();
+
+      })
+
+      .then(function(data) {
+
+        clearTimeout(timer);
+        resolve(data);
+
+      })
+
+      .catch(function(error) {
+
+        clearTimeout(timer);
+        reject(error);
+
+      });
+
+  });
+
+}
+
+/* GALERIE DE SECOURS GITHUB */
+
+function paChargerSecours() {
+
+  return paLireJSON(PA_SECOURS_URL, 8000)
+
+    .then(function(data) {
+
+      if (!paLiveLoaded) {
+
+        paAfficherDonnees(data);
+
+      }
+
+      console.log(
+        "Peter Ants : collection de secours disponible"
+      );
+
+    })
+
+    .catch(function(error) {
+
+      console.warn("Secours :", error);
+
+    });
+
+}
+
+/* CONNEXION JSONP ALTERNATIVE */
+
+function paConnexionJSONP() {
+
+  return new Promise(function(resolve, reject) {
+
+    var callbackName =
+      "PA_JSONP_" + Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
+
+    var script = document.createElement("script");
+
+    var completed = false;
+
+    function terminer(error, data) {
+
+      if (completed) return;
+
+      completed = true;
+
+      clearTimeout(timer);
+
+      if (script.parentNode) {
+
+        script.parentNode.removeChild(script);
+
+      }
+
+      window[callbackName] = function() {};
+
+      setTimeout(function() {
+
+        delete window[callbackName];
+
+      }, 60000);
+
+      if (error) {
+
+        reject(error);
+
+      } else {
+
+        resolve(data);
+
+      }
+
+    }
+
+    var timer = setTimeout(function() {
+
+      terminer(new Error("Google ne répond pas"));
+
+    }, 15000);
+
+    window[callbackName] = function(data) {
+
+      terminer(null, data);
+
+    };
+
+    script.onerror = function() {
+
+      terminer(new Error("Connexion JSONP impossible"));
+
+    };
+
+    script.async = true;
+
+    script.src = PA_API_URL +
+      "?callback=" +
+      encodeURIComponent(callbackName) +
+      "&t=" + Date.now();
+
+    document.head.appendChild(script);
+
+  });
+
+}
+
+/* ACTUALISATION GOOGLE SHEETS */
+
+function paActualiserDepuisGoogle() {
+
+  return paLireJSON(
+    PA_API_URL + "?t=" + Date.now(),
+    8000
+  )
+
+  .then(function(data) {
+
+    paAfficherDonnees(data);
+
+    paLiveLoaded = true;
+
+  })
+
+  .catch(function() {
+
+    return paConnexionJSONP()
+
+      .then(function(data) {
+
+        paAfficherDonnees(data);
+
+        paLiveLoaded = true;
+
+      });
+
+  })
+
+  .catch(function(error) {
+
+    console.warn(
+      "Google indisponible : conservation de la galerie",
+      error
+    );
+
+  });
+
+}
+
+/* CHARGEMENT PRINCIPAL */
+
+paChargerDonnees = function() {
+
+  if (paEnCours) return;
+
+  paEnCours = true;
+
+  paLiveLoaded = false;
+
+  if (!PA.loaded) {
+
+    $("paGallery").textContent =
+      "Chargement des créations...";
+
+  }
+
+  Promise.all([
+
+    paChargerSecours(),
+
+    paActualiserDepuisGoogle()
+
+  ])
+
+  .then(function() {
+
+    paEnCours = false;
+
+    if (!PA.loaded) {
+
+      var gallery = $("paGallery");
+
+      gallery.innerHTML = "";
+
+      var message = document.createElement("p");
+
+      message.textContent =
+        "La collection est temporairement indisponible.";
+
+      var button = document.createElement("button");
+
+      button.className = "gold-button";
+
+      button.textContent = "Recharger les œuvres";
+
+      button.onclick = function() {
+
+        paChargerDonnees();
+
+      };
+
+      gallery.appendChild(message);
+      gallery.appendChild(button);
+
+    }
+
+  });
+
+};
+
 /* ================= DEMARRAGE ================= */
 
 if (document.readyState === "loading") {
 
   document.addEventListener(
     "DOMContentLoaded",
-    function() {
-      paChargerDonnees(0);
-    }
+    paChargerDonnees
   );
 
 } else {
 
-  paChargerDonnees(0);
+  paChargerDonnees();
 
 }
 
 </script>
+
+</body>
+</html>
+
 
 
 </body>
