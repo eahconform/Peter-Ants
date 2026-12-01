@@ -1,6 +1,5 @@
 {
   "success": true,
-  "updatedAt": "2026-12-01T12:52:09.499Z",
   "creations": [
     {
       "id": "La Fourmizomonde",
@@ -77,7 +76,7 @@
       "image": "https://drive.google.com/thumbnail?id=1FNDslnLZ2sKDXYMzJyvhdXwUqWq8XnpQ&sz=w1600",
       "video": "",
       "story": "La fourminute court, infatigable, mais son horloge lui rappelle qu’aucun instant ne revient. Elle travaille, elle s’affaire, et nous montre que chaque seconde compte",
-      "parallel": "La Fourminut fait partie de la  collection « les Fourmidables » par ailleurs elle est également  intégrée dans l’esprit artistique créé par Peter «  l’art fonctionnel ». À la fois sculpture et oeuvre utile, elle donne l’heure et permet de poser ou de présenter les montres de la famille!",
+      "parallel": "La Fourminut fait partie de la  collection « les Fourmidables » par ailleurs elle est également  intégrée dans l’esprit artistique créé par Peter «  l’art fonctionnel ». À la fois sculpture et oeuvre utile, elle donne l’heure et permet de poser ou de présenter les montres de la famille!",
       "message": "La Fourminute nous rappelle que le temps n’est pas un décor, c’est une matière de vie. Entre deux courses s’accorder un instant pour ceux qu’on aime vaut plus que n’importe quelle montre qu’on posséderait."
     },
     {
@@ -196,6 +195,19 @@
       "story": "« La Fourmicro, sculpture de la série des Fourmidables.\nparticularité unique : un micro, né d’une commande spéciale du Canada. Elle n’appartient pas à l’art fonctionnel, mais porte une histoire singulière : une cigale qui chante. Une pièce contemporaine, pleine de caractère et d’humour. »",
       "parallel": "",
       "message": "La fourmi n’ayant rien fait de tout l’été\r\nN’eut aucun ami en vue\r\nQuand la bise fut venu\r\nPas un seul ami en plus\r\nPas de puceron ni même de puces\r\nElle demanda des conseils\r\nChez la cigale qui chante à merveille,\r\nLa priant de lui prêter\r\nUn micro pour chanter\r\nJusqu'à la saison nouvelle.\r\nJe vous paierai, lui dit-elle,\r\nAvant l'Oût, foi d'animal,\r\nIntérêt et principal.\r\nLa cigale est aguicheuse \r\nC’est là sa grande qualité\r\n« Que faisiez-vous au temps chaud ?\r\nDit-elle à cette emprunteuse\r\n- Nuit et jour dans ma fourmilière \r\nJe dormais au frais, ne vous déplaise.\r\n- Vous dormiez ? j'en suis fort aise.\r\nEh bien ! chantez maintenant. »"
+    },
+    {
+      "id": "La Fourmizenplace",
+      "ordre": 16,
+      "number": "ŒUVRE 16",
+      "title": "La Fourmizenplace",
+      "subtitle": "Le Quotidien",
+      "price": "1 200€",
+      "image": "https://drive.google.com/thumbnail?id=1M7dMJrsBIPsSkwEqAwHpnDwtYVR-cVSa&sz=w1600",
+      "video": "https://www.youtube-nocookie.com/embed/KGNRveQejcs",
+      "story": "La « fourmise en place » est une sculpture en béton et acier, laquée en noir. Placée à l’entrée de la maison, elle accueille les clés et le smartphone. L’œuvre s’inscrit dans la série des Fourmidables et dans la démarche de l’art fonctionnel de Peter ANTS.",
+      "parallel": "cette sculpture ne cherche pas à prendre, mais à offrir un service. Posée près de la porte d’entrée, elle permet de rassembler les objets essentiels avant de sortir ou en arrivant. En donnant une fonction à la sculpture, l’art s’invite dans le geste simple du départ, et devient un outil de communication quotidien.",
+      "message": "cette fourmi ne se cabre pas pour attaquer, elle se dresse pour communiquer. Les antennes tendues vers l’échange, son téléphone devient le prolongement symbolique de cet appel au lien. C’est l’esprit même de la série, entre art fonctionnel et humanité."
     }
   ],
   "accueil": {
@@ -299,5 +311,6 @@
       "texte": "Des œuvres miniatures qui racontent de grandes histoires.",
       "image": ""
     }
-  }
+  },
+  "updatedAt": "2026-12-01T15:02:36.213Z"
 }
