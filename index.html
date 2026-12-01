@@ -1397,7 +1397,7 @@ $("year").textContent = new Date().getFullYear();
    IPHONE / SAFARI / ANDROID / TABLETTE / PC
    ============================================== */
 
-var PA_CACHE_KEY = "PETER_ANTS_COLLECTION_V5";
+var PA_CACHE_KEY = "PETER_ANTS_COLLECTION_V6";
 var PA_SECOURS_URL = "./creations-secours.json";
 
 var paEnCours = false;
@@ -2070,42 +2070,20 @@ function paConnexionJSONP() {
 function paChargerSecours() {
 
   return paLireJSON(
-    PA_SECOURS_URL + "?v=" + Date.now(),
+    "./creations-secours.json?v=" + Date.now(),
     10000
   )
-
   .then(function(data) {
 
     if (paLiveLoaded) return;
 
-    var cache = paLireCache();
-
-    var dateCache = cache
-      ? Date.parse(cache.updatedAt || "") || 0
-      : 0;
-
-    var dateFichier =
-      Date.parse(data.updatedAt || "") || 0;
-
-    if (!PA.loaded || dateFichier >= dateCache) {
-
-      paAfficherDonnees(data);
-      paSauvegarderCache(data);
-
-    }
-
-    console.log(
-      "Peter Ants : collection GitHub disponible."
-    );
+    paAfficherDonnees(data);
+    paSauvegarderCache(data);
 
   })
-
   .catch(function(error) {
 
-    console.warn(
-      "Fichier GitHub :",
-      error
-    );
+    console.warn("Collection de secours :", error);
 
   });
 
