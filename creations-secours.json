@@ -12,7 +12,14 @@
       "video": "",
       "story": "Une fourmi émerge de son cocon et découvre pour la première fois le monde qui l'entoure. La scène représente cet instant fragile où quelque chose de nouveau apparaît, encore vulnérable mais déjà prêt à évoluer.",
       "parallel": "La naissance ne représente pas uniquement l'arrivée au monde. Elle évoque également le début d'une idée, d'un projet, d'une entreprise ou d'une nouvelle étape dans une vie. Toutes les grandes réalisations commencent par quelque chose de petit et de fragile.",
-      "message": "Chaque commencement possède un potentiel immense. Il faut parfois protéger, nourrir et laisser grandir une idée avant qu'elle puisse révéler toute sa force."
+      "message": "Chaque commencement possède un potentiel immense. Il faut parfois protéger, nourrir et laisser grandir une idée avant qu'elle puisse révéler toute sa force.",
+      "dimensions": {
+        "largeur": 60,
+        "profondeur": 40,
+        "hauteur": 50,
+        "poids": 3,
+        "photo": ""
+      }
     },
     {
       "id": "tank",
@@ -25,7 +32,14 @@
       "video": "https://www.youtube-nocookie.com/embed/Dj1sy4topLk",
       "story": "Plusieurs fourmis avancent ensemble dans un environnement hostile. Leur organisation et leur puissance collective les transforment symboliquement en une véritable unité capable d'affronter les ennemis.",
       "parallel": "Dans la vie humaine, les grandes réalisations reposent rarement sur une personne seule. Une entreprise, une équipe, une famille ou un groupe progresse lorsque chacun apporte une partie de sa force au collectif.",
-      "message": "Individuellement petite, la fourmi devient redoutablement puissante lorsqu'elle agit avec les autres. L'union, l'organisation et la détermination permettent de franchir des obstacles qui semblaient impossibles."
+      "message": "Individuellement petite, la fourmi devient redoutablement puissante lorsqu'elle agit avec les autres. L'union, l'organisation et la détermination permettent de franchir des obstacles qui semblaient impossibles.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "guide",
@@ -38,7 +52,14 @@
       "video": "",
       "story": "Une fourmi traverse l'obscurité en transportant une lanterne. Autour d'elle, le chemin reste inconnu. La lumière qu'elle porte devient son seul repère et lui permet d'avancer.",
       "parallel": "Dans notre vie, certaines personnes deviennent des guides : un parent, un professeur, un entraîneur, un ami ou un mentor. Ils ne parcourent pas nécessairement le chemin à notre place, mais ils nous permettent de mieux voir la direction à prendre.",
-      "message": "Être un guide ne signifie pas connaître toutes les réponses. Cela signifie parfois simplement apporter suffisamment de lumière pour permettre à quelqu'un de continuer à avancer."
+      "message": "Être un guide ne signifie pas connaître toutes les réponses. Cela signifie parfois simplement apporter suffisamment de lumière pour permettre à quelqu'un de continuer à avancer.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "serveuse",
@@ -51,7 +72,14 @@
       "video": "https://www.youtube-nocookie.com/embed/lAeWiWQLU5w",
       "story": "Dans l'atmosphère chaleureuse d'une cave ou d'un restaurant, une fourmi présente une bouteille de vin. L'insecte adopte ici un rôle profondément humain : accueillir, servir et participer à un moment de convivialité.",
       "parallel": "Le service semble parfois être une succession de petits gestes. Pourtant, dans un restaurant, un hôtel ou un commerce, ces détails construisent l'expérience vécue par le client. Une attention peut transformer un instant ordinaire en souvenir.",
-      "message": "Cette création célèbre les métiers du service, l'attention portée aux autres et la valeur des petits détails. Le soin donné à une expérience peut être aussi important que le produit lui-même."
+      "message": "Cette création célèbre les métiers du service, l'attention portée aux autres et la valeur des petits détails. Le soin donné à une expérience peut être aussi important que le produit lui-même.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "eclosion",
@@ -64,7 +92,14 @@
       "video": "https://www.youtube-nocookie.com/embed/8IgOIPNq-iY",
       "story": "Deux fourmis réunies dans un instant nuptial, au cœur du cycle de la reproduction. La femelle s’apprête à devenir reine, tandis que le mâle, après l’accouplement, disparaîtra. Un acte éphémère qui participe à la continuité de la vie.",
       "parallel": "L’union de ces deux individus est bien plus qu’un acte de plaisir. Elle est aussi l’expression du désir et de l’amour, et le merveilleux chemin par lequel la vie se transmet et se perpétue",
-      "message": "Dans la rencontre, il y a la promesse de la vie, dans cette action il n’y pas de place pour la guerre"
+      "message": "Dans la rencontre, il y a la promesse de la vie, dans cette action il n’y pas de place pour la guerre",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourminute",
@@ -77,7 +112,14 @@
       "video": "",
       "story": "La fourminute court, infatigable, mais son horloge lui rappelle qu’aucun instant ne revient. Elle travaille, elle s’affaire, et nous montre que chaque seconde compte",
       "parallel": "La Fourminut fait partie de la  collection « les Fourmidables » par ailleurs elle est également  intégrée dans l’esprit artistique créé par Peter «  l’art fonctionnel ». À la fois sculpture et oeuvre utile, elle donne l’heure et permet de poser ou de présenter les montres de la famille!",
-      "message": "La Fourminute nous rappelle que le temps n’est pas un décor, c’est une matière de vie. Entre deux courses s’accorder un instant pour ceux qu’on aime vaut plus que n’importe quelle montre qu’on posséderait."
+      "message": "La Fourminute nous rappelle que le temps n’est pas un décor, c’est une matière de vie. Entre deux courses s’accorder un instant pour ceux qu’on aime vaut plus que n’importe quelle montre qu’on posséderait.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmignonne",
@@ -90,7 +132,14 @@
       "video": "",
       "story": "La Fourmignonne met en scène une fourmi féminisée qui se pare, se regarde et s’accorde une attention personnelle, loin de la simple routine. Le miroir devient le symbole de cette pause, une parenthèse qui affirme l’importance de se regarder et de prendre soin de soi.",
       "parallel": "La Fourmignonne nous chuchote de ne pas laisser le travail éteindre notre charme ni notre pouvoir de plaire. Un petit miroir, et hop, on se souvient de se choisir, ne serait-ce que le temps d’un regard",
-      "message": "La Fourmignonne sort du rôle traditionnel de la fourmi travailleuse. Elle ne transporte rien, ne construit rien, ne travaille pas : elle prend simplement du temps pour elle et cultive sa personnalité.\nÀ nous, en passant devant elle, de nous inspirer de sa légèreté et de nous rappeler qu’il est parfois bon de sortir du quotidien pour simplement profiter de soi-même."
+      "message": "La Fourmignonne sort du rôle traditionnel de la fourmi travailleuse. Elle ne transporte rien, ne construit rien, ne travaille pas : elle prend simplement du temps pour elle et cultive sa personnalité.\nÀ nous, en passant devant elle, de nous inspirer de sa légèreté et de nous rappeler qu’il est parfois bon de sortir du quotidien pour simplement profiter de soi-même.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmillardaire",
@@ -103,7 +152,14 @@
       "video": "",
       "story": " La fourmilliardaire est une fourmi au reflet doré et au corps de lingot. Elle incarne l’opulence, figée dans un éclat jaune brillant qui semble posé, plus détaché, comme une richesse qui n’a plus rien à prouver.",
       "parallel": "Chez les humains, la richesse est souvent le fruit d’un parcours, d’une ambition et d’une réussite. Elle offre la liberté de choisir, de réaliser ses rêves et de profiter pleinement des plaisirs de la vie. Mais elle prend toute sa valeur lorsqu’elle s’accompagne de générosité et de partage.",
-      "message": "La richesse est un privilège, le bonheur est une richesse."
+      "message": "La richesse est un privilège, le bonheur est une richesse.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmillionaire",
@@ -116,7 +172,14 @@
       "video": "",
       "story": "La Fourmillionnaire est une fourmi aux reflets argentés, au corps métallique, qui occupe une place d’organisation du travail, juste en dessous de la reine, mais au-dessus des ouvrières",
       "parallel": "La Fourmillionnaire symbolise l’énergie de celles qui avancent encore, pleines de responsabilité et de mouvement, au même titre qu’un entrepreneur qui se soucie de la rentabilité de son entreprise",
-      "message": "La réussite, c’est aussi la beauté de ce que l’on fait grandir et l’équilibre de vie que l’on cultive"
+      "message": "La réussite, c’est aussi la beauté de ce que l’on fait grandir et l’équilibre de vie que l’on cultive",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmi-hauteur",
@@ -129,7 +192,14 @@
       "video": "",
       "story": "La Fourmi hauteur représente une fourmi en pleine ascension sur une brindille, au cœur de son environnement naturel. Dans son univers terreux, elle progresse avec détermination, explorant son territoire à la recherche de nourriture ou d’une nouvelle découverte. Une scène de vie miniature saisie dans toute sa dynamique",
       "parallel": "comme la fourmi qui s’élève le long de sa brindille, nous avançons nous aussi, pas à pas, à travers les étapes de la vie, avec la volonté de construire et de protéger ceux qui comptent",
-      "message": "Ce n’est pas seulement arriver au sommet qui compte, mais tout ce qu’on a accompli pour y parvenir."
+      "message": "Ce n’est pas seulement arriver au sommet qui compte, mais tout ce qu’on a accompli pour y parvenir.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmizomonde",
@@ -142,7 +212,14 @@
       "video": "",
       "story": "Une fourmi noire posée sur son enveloppe nymphale, juste au moment de son éclosion, capturant l’instant précis où la vie sur terre commence",
       "parallel": "vivre, ce n’est pas seulement avancer, mais apprendre à regarder derrière soi, à reconnaître ce qu’on a déjà traversé, avant de tracer la suite. Comme si le fait de se retourner un instant permettait de ralentir sans s’arrêter d’avancer",
-      "message": "grandir est une étape de la vie, mais rester jeune dans son cœur est un choix"
+      "message": "grandir est une étape de la vie, mais rester jeune dans son cœur est un choix",
+      "dimensions": {
+        "largeur": 60,
+        "profondeur": 40,
+        "hauteur": 50,
+        "poids": 3,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmiam",
@@ -155,7 +232,14 @@
       "video": "",
       "story": "Deux fourmis en posture d’échange, s’adonnant à la trophallaxie, dans une version humanisée où leur geste évoque à la fois la solidarité animale et une tendresse presque humaine",
       "parallel": "Deux figures en posture de partage, symbole d’un couple uni dans la responsabilité familiale, transmettant la vie, soutenant les siens, dans un geste de tendresse et de protection.",
-      "message": "la vraie richesse n’est pas ce que l’on possède, mais ce que l’on donne. Quoi de plus beau que d’offrir en cadeau ce à quoi on tiens le plus !"
+      "message": "la vraie richesse n’est pas ce que l’on possède, mais ce que l’on donne. Quoi de plus beau que d’offrir en cadeau ce à quoi on tiens le plus !",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmi de pain ",
@@ -168,7 +252,14 @@
       "video": "",
       "story": "La fourmi de pain représente une fourmi noire et brillante qui transporte sur son dos un morceau de nourriture pour le ramener à la fourmilière et nourrir les autres.",
       "parallel": "Comme cette fourmi qui rapporte de quoi nourrir la fourmilière, nous aussi, nous travaillons pour apporter à ceux qu’on aime de quoi grandir, vivre et s’épanouir.",
-      "message": "Rien n’est trop lourd lorsqu’on porte pour les autres"
+      "message": "Rien n’est trop lourd lorsqu’on porte pour les autres",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "L'Ouvriere ",
@@ -181,7 +272,14 @@
       "video": "",
       "story": "Une fourmi ouvrière, représentée en pleine marche, symbole du travail quotidien et de l’activité incessante qui font vivre la fourmilière",
       "parallel": "Grâce à l’ouvrière, la fourmilière reste vivante et active sans arrêt. Chaque petite action contribue à la force du collectif.",
-      "message": "L’union fait la force"
+      "message": "L’union fait la force",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmicro",
@@ -194,7 +292,14 @@
       "video": "",
       "story": "« La Fourmicro, sculpture de la série des Fourmidables.\nparticularité unique : un micro, né d’une commande spéciale du Canada. Elle n’appartient pas à l’art fonctionnel, mais porte une histoire singulière : une cigale qui chante. Une pièce contemporaine, pleine de caractère et d’humour. »",
       "parallel": "",
-      "message": "La fourmi n’ayant rien fait de tout l’été\r\nN’eut aucun ami en vue\r\nQuand la bise fut venu\r\nPas un seul ami en plus\r\nPas de puceron ni même de puces\r\nElle demanda des conseils\r\nChez la cigale qui chante à merveille,\r\nLa priant de lui prêter\r\nUn micro pour chanter\r\nJusqu'à la saison nouvelle.\r\nJe vous paierai, lui dit-elle,\r\nAvant l'Oût, foi d'animal,\r\nIntérêt et principal.\r\nLa cigale est aguicheuse \r\nC’est là sa grande qualité\r\n« Que faisiez-vous au temps chaud ?\r\nDit-elle à cette emprunteuse\r\n- Nuit et jour dans ma fourmilière \r\nJe dormais au frais, ne vous déplaise.\r\n- Vous dormiez ? j'en suis fort aise.\r\nEh bien ! chantez maintenant. »"
+      "message": "La fourmi n’ayant rien fait de tout l’été\r\nN’eut aucun ami en vue\r\nQuand la bise fut venu\r\nPas un seul ami en plus\r\nPas de puceron ni même de puces\r\nElle demanda des conseils\r\nChez la cigale qui chante à merveille,\r\nLa priant de lui prêter\r\nUn micro pour chanter\r\nJusqu'à la saison nouvelle.\r\nJe vous paierai, lui dit-elle,\r\nAvant l'Oût, foi d'animal,\r\nIntérêt et principal.\r\nLa cigale est aguicheuse \r\nC’est là sa grande qualité\r\n« Que faisiez-vous au temps chaud ?\r\nDit-elle à cette emprunteuse\r\n- Nuit et jour dans ma fourmilière \r\nJe dormais au frais, ne vous déplaise.\r\n- Vous dormiez ? j'en suis fort aise.\r\nEh bien ! chantez maintenant. »",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     },
     {
       "id": "La Fourmizenplace",
@@ -207,7 +312,14 @@
       "video": "https://www.youtube-nocookie.com/embed/KGNRveQejcs",
       "story": "La « fourmise en place » est une sculpture en béton et acier, laquée en noir. Placée à l’entrée de la maison, elle accueille les clés et le smartphone. L’œuvre s’inscrit dans la série des Fourmidables et dans la démarche de l’art fonctionnel de Peter ANTS.",
       "parallel": "cette sculpture ne cherche pas à prendre, mais à offrir un service. Posée près de la porte d’entrée, elle permet de rassembler les objets essentiels avant de sortir ou en arrivant. En donnant une fonction à la sculpture, l’art s’invite dans le geste simple du départ, et devient un outil de communication quotidien.",
-      "message": "cette fourmi ne se cabre pas pour attaquer, elle se dresse pour communiquer. Les antennes tendues vers l’échange, son téléphone devient le prolongement symbolique de cet appel au lien. C’est l’esprit même de la série, entre art fonctionnel et humanité."
+      "message": "cette fourmi ne se cabre pas pour attaquer, elle se dresse pour communiquer. Les antennes tendues vers l’échange, son téléphone devient le prolongement symbolique de cet appel au lien. C’est l’esprit même de la série, entre art fonctionnel et humanité.",
+      "dimensions": {
+        "largeur": null,
+        "profondeur": null,
+        "hauteur": null,
+        "poids": null,
+        "photo": ""
+      }
     }
   ],
   "accueil": {
@@ -312,5 +424,5 @@
       "image": ""
     }
   },
-  "updatedAt": "2026-12-02T11:22:56.719Z"
+  "updatedAt": "2026-12-02T15:07:47.781Z"
 }
