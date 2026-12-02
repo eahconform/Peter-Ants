@@ -2283,6 +2283,1065 @@ if (document.readyState === "loading") {
 
 </script>
 
+<!-- ========================================================
+     PETER ANTS — MODULE VISUALISATION DES DIMENSIONS V9
+     ======================================================== -->
+
+<style>
+
+#paDimensionsModule {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(198,148,67,.35);
+  color: #f3ede3;
+  font-family: Montserrat, Arial, sans-serif;
+  min-width: 0;
+}
+
+#paDimensionsModule[hidden] {
+  display: none !important;
+}
+
+#paDimensionsModule .pad-eyebrow {
+  display: block;
+  color: #c69443;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#paDimensionsModule .pad-title {
+  color: #e2b86a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+#paDimensionsModule .pad-description {
+  color: #a9a197;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.pad-measures {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pad-measure {
+  background: #14110d;
+  border: 1px solid #443521;
+  border-radius: 8px;
+  padding: 14px 5px;
+  text-align: center;
+}
+
+.pad-measure strong {
+  display: block;
+  color: #e2b86a;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.pad-measure small {
+  color: #b7aa98;
+  font-size: 10px;
+}
+
+.pad-tabs {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+#paDimensionsModule .pad-tab {
+  background: #18140f;
+  border: 1px solid #493822;
+  border-radius: 6px;
+  padding: 12px 4px;
+  min-height: 45px;
+  font-family: inherit;
+  font-size: 10px;
+  color: #d7c6ac;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+#paDimensionsModule .pad-tab.active {
+  background: #c69443;
+  color: #100d08;
+  border-color: #e2b86a;
+  font-weight: 600;
+}
+
+.pad-visual {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #443521;
+  border-radius: 10px;
+  background: radial-gradient(
+    ellipse at center,
+    #282016,
+    #0d0c0a
+  );
+}
+
+.pad-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.pad-caption {
+  font-size: 10px;
+  letter-spacing: .3px;
+  line-height: 1.7;
+  text-align: center;
+  padding: 10px 12px;
+  color: #aa9b85;
+}
+
+.pad-weight {
+  margin-top: 12px;
+  padding: 12px;
+  text-align: center;
+  color: #e2b86a;
+  background: #15110d;
+  border: 1px solid #443521;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.pad-note {
+  text-align: center;
+  font-size: 10px;
+  color: #9c9387;
+  margin: 14px 0 0;
+  line-height: 1.6;
+}
+
+@media(max-width:600px) {
+
+  #paDimensionsModule .pad-title {
+    font-size: 28px;
+  }
+
+  .pad-measure strong {
+    font-size: 20px;
+  }
+
+  .pad-measure small {
+    font-size: 9px;
+  }
+
+  #paDimensionsModule .pad-tab {
+    font-size: 9px;
+    padding: 10px 3px;
+  }
+
+}
+
+</style>
+
+<script>
+
+(function() {
+
+"use strict";
+
+/* ==============================================
+   CONFIGURATION
+   ============================================== */
+
+var PAD_PERSONNE = 175;
+var PAD_MEUBLE_H = 75;
+var PAD_MEUBLE_L = 120;
+
+var PAD_STATE = {
+  oeuvre: null,
+  mode: "volume"
+};
+
+function padNombre(value) {
+
+  if (value === "" || value == null) {
+    return null;
+  }
+
+  var n = Number(
+    String(value).replace(",", ".")
+  );
+
+  return isFinite(n) && n > 0 ? n : null;
+
+}
+
+function padFormat(n) {
+
+  return Number(n).toLocaleString("fr-FR", {
+    maximumFractionDigits: 2
+  });
+
+}
+
+function padGet(id) {
+  return document.getElementById(id);
+}
+
+
+/* ==============================================
+   CREATION DU MODULE DANS LA FICHE OEUVRE
+   ============================================== */
+
+function padInstaller() {
+
+  if (padGet("paDimensionsModule")) {
+    return;
+  }
+
+  var info = document.querySelector(
+    "#antModal .modal-info"
+  );
+
+  if (!info) return;
+
+  var module = document.createElement("div");
+
+  module.id = "paDimensionsModule";
+  module.hidden = true;
+
+  module.innerHTML = `
+
+    <span class="pad-eyebrow">
+      PETER ANTS · À VOTRE ÉCHELLE
+    </span>
+
+    <h3 class="pad-title">
+      Les dimensions de l'œuvre
+    </h3>
+
+    <p class="pad-description">
+      Imaginez cette création dans votre intérieur
+      et découvrez ses proportions.
+    </p>
+
+    <div class="pad-measures">
+
+      <div class="pad-measure">
+        <strong id="padLargeur">—</strong>
+        <small>Largeur · cm</small>
+      </div>
+
+      <div class="pad-measure">
+        <strong id="padProfondeur">—</strong>
+        <small>Profondeur · cm</small>
+      </div>
+
+      <div class="pad-measure">
+        <strong id="padHauteur">—</strong>
+        <small>Hauteur · cm</small>
+      </div>
+
+    </div>
+
+    <div class="pad-tabs">
+
+      <button type="button"
+              class="pad-tab active"
+              data-pad-mode="volume"
+              aria-pressed="true">
+        DIMENSIONS 3D
+      </button>
+
+      <button type="button"
+              class="pad-tab"
+              data-pad-mode="personne"
+              aria-pressed="false">
+        TAILLE HUMAINE
+      </button>
+
+      <button type="button"
+              class="pad-tab"
+              data-pad-mode="interieur"
+              aria-pressed="false">
+        SUR UN MEUBLE
+      </button>
+
+    </div>
+
+    <div class="pad-visual">
+
+      <div id="padScene"></div>
+
+      <div class="pad-caption"
+           id="padCaption"></div>
+
+    </div>
+
+    <div id="padWeight"
+         class="pad-weight"
+         hidden></div>
+
+    <div class="pad-note">
+      Représentation indicative à échelle
+      proportionnelle.
+    </div>
+
+  `;
+
+  info.appendChild(module);
+
+  var buttons = module.querySelectorAll(
+    "[data-pad-mode]"
+  );
+
+  for (var i = 0; i < buttons.length; i++) {
+
+    buttons[i].addEventListener(
+      "click",
+      function() {
+
+        PAD_STATE.mode =
+          this.getAttribute("data-pad-mode");
+
+        padDessiner();
+
+      }
+    );
+
+  }
+
+}
+
+
+/* ==============================================
+   OUTILS DE DESSIN SVG
+   ============================================== */
+
+function padSvg(content) {
+
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
+         viewBox="0 0 420 300"
+         role="img"
+         aria-label="Visualisation proportionnelle de l'œuvre">
+
+      <defs>
+
+        <linearGradient id="padGold"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f2d69f"/>
+          <stop offset="50%" stop-color="#c69443"/>
+          <stop offset="100%" stop-color="#765221"/>
+        </linearGradient>
+
+        <linearGradient id="padWood"
+                        x1="0%" y1="0%"
+                        x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#604729"/>
+          <stop offset="50%" stop-color="#ab8653"/>
+          <stop offset="100%" stop-color="#604729"/>
+        </linearGradient>
+
+      </defs>
+
+      ${content}
+
+    </svg>
+  `;
+
+}
+
+function padTexte(x, y, texte, taille, couleur) {
+
+  return `
+    <text x="${x}"
+          y="${y}"
+          fill="${couleur || "#e2b86a"}"
+          font-size="${taille || 12}"
+          text-anchor="middle"
+          font-family="Arial,sans-serif">
+      ${texte}
+    </text>
+  `;
+
+}
+
+function padLigne(x1,y1,x2,y2,couleur) {
+
+  return `
+    <line x1="${x1}" y1="${y1}"
+          x2="${x2}" y2="${y2}"
+          stroke="${couleur || "#c69443"}"
+          stroke-width="1"/>
+  `;
+
+}
+
+function padHorizontal(x1,x2,y,texte) {
+
+  return padLigne(x1,y,x2,y)
+    + padLigne(x1,y-5,x1,y+5)
+    + padLigne(x2,y-5,x2,y+5)
+    + padTexte((x1+x2)/2,y+17,texte,12);
+
+}
+
+function padVertical(x,y1,y2,texte) {
+
+  var centre = (y1+y2)/2;
+
+  return padLigne(x,y1,x,y2)
+    + padLigne(x-5,y1,x+5,y1)
+    + padLigne(x-5,y2,x+5,y2)
+    + `
+      <text x="${x-9}" y="${centre}"
+            fill="#e2b86a"
+            font-size="12"
+            text-anchor="middle"
+            font-family="Arial,sans-serif"
+            transform="rotate(-90 ${x-9} ${centre})">
+        ${texte}
+      </text>
+    `;
+
+}
+
+
+/* ==============================================
+   MODE 1 — VOLUME EN 3D
+   ============================================== */
+
+function padVolume(w,d,h) {
+
+  var s = Math.min(
+    280 / (w + d * .60),
+    190 / (h + d * .40)
+  );
+
+  var a = w*s;
+  var b = h*s;
+
+  var dx = d*s*.60;
+  var dy = d*s*.40;
+
+  var x = (420-a-dx)/2;
+  var y = 235;
+
+  var top = y-b;
+
+  var content = `
+
+    <ellipse cx="210" cy="241"
+             rx="150" ry="12"
+             fill="#000" opacity=".3"/>
+
+    <!-- Volume frontal -->
+
+    <polygon
+      points="${x},${y}
+              ${x+a},${y}
+              ${x+a},${top}
+              ${x},${top}"
+      fill="#c69443"
+      fill-opacity=".08"
+      stroke="#d9b477"/>
+
+    <!-- Face supérieure -->
+
+    <polygon
+      points="${x},${top}
+              ${x+dx},${top-dy}
+              ${x+a+dx},${top-dy}
+              ${x+a},${top}"
+      fill="#c69443"
+      fill-opacity=".15"
+      stroke="#d9b477"/>
+
+    <!-- Face latérale -->
+
+    <polygon
+      points="${x+a},${top}
+              ${x+a+dx},${top-dy}
+              ${x+a+dx},${y-dy}
+              ${x+a},${y}"
+      fill="#c69443"
+      fill-opacity=".12"
+      stroke="#d9b477"/>
+
+    <!-- Arêtes arrière -->
+
+    <path
+      d="M${x} ${y}
+         L${x+dx} ${y-dy}
+         L${x+a+dx} ${y-dy}
+         M${x+dx} ${y-dy}
+         V${top-dy}"
+      fill="none"
+      stroke="#ac8953"
+      stroke-dasharray="4 5"/>
+
+  `;
+
+  content += padHorizontal(
+    x, x+a, y+14,
+    padFormat(w)+" cm"
+  );
+
+  content += padVertical(
+    x-20, top, y,
+    padFormat(h)+" cm"
+  );
+
+  content += padLigne(
+    x+a+12,y+4,
+    x+a+dx+12,y-dy+4
+  );
+
+  content += padTexte(
+    x+a+dx/2+17,
+    y-dy/2+22,
+    padFormat(d)+" cm",
+    11
+  );
+
+  content += padTexte(
+    210,20,
+    "VOLUME TOTAL DE L’ŒUVRE",
+    10,"#ad9a7f"
+  );
+
+  padGet("padScene").innerHTML =
+    padSvg(content);
+
+  padGet("padCaption").textContent =
+    "Largeur × profondeur × hauteur — " +
+    "volume occupé par la création.";
+
+}
+
+
+/* ==============================================
+   SILHOUETTE HUMAINE
+   ============================================== */
+
+function padPersonne(x,y,s) {
+
+  return `
+
+    <g transform="translate(${x} ${y})
+                  scale(${s})"
+       fill="#aaa59c">
+
+      <circle cx="27.5" cy="11" r="11"/>
+
+      <path d="
+        M20 24
+        Q27.5 21 35 24
+        L44 31
+        L54 79
+        Q55 85 48 85
+        L39 48
+        L39 91
+        L36 168
+        L46 175
+        H29
+        L27.5 109
+        L23 175
+        H6
+        L15 168
+        L15 91
+        L16 48
+        L7 85
+        Q0 86 0 79
+        L11 31
+        Z
+      "/>
+
+    </g>
+
+  `;
+
+}
+
+
+/* ==============================================
+   REPRESENTATION FRONTALE DE L'OEUVRE
+   ============================================== */
+
+function padCadreOeuvre(x,y,w,h) {
+
+  return `
+
+    <rect x="${x}" y="${y}"
+          width="${w}" height="${h}"
+          fill="#c69443"
+          fill-opacity=".10"
+          stroke="#e2b86a"
+          stroke-dasharray="5 4"/>
+
+    <image id="padPhotoOeuvre"
+           x="${x}" y="${y}"
+           width="${w}" height="${h}"
+           preserveAspectRatio="xMidYMax meet"/>
+
+    <rect x="${x}" y="${y+h-2}"
+          width="${w}" height="2"
+          fill="#c69443"/>
+
+  `;
+
+}
+
+
+/* ==============================================
+   CHARGEMENT DE LA PHOTO DETOUREE
+   ============================================== */
+
+function padChargerPhoto(photo) {
+
+  var image = padGet("padPhotoOeuvre");
+
+  if (!image || !photo) return;
+
+  try {
+
+    var adresse = new URL(
+      String(photo).trim(),
+      document.baseURI
+    );
+
+    if (
+      adresse.protocol !== "https:" &&
+      adresse.protocol !== "http:"
+    ) {
+      return;
+    }
+
+    image.addEventListener(
+      "error",
+      function() {
+        this.removeAttribute("href");
+        this.removeAttributeNS(
+          "http://www.w3.org/1999/xlink",
+          "href"
+        );
+      }
+    );
+
+    image.setAttribute(
+      "href", adresse.href
+    );
+
+    image.setAttributeNS(
+      "http://www.w3.org/1999/xlink",
+      "xlink:href",
+      adresse.href
+    );
+
+  } catch(error) {
+
+    console.warn(
+      "Peter Ants : photo dimensions invalide."
+    );
+
+  }
+
+}
+
+
+/* ==============================================
+   MODE 2 — COMPARAISON TAILLE HUMAINE
+   ============================================== */
+
+function padComparaison(w,h,photo) {
+
+  var sol = 245;
+
+  // Silhouette de 55 cm de large.
+  // Espacement de 25 cm.
+
+  var total = 55+25+w;
+
+  var s = Math.min(
+    300/total,
+    185/Math.max(PAD_PERSONNE,h)
+  );
+
+  var depart = (420-total*s)/2;
+
+  var px = depart;
+  var py = sol-PAD_PERSONNE*s;
+
+  var ox = depart+80*s;
+  var oy = sol-h*s;
+
+  var content = "";
+
+  content += padLigne(
+    15,sol,405,sol,"#6b5638"
+  );
+
+  content += padPersonne(px,py,s);
+
+  content += padCadreOeuvre(
+    ox,oy,w*s,h*s
+  );
+
+  content += padVertical(
+    px-15,py,sol,"175 cm"
+  );
+
+  content += padTexte(
+    px+27.5*s,
+    sol+20,
+    "Personne",10,"#b5aca0"
+  );
+
+  content += padHorizontal(
+    ox,ox+w*s,sol+7,
+    padFormat(w)+" cm"
+  );
+
+  content += padLigne(
+    ox+w*s+12,oy,
+    ox+w*s+12,sol
+  );
+
+  content += padTexte(
+    ox+w*s+22,
+    Math.max(32,oy-7),
+    padFormat(h)+" cm",
+    11
+  );
+
+  content += padTexte(
+    210,20,
+    "COMPARAISON À TAILLE HUMAINE",
+    10,"#ad9a7f"
+  );
+
+  padGet("padScene").innerHTML =
+    padSvg(content);
+
+  padChargerPhoto(photo);
+
+  padGet("padCaption").textContent =
+    "Comparaison proportionnelle avec " +
+    "une personne de 1,75 m.";
+
+}
+
+
+/* ==============================================
+   MODE 3 — MISE EN SITUATION SUR UN MEUBLE
+   ============================================== */
+
+function padInterieur(w,h,photo) {
+
+  var sol = 245;
+
+  var s = Math.min(
+    290/Math.max(PAD_MEUBLE_L,w),
+    190/(PAD_MEUBLE_H+h)
+  );
+
+  var meubleW = PAD_MEUBLE_L*s;
+  var meubleH = PAD_MEUBLE_H*s;
+
+  var mx = (420-meubleW)/2;
+  var my = sol-meubleH;
+
+  var ox = (420-w*s)/2;
+  var oy = my-h*s;
+
+  var content = `
+
+    <rect x="10" y="12"
+          width="400" height="233"
+          rx="6"
+          fill="#28241e"
+          opacity=".55"/>
+
+    <line x1="10" y1="${sol}"
+          x2="410" y2="${sol}"
+          stroke="#8a7658"/>
+
+    <!-- Plateau du meuble -->
+
+    <rect x="${mx}"
+          y="${my}"
+          width="${meubleW}"
+          height="${4*s}"
+          rx="1"
+          fill="url(#padWood)"/>
+
+    <!-- Pieds du meuble -->
+
+    <rect x="${mx+5*s}"
+          y="${my+4*s}"
+          width="${5*s}"
+          height="${meubleH-4*s}"
+          fill="#705333"/>
+
+    <rect x="${mx+meubleW-10*s}"
+          y="${my+4*s}"
+          width="${5*s}"
+          height="${meubleH-4*s}"
+          fill="#705333"/>
+
+    <!-- Traverse -->
+
+    <rect x="${mx+7*s}"
+          y="${my+10*s}"
+          width="${meubleW-14*s}"
+          height="${3*s}"
+          fill="#94734b"/>
+
+  `;
+
+  content += padCadreOeuvre(
+    ox,oy,w*s,h*s
+  );
+
+  content += padVertical(
+    mx-18,my,sol,"75 cm"
+  );
+
+  content += padHorizontal(
+    ox,ox+w*s,oy-22,
+    padFormat(w)+" cm"
+  );
+
+  content += padTexte(
+    210,sol+20,
+    "Console de 120 × 75 cm",
+    11,"#c6b89f"
+  );
+
+  content += padTexte(
+    210,18,
+    "MISE EN SITUATION",
+    10,"#ad9a7f"
+  );
+
+  padGet("padScene").innerHTML =
+    padSvg(content);
+
+  padChargerPhoto(photo);
+
+  padGet("padCaption").textContent =
+    w > PAD_MEUBLE_L
+    ? "Attention : l'œuvre dépasse la largeur du meuble."
+    : "Aperçu sur une console de 120 cm de large " +
+      "et 75 cm de haut.";
+
+}
+
+
+/* ==============================================
+   AFFICHAGE DES DIFFERENTS MODES
+   ============================================== */
+
+function padDessiner() {
+
+  var oeuvre = PAD_STATE.oeuvre;
+
+  if (!oeuvre || !oeuvre.dimensions) {
+    return;
+  }
+
+  var d = oeuvre.dimensions;
+
+  var largeur = padNombre(d.largeur);
+  var profondeur = padNombre(d.profondeur);
+  var hauteur = padNombre(d.hauteur);
+
+  if (!largeur || !profondeur || !hauteur) {
+    return;
+  }
+
+  var buttons = document.querySelectorAll(
+    "#paDimensionsModule [data-pad-mode]"
+  );
+
+  for (var i=0;i<buttons.length;i++) {
+
+    var active =
+      buttons[i].getAttribute("data-pad-mode")
+      === PAD_STATE.mode;
+
+    buttons[i].classList.toggle(
+      "active",active
+    );
+
+    buttons[i].setAttribute(
+      "aria-pressed",
+      active ? "true" : "false"
+    );
+
+  }
+
+  if (PAD_STATE.mode === "personne") {
+
+    padComparaison(
+      largeur,
+      hauteur,
+      d.photo
+    );
+
+  } else if (PAD_STATE.mode === "interieur") {
+
+    padInterieur(
+      largeur,
+      hauteur,
+      d.photo
+    );
+
+  } else {
+
+    padVolume(
+      largeur,
+      profondeur,
+      hauteur
+    );
+
+  }
+
+}
+
+
+/* ==============================================
+   CHARGEMENT DES DIMENSIONS DE CHAQUE OEUVRE
+   ============================================== */
+
+function padAfficher(oeuvre) {
+
+  padInstaller();
+
+  var module = padGet("paDimensionsModule");
+
+  if (!module) return;
+
+  module.hidden = true;
+
+  PAD_STATE.oeuvre = null;
+
+  if (!oeuvre || !oeuvre.dimensions) {
+    return;
+  }
+
+  var d = oeuvre.dimensions;
+
+  var largeur = padNombre(d.largeur);
+  var profondeur = padNombre(d.profondeur);
+  var hauteur = padNombre(d.hauteur);
+  var poids = padNombre(d.poids);
+
+  if (!largeur || !profondeur || !hauteur) {
+    return;
+  }
+
+  PAD_STATE.oeuvre = oeuvre;
+  PAD_STATE.mode = "volume";
+
+  padGet("padLargeur").textContent =
+    padFormat(largeur);
+
+  padGet("padProfondeur").textContent =
+    padFormat(profondeur);
+
+  padGet("padHauteur").textContent =
+    padFormat(hauteur);
+
+  var weight = padGet("padWeight");
+
+  if (poids) {
+
+    weight.textContent =
+      "Poids de l'œuvre : " +
+      padFormat(poids) + " kg";
+
+    weight.hidden = false;
+
+  } else {
+
+    weight.textContent = "";
+    weight.hidden = true;
+
+  }
+
+  module.hidden = false;
+
+  padDessiner();
+
+}
+
+
+/* ==============================================
+   INTEGRATION AVEC LE SITE PETER ANTS EXISTANT
+   Compatible avec la version mobile actuelle
+   ============================================== */
+
+if (typeof paOuvrirOeuvre === "function") {
+
+  var PAD_OUVERTURE_ORIGINALE =
+    paOuvrirOeuvre;
+
+  paOuvrirOeuvre = function(id) {
+
+    var retour =
+      PAD_OUVERTURE_ORIGINALE.apply(
+        this,arguments
+      );
+
+    try {
+
+      if (typeof PA !== "undefined" && PA.byId) {
+
+        padAfficher(PA.byId[id]);
+
+      }
+
+    } catch(error) {
+
+      console.warn(
+        "Peter Ants — module dimensions :",
+        error
+      );
+
+    }
+
+    return retour;
+
+  };
+
+} else {
+
+  console.warn(
+    "Peter Ants : fonction d'ouverture introuvable."
+  );
+
+}
+
+padInstaller();
+
+})();
+
+</script>
+
+<!-- FIN DU MODULE DIMENSIONS PETER ANTS -->
+
 </body>
 </html>
 
