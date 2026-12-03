@@ -1,35 +1,796 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peter Ants — Code intégral et aperçu</title><style>
-*{box-sizing:border-box}body{margin:0;background:#080807;color:#e7dcc8;font:15px/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px 18px}h1,h2{font-family:Georgia,serif;color:#e2b86a;font-weight:400}h1{font-size:42px;line-height:1.1;margin:12px 0}small,.muted{color:#b7aa98}section{border:1px solid #443521;background:#11100d;border-radius:12px;padding:20px;margin:20px 0}button,.btn{border:1px solid #c69443;background:#c69443;color:#100d08;border-radius:6px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;display:inline-block;text-decoration:none}button.secondary{background:transparent;color:#e2b86a}button:disabled{opacity:.45;cursor:not-allowed}input,textarea{width:100%;background:#090909;color:#e7dcc8;border:1px solid #514027;padding:9px;border-radius:5px;font:inherit}label{display:block;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}textarea{height:320px;font:12px/1.4 monospace}iframe{width:100%;height:740px;background:#050505;border:1px solid #443521}#padScene svg{display:block;width:100%;max-width:640px;margin:auto}#padCaption{text-align:center;color:#b7aa98;font-size:13px}.notice{border-left:3px solid #c69443;padding-left:13px}a{color:#e2b86a}#status{white-space:pre-wrap} .active{background:#e2b86a!important;color:#080807!important}
-</style></head><body><main><small>EAH CONFORMITÉ · PETER ANTS</small><h1>Code intégral & aperçu</h1><p>Génère un fichier index.html complet à partir du dépôt d'origine, sans modifier GitHub. Les fonctions existantes sont conservées.</p><section><h2>1. Informations à valider</h2><p class="notice">Ne publiez pas les mentions avec les champs « À compléter ». La franchise de TVA, les conditions commerciales, le médiateur et la conservation des données doivent être validés par Lionel Franc.</p><div class="grid"><label>SIRET<input id="siret" placeholder="14 chiffres"></label><label>Immatriculation RNE / RCS si applicable<input id="registre" placeholder="Registre et numéro"></label><label>Médiateur agréé<input id="mediateur" placeholder="Nom du médiateur désigné"></label><label>Adresse du médiateur<input id="medaddr"></label><label>Site du médiateur<input id="medsite" type="url" placeholder="https://…"></label><label>Conservation des demandes sans suite<input id="retention" value="12 mois après le dernier échange (proposition à valider)"></label></div></section><section><h2>2. Nouveau comparateur — démonstration</h2><p>Dimensions d'exemple modifiables. Le bras représente un avant-bras et une main de 45 cm, et non une mesure réelle d'un visiteur.</p><div class="grid"><label>Largeur (cm)<input id="w" type="number" min="1" max="1000" value="50"></label><label>Profondeur (cm)<input id="d" type="number" min="1" max="1000" value="30"></label><label>Hauteur (cm)<input id="h" type="number" min="1" max="1000" value="40"></label></div><div class="actions"><button data-demo="volume">Dimensions</button><button data-demo="personne" class="secondary active">Comparaison bras</button><button data-demo="interieur" class="secondary">Sur un meuble</button></div><div id="padScene"></div><p id="padCaption"></p></section><section><h2>3. Générer le code complet</h2><p>Chargez le fichier public d'origine automatiquement. Si le réseau bloque GitHub, récupérez le fichier depuis <a href="https://github.com/eahconform/Peter-Ants/blob/main/index.html" target="_blank" rel="noopener">le dépôt GitHub</a> (bouton Download raw file), puis sélectionnez-le ici.</p><div class="actions"><button id="load">Charger et générer le code</button></div><label>Ou importer le fichier index.html original<input id="upload" type="file" accept=".html,.htm,text/html"></label><p id="status" role="status">Aucun fichier chargé.</p><div class="actions"><button id="copy" disabled>Copier tout le code</button><button id="download" disabled>Télécharger index.html</button><button id="preview" disabled class="secondary">Afficher l’aperçu complet</button></div><textarea id="code" spellcheck="false" readonly placeholder="Le code intégral apparaîtra ici."></textarea></section><section id="previewSection" hidden><h2>4. Aperçu du site complet</h2><p>Les images et données en ligne peuvent dépendre de GitHub et Google. Les envois de formulaire sont désactivés dans cet aperçu.</p><iframe id="frame" title="Aperçu Peter Ants" sandbox="allow-scripts"></iframe></section></main><script>
-'use strict';
-const $g=id=>document.getElementById(id);
-function padGet(id){return document.getElementById(id)}
-function padFormat(n){return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2})}
-function padSvg(content){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="Comparaison indicative des dimensions"><defs><linearGradient id="padWood"><stop stop-color="#604729"/><stop offset=".5" stop-color="#ab8653"/><stop offset="1" stop-color="#604729"/></linearGradient></defs>${content}</svg>`}
-function padTexte(x,y,t,z,c){return `<text x="${x}" y="${y}" fill="${c||'#e2b86a'}" font-size="${z||12}" text-anchor="middle" font-family="Arial,sans-serif">${t}</text>`}
-function padLigne(x1,y1,x2,y2,c){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#c69443'}" stroke-width="1"/>`}
-function padHorizontal(x1,x2,y,t){return padLigne(x1,y,x2,y)+padLigne(x1,y-4,x1,y+4)+padLigne(x2,y-4,x2,y+4)+padTexte((x1+x2)/2,y+15,t,11)}
-function padVertical(x,y1,y2,t){return padLigne(x,y1,x,y2)+padLigne(x-4,y1,x+4,y1)+padLigne(x-4,y2,x+4,y2)+`<text x="${x-7}" y="${(y1+y2)/2}" transform="rotate(-90 ${x-7} ${(y1+y2)/2})" fill="#e2b86a" font-size="11" text-anchor="middle" font-family="Arial">${t}</text>`}
-function padFourmi(x,y,w,h){return `<g transform="translate(${x} ${y}) scale(${w/200} ${h/120})"><defs><radialGradient id="paAntMetal" cx="32%" cy="22%" r="78%"><stop stop-color="#f5d894"/><stop offset=".36" stop-color="#b7823d"/><stop offset=".74" stop-color="#6c4521"/><stop offset="1" stop-color="#271a10"/></radialGradient><linearGradient id="paAntLeg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eed096"/><stop offset=".45" stop-color="#a56d32"/><stop offset="1" stop-color="#61421e"/></linearGradient></defs><g fill="none" stroke="#1c130a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M98 51 77 25 43 14 29 3"/><path d="M105 48 109 19 135 3"/><path d="M112 51 145 29 190 17"/><path d="M98 69 77 95 43 106 29 117"/><path d="M105 72 109 101 135 117"/><path d="M112 69 145 91 190 103"/></g><g fill="none" stroke="url(#paAntLeg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M98 51 77 25 43 14 29 3"/><path d="M105 48 109 19 135 3"/><path d="M112 51 145 29 190 17"/><path d="M98 69 77 95 43 106 29 117"/><path d="M105 72 109 101 135 117"/><path d="M112 69 145 91 190 103"/><path d="M45 47 24 31 3 35 M45 73 24 89 3 85" stroke-width="2.5"/></g><g fill="url(#paAntMetal)" stroke="#35210f" stroke-width="1.3"><ellipse cx="53" cy="60" rx="25" ry="22"/><ellipse cx="80" cy="60" rx="8" ry="7"/><ellipse cx="103" cy="60" rx="22" ry="16"/><ellipse cx="127" cy="60" rx="7" ry="6"/><ellipse cx="162" cy="60" rx="37" ry="26"/></g><g fill="#17110d"><ellipse cx="40" cy="50" rx="4" ry="5"/><ellipse cx="40" cy="70" rx="4" ry="5"/></g><path d="M145 43 Q162 34 180 43" fill="none" stroke="#f7dc9b" stroke-width="2" opacity=".55"/></g>`}
-function padBras(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><defs><linearGradient id="paSkin" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#8d5140"/><stop offset=".25" stop-color="#c98d70"/><stop offset=".5" stop-color="#e8b99a"/><stop offset=".7" stop-color="#d49b7d"/><stop offset="1" stop-color="#9e604c"/></linearGradient><radialGradient id="paSkinLight"><stop stop-color="#f8d2b1" stop-opacity=".7"/><stop offset="1" stop-color="#e9b18f" stop-opacity="0"/></radialGradient></defs><path d="M1 22 Q0 16 6 13 Q13 10 18 11 L24 11 Q27 10 30 9 L34 7 Q37 5 38 6 Q40 7 38 9 L35 12 L42 12 Q45 12 45 13.3 Q45 14.5 42 14.5 L36 14.5 L43 15.3 Q45 15.5 45 16.8 Q45 18 42.5 18 L36 17.6 L42 18.6 Q44 19 43.6 20 Q43 21.3 41 21 L35.5 20.5 L39.8 22 Q41.6 22.6 40.7 23.8 Q39.8 24.9 37.5 24 L32 22.5 Q28 22 25 20.6 Q21 19.8 17 21.5 Q11 24.5 5 25 Q2 25.2 1 22Z" fill="url(#paSkin)" stroke="#784532" stroke-width=".35"/><ellipse cx="12" cy="16.2" rx="10" ry="4.2" fill="url(#paSkinLight)"/><ellipse cx="29" cy="15.5" rx="5.5" ry="4" fill="url(#paSkinLight)"/><g fill="none" stroke="#995e50" stroke-width=".28" opacity=".8" stroke-linecap="round"><path d="M24 12 Q26 16 25 19 M26 12.5 Q28 15 27 19 M31 11.6 Q33 14 32 17 M31 17 Q33 18.2 34 20 M6 20 Q13 18 21 17.8 M9 13.4 Q16 13 22 14.4"/></g><g fill="#f0c4aa" stroke="#b77865" stroke-width=".16"><path d="M42.5 12.4 Q44.7 12.4 44.6 13.5 L42.4 13.7Z"/><path d="M42.5 15.7 Q44.6 15.8 44.5 17 L42.3 17.1Z"/><path d="M41.5 19 Q43.2 19.3 43.1 20.1 L41.3 20.2Z"/></g></g>`}
-function padVolume(w,d,h){var s=Math.min(270/w,145/h,180/d),a=w*s,b=h*s,x=(420-a)/2,y=195-b;var content=padTexte(210,22,'SILHOUETTE INDICATIVE DE L’ŒUVRE',10,'#b4a185')+padFourmi(x,y,a,b)+padHorizontal(x,x+a,207,padFormat(w)+' cm')+padVertical(x-13,y,195,padFormat(h)+' cm');var l=d*s;content+=padTexte(210,250,'PROFONDEUR (VUE SÉPARÉE)',10,'#b4a185')+padHorizontal(210-l/2,210+l/2,267,padFormat(d)+' cm');padGet('padScene').innerHTML=padSvg(content);padGet('padCaption').textContent='Silhouette générique à proportions indicatives. La profondeur est représentée séparément.';}
-function padComparaison(w,h,photo){var s=Math.min(285/Math.max(w,45),112/h,4.2),a=w*s,b=h*s,x=(420-a)/2,y=154-b,ax=(420-45*s)/2,ay=235-25*s;var content=padTexte(210,19,'L’ŒUVRE À CÔTÉ D’UN AVANT-BRAS ET D’UNE MAIN',9,'#b4a185')+padFourmi(x,y,a,b)+padVertical(x-12,y,154,padFormat(h)+' cm')+padHorizontal(x,x+a,162,padFormat(w)+' cm')+padBras(ax,ay,s)+padHorizontal(ax,ax+45*s,264,'45 cm · référence indicative');padGet('padScene').innerHTML=padSvg(content);padGet('padCaption').textContent='Même échelle pour la largeur et la hauteur de la fourmi et le repère horizontal de 45 cm. Illustration, pas une photographie.';}
-function padCadreOeuvre(x,y,w,h){return `<g id="padAntFallback">${padFourmi(x,y,w,h)}</g><image id="padPhotoOeuvre" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;}
-function demoInterior(w,h){var s=Math.min(280/Math.max(w,120),185/(h+75)),mw=120*s,mh=75*s,x=(420-mw)/2,y=245-mh,aw=w*s,ah=h*s;padGet('padScene').innerHTML=padSvg(padTexte(210,20,'MISE EN SITUATION',10,'#b4a185')+`<rect x="${x}" y="${y}" width="${mw}" height="${4*s}" fill="url(#padWood)"/><rect x="${x+5*s}" y="${y+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/><rect x="${x+mw-10*s}" y="${y+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/>`+padFourmi((420-aw)/2,y-ah,aw,ah)+padTexte(210,270,'Console de 120 × 75 cm',11));padGet('padCaption').textContent='Aperçu indicatif sur une console.';}
-let mode='personne';function demo(){let [w,d,h]=['w','d','h'].map(k=>Math.min(1000,Math.max(1,Number($g(k).value)||1)));if(mode==='volume')padVolume(w,d,h);else if(mode==='personne')padComparaison(w,h);else demoInterior(w,h);document.querySelectorAll('[data-demo]').forEach(b=>b.classList.toggle('active',b.dataset.demo===mode));}document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{mode=b.dataset.demo;demo()});['w','d','h'].forEach(k=>$g(k).oninput=demo);demo();
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function legalContent(){const v=(id,placeholder)=>esc($g(id).value.trim()||placeholder);return `
-<style id="paLegalCss">.pa-legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;padding:20px 14px 0;color:#d7b777;font-size:12px}.pa-legal-links button,.pa-legal-inline{font:inherit;background:none;border:0;color:#e2b86a;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}.pa-legal-dialog{width:min(760px,94vw);max-height:88vh;overflow:auto;background:#11100d;color:#e7dcc8;border:1px solid #c69443;border-radius:10px;padding:28px;line-height:1.7;font-size:14px}.pa-legal-dialog::backdrop{background:#000c}.pa-legal-dialog h2,.pa-legal-dialog h3{color:#e2b86a;margin:16px 0 8px}.pa-legal-dialog h2{font-family:Georgia,serif;font-size:30px}.pa-legal-dialog a{color:#e2b86a;text-decoration:underline}.pa-legal-close{float:right;background:none;color:#e2b86a;border:1px solid #c69443;border-radius:5px;padding:7px 12px;cursor:pointer}.pa-rgpd-info{font-size:12px;line-height:1.6;color:#c9bdab;margin:15px 0}.pa-video-optin{color:#e7dcc8;background:#17130d;padding:25px;align-content:center;text-align:center;min-height:180px}.pa-video-optin button{color:#17130d;background:#e2b86a;border:0;padding:12px;margin:10px;cursor:pointer}.pa-legal-dialog[open]{display:block}@media(max-width:600px){.pa-legal-dialog{padding:18px}}</style>
-<div class="pa-legal-links" aria-label="Informations légales"><button type="button" data-pa-legal="paMentions">Mentions légales</button><button type="button" data-pa-legal="paConfidentialite">Confidentialité & cookies</button><button type="button" data-pa-legal="paCGV">Conditions de vente</button><button type="button" data-pa-legal="paMediation">Médiation</button><span>Création du site : EAH Conformité</span></div>
-<dialog class="pa-legal-dialog" id="paMentions" aria-labelledby="paMentionsTitre"><button class="pa-legal-close" type="button">Fermer ×</button><h2 id="paMentionsTitre">Mentions légales</h2><h3>Éditeur et directeur de la publication</h3><p>Peter Ants — Lionel Franc, entrepreneur individuel (EI), régime micro-entrepreneur.<br>45 Av. du Maréchal Foch, 13260 Cassis, France.<br>SIRET : ${v('siret','À compléter — SIRET réel')}<br>Immatriculation : ${v('registre','À compléter — RNE et RCS si applicable')}<br>Téléphone : <a href="tel:+33615138972">06 15 13 89 72</a><br>E-mail : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a><br>TVA non applicable, art. 293 B du CGI (sous réserve du régime effectivement applicable).</p><h3>Hébergement</h3><p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 415 448 6673 (coordonnée institutionnelle à confirmer). <a href="https://support.github.com/">Assistance GitHub</a>.</p><h3>Conception</h3><p>EAH Conformité — création et développement du site.</p><h3>Propriété intellectuelle</h3><p>Les œuvres, textes, photographies et autres éléments du site sont protégés par les droits de leurs titulaires. Toute reproduction ou utilisation non autorisée est interdite, sous réserve des exceptions légales. L’acquisition d’une œuvre matérielle ne transfère pas automatiquement les droits d’auteur.</p><h3>Informations de la galerie</h3><p>Les visuels et comparaisons de dimensions sont indicatifs. Les caractéristiques définitives sont précisées avant tout achat. Les droits légaux du consommateur restent applicables.</p></dialog>
-<dialog class="pa-legal-dialog" id="paConfidentialite" aria-labelledby="paConfTitre"><button class="pa-legal-close" type="button">Fermer ×</button><h2 id="paConfTitre">Confidentialité et cookies</h2><h3>Responsable et finalités</h3><p>Lionel Franc EI, Peter Ants, à l’adresse indiquée dans les mentions légales, traite vos coordonnées, demandes, messages et photos facultatives pour répondre, étudier votre projet, préparer un devis et, le cas échéant, gérer la vente. La base juridique est l’exécution de mesures précontractuelles sollicitées par vous, puis le contrat et les obligations légales le cas échéant. Les champs marqués d’un astérisque sont nécessaires à l’étude de la demande ; leur absence peut empêcher son traitement. Ne transmettez pas de données sensibles ou de photos de tiers sans autorisation.</p><h3>Destinataires et conservation</h3><p>Les données sont accessibles à l’artiste et aux prestataires techniques habilités, notamment Google Apps Script, Google Sheets, Google Drive, la messagerie et GitHub pour l’hébergement. Demandes sans suite : ${v('retention','À définir et appliquer')}. Dossiers clients : durée contractuelle puis archivage selon les délais de prescription applicables, généralement cinq ans pour les preuves contractuelles et dix ans pour les pièces comptables. Des transferts hors EEE peuvent intervenir via les prestataires ; les garanties applicables (décision d’adéquation ou clauses contractuelles types, selon le prestataire) doivent être vérifiées et peuvent être demandées au responsable.</p><h3>Vos droits</h3><p>Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, la portabilité lorsque applicable et exercer votre droit d’opposition dans les conditions du RGPD. Contact : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a>. Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr/">CNIL</a>. Aucune décision automatisée n’est prévue par le formulaire.</p><h3>Stockage local et contenus externes</h3><p>Le site utilise un cache local pour la galerie. Il peut être effacé depuis les paramètres de votre navigateur. Des polices et des images peuvent être chargées depuis des services externes (Google et hébergeurs d’images), qui reçoivent des données de connexion. Les vidéos YouTube ne sont chargées qu’après votre action volontaire sur le bouton d’activation ; cette autorisation vaut pour la vidéo en cours et cesse à la fermeture de la fiche. Pour en savoir plus : <a href="https://policies.google.com/privacy?hl=fr">confidentialité Google</a> et <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">confidentialité GitHub</a>.</p></dialog>
-<dialog class="pa-legal-dialog" id="paCGV" aria-labelledby="paCGVTitre"><button class="pa-legal-close" type="button">Fermer ×</button><h2 id="paCGVTitre">Conditions de vente</h2><p>Vendeur : Lionel Franc EI, Peter Ants, coordonnées dans les mentions légales. La galerie et le formulaire de projet ne constituent pas une commande ferme ni un paiement. Un devis ou une offre récapitule l’œuvre, ses caractéristiques, le prix total, les frais éventuels, le paiement et la date ou le délai de livraison avant toute acceptation. Les modalités définitives sont communiquées sur support durable avant la conclusion du contrat.</p><h3>Prix, paiement et livraison</h3><p>Les prix sont exprimés en euros. TVA non applicable, art. 293 B du CGI, si le régime est confirmé. Les moyens de paiement acceptés, frais et zones de livraison, éventuel acompte, date de livraison et modalités de retour sont précisés avant acceptation. À défaut de date convenue, le bien est livré sans retard injustifié et au plus tard dans les 30 jours suivant le contrat, sous réserve des règles légales applicables. Les recours légaux en cas de retard restent ouverts.</p><h3>Rétractation</h3><p>Pour les œuvres non personnalisées vendues à distance à un consommateur, le droit de rétractation est en principe de 14 jours à compter de la réception. Le client peut adresser sa décision dénuée d’ambiguïté par courrier ou e-mail. Les biens doivent être retournés au plus tard 14 jours après notification. Les frais directs de retour ne sont à sa charge que s’il en a été informé avant la vente. Le remboursement, y compris les frais de livraison standard, intervient dans le délai légal ; il peut être différé jusqu’à récupération du bien ou preuve de son expédition. L’exception prévue à l’article L.221-28, 3° du Code de la consommation concerne uniquement les biens confectionnés selon les spécifications du consommateur ou nettement personnalisés. Le seul caractère unique ou artisanal ne suffit pas.</p><p><strong>Formulaire type :</strong> À l’attention de Lionel Franc EI, 45 Av. du Maréchal Foch, 13260 Cassis, Lionel.cassis@free.fr. Je vous notifie ma rétractation du contrat portant sur le bien suivant : … ; commandé le … / reçu le … ; nom et adresse du consommateur : … ; date : … ; signature si envoi papier.</p><h3>Garanties légales et réclamations</h3><p>Les garanties légales de conformité (Code de la consommation, articles L.217-3 et suivants) et des vices cachés (Code civil, articles 1641 et suivants) s’appliquent dans leurs conditions légales. Le consommateur dispose en principe de deux ans à compter de la délivrance pour agir au titre de la conformité, et de deux ans à compter de la découverte du vice caché pour cette dernière garantie. Les recours incluent, selon le cas, réparation, remplacement, réduction du prix ou résolution. Les mentions réglementaires détaillées des garanties et les conditions commerciales définitives doivent être remises avant vente.</p><p>Réclamation : Lionel.cassis@free.fr. Après réclamation écrite préalable restée sans solution, médiation gratuite pour le consommateur auprès du médiateur désigné. Les juridictions compétentes sont déterminées selon les dispositions légales applicables.</p></dialog>
-<dialog class="pa-legal-dialog" id="paMediation" aria-labelledby="paMedTitre"><button class="pa-legal-close" type="button">Fermer ×</button><h2 id="paMedTitre">Médiation de la consommation</h2><p>Après une réclamation écrite préalable auprès de Peter Ants qui n’a pas abouti à une solution, le consommateur peut saisir gratuitement le médiateur compétent dans les conditions prévues par le Code de la consommation.</p><p>Nom : ${v('mediateur','À compléter — médiateur conventionné')}<br>Adresse : ${v('medaddr','À compléter')}<br>Site : ${v('medsite','À compléter')}</p><p>Contact réclamations : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a>.</p></dialog>
-<script id="paLegalScript">document.addEventListener('click',function(e){var b=e.target.closest('[data-pa-legal]');if(b){var d=document.getElementById(b.dataset.paLegal);if(d&&d.showModal&&!d.open)d.showModal();}var c=e.target.closest('.pa-legal-close');if(c)c.closest('dialog').close();});function paVideoConsent(video,url){var holder=video.parentElement;var box=holder.querySelector('.pa-video-optin');if(!box){box=document.createElement('div');box.className='pa-video-optin';holder.appendChild(box);}video.style.display='none';video.src='about:blank';box.hidden=false;box.replaceChildren();var p=document.createElement('p');p.textContent='Cette vidéo est hébergée sur YouTube. Son activation peut transmettre des données à Google et autoriser ses traceurs.';var b=document.createElement('button');b.type='button';b.textContent='Accepter et lire la vidéo';var n=document.createElement('button');n.type='button';n.textContent='Refuser';n.onclick=function(){box.hidden=true;video.style.display='none';var im=holder.querySelector('img');if(im&&im.getAttribute('src'))im.style.display='block';};b.onclick=function(){box.hidden=true;video.style.display='block';video.src=url;};box.append(p,b,n);}document.addEventListener('click',function(e){if(e.target.closest('#fermerOeuvre')||e.target.id==='antModal'){var b=document.querySelector('.pa-video-optin');if(b)b.hidden=true;}},true);document.addEventListener('keydown',function(e){if(e.key==='Escape'){var b=document.querySelector('.pa-video-optin');if(b)b.hidden=true;}});</scr`+`ipt>`;}
-function replaceOnce(s,needle,value){let i=s.indexOf(needle);if(i<0||s.indexOf(needle,i+needle.length)>=0)throw Error('Ancre absente ou ambiguë : '+needle.slice(0,80));return s.slice(0,i)+value+s.slice(i+needle.length)}
-function replaceFn(s,name,nextName,code){const start=s.indexOf('function '+name+'('),end=s.indexOf('function '+nextName+'(',start+1);if(start<0||end<0)throw Error('Module incompatible : '+name);return s.slice(0,start)+code+'\n\n'+s.slice(end)}
-function patch(source){let s=source.replace(/\r\n/g,'\n');if(s.includes('id="paLegalCss"'))throw Error('Le fichier contient déjà cette mise à jour. Utilisez la version originale.');if(!s.includes('PETER ANTS — MODULE VISUALISATION DES DIMENSIONS V9')||!s.includes('PA_API_URL'))throw Error('Le fichier sélectionné ne correspond pas à la version originale V9.');s=replaceOnce(s,'</footer>',legalContent()+'\n</footer>');const a=s.indexOf('      <label class="consent">'),b=s.indexOf('      </label>',a);if(a<0||b<0)throw Error('Formulaire original introuvable.');s=s.slice(0,a)+`      <p class="pa-rgpd-info">Lionel Franc EI utilise vos données pour étudier votre demande et vous recontacter (mesures précontractuelles). Les champs * sont nécessaires ; la photo est facultative. Vous disposez de droits sur vos données. <button class="pa-legal-inline" type="button" data-pa-legal="paConfidentialite">Lire la politique de confidentialité</button>.</p>\n      <label class="consent"><input type="checkbox" id="paConsentement" required><span>J’ai pris connaissance des informations relatives à mes données personnelles.</span></label>`+s.slice(b+'      </label>'.length);s=replaceFn(s,'padVolume','padPersonne',padFourmi.toString()+'\n'+padBras.toString()+'\n'+padVolume.toString());s=replaceFn(s,'padComparaison','padInterieur',padComparaison.toString());s=replaceFn(s,'padCadreOeuvre','padChargerPhoto',padCadreOeuvre.toString());s=replaceOnce(s,'DIMENSIONS 3D','DIMENSIONS');s=replaceOnce(s,'        TAILLE HUMAINE\n','        COMPARAISON BRAS\n');s=replaceOnce(s,'    image.addEventListener(\n      "error",','    image.addEventListener("load",function(){var ant=padGet("padAntFallback");if(ant)ant.style.display="none";});\n    image.addEventListener(\n      "error",');let count=0;s=s.replace(/video\.src = videoUrl;/g,()=>{count++;return 'paVideoConsent(video,videoUrl);'});if(count!==2)throw Error('Lecteur vidéo inattendu : '+count);s=s.replace(/if \(videoUrl\) \{/g,'var oldOptin = video.parentElement.querySelector(".pa-video-optin"); if(oldOptin) oldOptin.hidden=true;\n  if (videoUrl) {');return s;}
-let original='',output='';function generate(){try{output=patch(original);$g('code').value=output;['copy','download','preview'].forEach(k=>$g(k).disabled=false);$g('status').textContent='Code complet généré : '+output.split('\n').length.toLocaleString('fr-FR')+' lignes. Aucun changement publié sur GitHub. Vérifiez les informations légales avant publication.';}catch(e){output='';$g('code').value='';['copy','download','preview'].forEach(k=>$g(k).disabled=true);$g('status').textContent=e.message;}}
-$g('load').onclick=async()=>{try{$g('status').textContent='Chargement…';const urls=['https://raw.githubusercontent.com/eahconform/Peter-Ants/main/index.html','https://api.github.com/repos/eahconform/Peter-Ants/contents/index.html?ref=main'];let err;for(const url of urls){try{let r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);if(url.includes('api.github')){let j=await r.json();original=new TextDecoder().decode(Uint8Array.from(atob(j.content),c=>c.charCodeAt(0)));}else original=await r.text();generate();return;}catch(e){err=e;}}throw err;}catch(e){$g('status').textContent='Chargement direct impossible. Importez index.html depuis GitHub. '+e.message;}};
-$g('upload').onchange=async e=>{if(e.target.files[0]){original=await e.target.files[0].text();generate()}};['siret','registre','mediateur','medaddr','medsite','retention'].forEach(k=>$g(k).oninput=()=>{if(original)generate()});$g('copy').onclick=async()=>{try{await navigator.clipboard.writeText(output);$g('status').textContent='Code copié.';}catch(e){$g('code').focus();$g('code').select();try{if(document.execCommand('copy')){$g('status').textContent='Code copié.';return}}catch(_){}$g('status').textContent='Code sélectionné : utilisez Copier dans votre navigateur.';}};$g('download').onclick=()=>{const url=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};$g('preview').onclick=()=>{let p=output.replace('<head>','<head><base href="https://eahconform.github.io/Peter-Ants/"><script>document.addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();alert("Aperçu : aucun formulaire envoyé.");},true);const originalFetch=window.fetch;window.fetch=function(u,o){if(o&&String(o.method).toUpperCase()==="POST")return Promise.reject(new Error("Aperçu : POST bloqué"));return originalFetch.apply(this,arguments);};</scr'+'ipt>');$g('previewSection').hidden=false;$g('frame').srcdoc=p;$g('previewSection').scrollIntoView({behavior:'smooth'})};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Peter Ants - Créations artistiques de fourmis miniatures.">
+<title>Peter Ants | Créations de Fourmis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#050505;
+  --panel:#11100d;
+  --gold:#c69443;
+  --gold-light:#e2b86a;
+  --gold-dark:#7c5524;
+  --cream:#e7dcc8;
+  --text:#c9bdab;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:#050505;
+  color:var(--text);
+  font-family:Montserrat,sans-serif;
+}
+body.locked { overflow:hidden; }
+a { color:inherit;text-decoration:none; }
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+img { display:block;max-width:100%; }
+section { scroll-margin-top:100px; }
+header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(3,3,3,.95);
+  border-bottom:1px solid rgba(198,148,67,.25);
+  backdrop-filter:blur(12px);
+}
+.navbar {
+  width:min(1400px,94%);
+  min-height:90px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.logo-main {
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:36px;
+  letter-spacing:5px;
+  color:var(--gold-light);
+}
+.logo-small {
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+nav { display:flex;gap:30px; }
+nav a {
+  font-family:"Cormorant Garamond",serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#d1b98d;
+}
+nav a:hover { color:var(--gold-light); }
+.menu-toggle {
+  display:none;
+  border:0;
+  background:none;
+  color:var(--gold-light);
+  font-size:28px;
+}
+.hero {
+  display:grid;
+  grid-template-columns:45% 55%;
+  min-height:calc(100vh - 90px);
+}
+.hero-text {
+  padding:80px 8%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-family:"Cormorant Garamond",serif;
+}
+.hero h1 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:clamp(65px,7vw,115px);
+  line-height:.9;
+  font-weight:500;
+  letter-spacing:5px;
+  margin:24px 0;
+}
+.hero h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:#dab471;
+  letter-spacing:5px;
+  font-weight:400;
+}
+.hero p { line-height:2;max-width:570px; }
+.hero-image {
+  min-height:600px;
+  background:#111;
+  position:relative;
+  overflow:hidden;
+}
+.hero-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.hero-image::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right,#050505,transparent 35%);
+  pointer-events:none;
+}
+.gold-button {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:54px;
+  padding:12px 28px;
+  margin-top:28px;
+  width:fit-content;
+  border:1px solid var(--gold-dark);
+  background:transparent;
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:18px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.gold-button:hover {
+  background:var(--gold);
+  color:#050505;
+}
+.container {
+  width:min(1400px,92%);
+  margin:auto;
+  padding:90px 0;
+}
+.heading { text-align:center;margin-bottom:55px; }
+.heading small {
+  color:#9a753c;
+  letter-spacing:5px;
+  text-transform:uppercase;
+}
+.heading h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:clamp(42px,5vw,65px);
+  font-weight:400;
+  letter-spacing:4px;
+  margin:12px 0;
+}
+.heading p {
+  max-width:680px;
+  margin:20px auto;
+  line-height:1.9;
+  color:#988b79;
+}
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+.art-card {
+  border:1px solid rgba(198,148,67,.55);
+  background:linear-gradient(145deg,#16130e,#070706);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .3s,border-color .3s;
+}
+.art-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--gold-light);
+}
+.art-image {
+  height:390px;
+  position:relative;
+  background:#100e0a;
+}
+.art-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.art-number {
+  position:absolute;
+  top:15px;
+  left:15px;
+  padding:10px;
+  background:#050505c9;
+  border:1px solid var(--gold-dark);
+  color:var(--gold-light);
+}
+.art-info {
+  padding:25px 15px;
+  text-align:center;
+}
+.art-info h3 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:27px;
+  font-weight:500;
+  margin:0;
+}
+.art-subtitle {
+  color:#8c795d;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+  margin:10px 0;
+}
+.price {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:26px;
+  margin-top:18px;
+}
+.discover {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:14px;
+}
+.story {
+  background:#080807;
+  border-block:1px solid rgba(198,148,67,.15);
+}
+.story-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+.story-image {
+  border:1px solid var(--gold-dark);
+  padding:14px;
+}
+.story-image img {
+  width:100%;
+  max-height:570px;
+  object-fit:contain;
+}
+.story-text small {
+  color:var(--gold);
+  letter-spacing:4px;
+}
+.story-text h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:clamp(38px,5vw,55px);
+  font-weight:400;
+}
+.story-text p { line-height:2; }
+.custom-box {
+  min-height:400px;
+  border:1px solid var(--gold-dark);
+  padding:65px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),
+    url("naissance.jpg") center/cover;
+}
+.custom-content { max-width:650px; }
+.custom-content h2 {
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:48px;
+  font-weight:400;
+}
+.custom-content p { line-height:2; }
+.contact { text-align:center; }
+.contact h2 {
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:48px;
+  font-weight:400;
+}
+.contact p { line-height:1.9; }
+footer {
+  padding:55px 5% 25px;
+  border-top:1px solid var(--gold-dark);
+  background:#030303;
+}
+.footer-grid {
+  max-width:1400px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  gap:50px;
+}
+.footer-logo {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:32px;
+  letter-spacing:4px;
+}
+.footer-links { display:grid;gap:12px; }
+footer h4 {
+  color:var(--gold);
+  font-family:"Cormorant Garamond",serif;
+  letter-spacing:2px;
+}
+.socials { display:flex;gap:12px;flex-wrap:wrap; }
+.socials a {
+  border:1px solid var(--gold-dark);
+  color:var(--gold-light);
+  padding:12px;
+}
+.copyright {
+  text-align:center;
+  border-top:1px solid #302515;
+  padding-top:22px;
+  margin-top:45px;
+  font-size:12px;
+}
+/* MODALE OEUVRE */
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:#000e;
+}
+.modal.active { display:flex; }
+.modal-content {
+  width:min(1100px,100%);
+  max-height:90vh;
+  overflow:auto;
+  display:grid;
+  grid-template-columns:48% 52%;
+  border:1px solid var(--gold-dark);
+  background:#0b0a08;
+}
+.modal-media {
+  min-height:550px;
+  background:#000;
+}
+.modal-media img,
+.modal-media iframe {
+  width:100%;
+  height:100%;
+  min-height:550px;
+  object-fit:contain;
+  border:0;
+}
+.modal-info { padding:45px;position:relative; }
+.modal-info h2 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold-light);
+  font-size:50px;
+  font-weight:400;
+}
+.modal-info h3 {
+  font-family:"Cormorant Garamond",serif;
+  color:var(--gold);
+  font-size:24px;
+  font-weight:400;
+}
+.modal-info p { line-height:1.9;white-space:pre-line; }
+.modal-section {
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid #5c4528;
+}
+.close-modal {
+  position:absolute;
+  right:18px;
+  top:18px;
+  background:none;
+  border:1px solid var(--gold-dark);
+  color:var(--gold-light);
+  padding:8px 14px;
+  font-size:24px;
+}
+/* FORMULAIRE */
+#commandeModal {
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:#000e;
+  padding:15px;
+}
+#commandeModal.active { display:flex; }
+.commande-panel {
+  position:relative;
+  width:min(760px,100%);
+  max-height:94vh;
+  overflow:auto;
+  padding:40px;
+  background:linear-gradient(145deg,#15120d,#050505);
+  border:1px solid var(--gold);
+}
+.commande-panel h2 {
+  color:var(--gold-light);
+  font-family:"Cormorant Garamond",serif;
+  font-size:45px;
+  font-weight:400;
+  margin:10px 0 20px;
+}
+.commande-panel p { line-height:1.9;font-size:14px; }
+.commande-close {
+  position:absolute;
+  right:14px;
+  top:14px;
+  background:none;
+  color:var(--gold-light);
+  border:1px solid var(--gold-dark);
+  padding:7px 13px;
+  font-size:24px;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:25px;
+}
+.field { display:grid;gap:8px;min-width:0; }
+.field.full { grid-column:1/-1; }
+.field label { color:var(--gold-light);font-size:12px; }
+.field input,.field textarea,.field select {
+  width:100%;
+  padding:13px;
+  min-height:46px;
+  border:1px solid #73532c;
+  background:#0b0a08;
+  color:var(--cream);
+  font-size:15px;
+}
+.field textarea { min-height:110px;resize:vertical; }
+.form-note {
+  padding:20px;
+  margin:22px 0;
+  border:1px solid #73532c;
+  line-height:1.9;
+  font-size:13px;
+}
+.consent {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+.submit {
+  width:100%;
+  padding:16px;
+  background:var(--gold);
+  color:#050505;
+  border:0;
+  font-weight:600;
+}
+.submit:disabled { opacity:.55; }
+#commandeStatus {
+  margin-top:18px;
+  line-height:1.8;
+  font-size:13px;
+  white-space:pre-line;
+}
+#photoPreview {
+  display:none;
+  max-height:230px;
+  object-fit:contain;
+  margin-top:10px;
+}
+@media(max-width:1100px) {
+  .gallery { grid-template-columns:repeat(2,1fr); }
+  .hero { grid-template-columns:1fr; }
+  .hero-image { min-height:450px;height:55vh; }
+  .story-layout { grid-template-columns:1fr; }
+  .modal-content { grid-template-columns:1fr; }
+  .modal-media,.modal-media img,.modal-media iframe {
+    min-height:350px;
+    max-height:450px;
+  }
+}
+@media(max-width:850px) {
+  .navbar { min-height:75px; }
+  .menu-toggle { display:block; }
+  nav {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:#080807;
+    flex-direction:column;
+  }
+  nav.active { display:flex; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+@media(max-width:620px) {
+  .gallery { grid-template-columns:1fr; }
+  .art-image { height:430px; }
+  .hero-text { padding:65px 6%; }
+  .hero-image { height:360px;min-height:360px; }
+  .container { padding:65px 0; }
+  .custom-box { padding:30px; }
+  .custom-content h2 { font-size:36px; }
+  .modal-info { padding:45px 22px 25px; }
+  .modal-info h2 { font-size:38px; }
+  .commande-panel { padding:55px 20px 25px; }
+  .form-grid { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <a href="#accueil">
+      <span class="logo-main">PETER ANTS</span>
+      <span class="logo-small">Créations de Fourmis</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="#accueil">Accueil</a>
+      <a href="#collection">Collection</a>
+      <a href="#apropos">À propos</a>
+      <a href="#sur-mesure">Sur mesure</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="accueil">
+  <div class="hero-text">
+    <span class="eyebrow" id="heroLabel">CRÉATIONS ARTISTIQUES</span>
+    <h1 id="heroTitre">PETER<br>ANTS</h1>
+    <h2 id="heroSousTitre">L'ART EN MINUSCULE</h2>
+    <p id="heroDescription">
+      Des fourmis sculptées et mises en scène dans des
+      univers miniatures inspirés de notre quotidien.
+    </p>
+    <a class="gold-button" href="#collection">
+      Découvrir la collection
+    </a>
+  </div>
+  <div class="hero-image">
+    <img id="heroImage" src="guide.jpg"
+         alt="Création artistique Peter Ants">
+  </div>
+</section>
+<section id="collection">
+  <div class="container">
+    <div class="heading">
+      <small>Galerie artistique</small>
+      <h2 id="collectionTitre">LES CRÉATIONS</h2>
+      <p id="collectionDescription">
+        Entrez dans l'univers de Peter Ants.
+        Cliquez sur une œuvre pour découvrir son histoire.
+      </p>
+    </div>
+    <div class="gallery" id="paGallery">
+      <p>Chargement des créations...</p>
+    </div>
+  </div>
+</section>
+<section class="story" id="apropos">
+  <div class="container story-layout">
+    <div class="story-image">
+      <img id="aproposImage" src="tank.jpg"
+           alt="L'univers Peter Ants">
+    </div>
+    <div class="story-text">
+      <small>L'UNIVERS PETER ANTS</small>
+      <h2 id="aproposTitre">
+        Des petites fourmis. De grandes histoires.
+      </h2>
+      <p id="aproposP1"></p>
+      <p id="aproposP2"></p>
+      <p id="aproposP3"></p>
+    </div>
+  </div>
+</section>
+<section id="sur-mesure">
+  <div class="container">
+    <div class="custom-box" id="customBox">
+      <div class="custom-content">
+        <h2 id="surMesureTitre">
+          Une création unique pour vous
+        </h2>
+        <p id="surMesureDescription">
+          Peter Ants imagine des scènes de fourmis
+          personnalisées autour de votre univers.
+        </p>
+        <button class="gold-button" type="button"
+                id="ouvrirCommande">
+          Commander sur mesure
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="container contact">
+    <h2 id="contactTitre">CONTACTER PETER ANTS</h2>
+    <p id="contactDescription">
+      Pour l'achat d'une œuvre, une création personnalisée
+      ou une demande d'information.
+    </p>
+    <a class="gold-button" id="contactEmail"
+       href="mailto:Lionel.cassis@free.fr">
+      Envoyer un e-mail
+    </a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">PETER ANTS</div>
+      <p id="footerDescription">
+        Des œuvres miniatures qui racontent
+        de grandes histoires.
+      </p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <div class="footer-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#collection">Collection</a>
+        <a href="#apropos">À propos</a>
+        <a href="#sur-mesure">Sur mesure</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Réseaux sociaux</h4>
+      <div class="socials" id="socialLinks"></div>
+    </div>
+  </div>
+  <div class="copyright">
+    © <span id="year"></span> Peter Ants.
+    Tous droits réservés.
+  </div>
+</footer>
+<!-- MODALE DES OEUVRES -->
+<div class="modal" id="antModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <div class="modal-media">
+      <img id="modalImage" alt="">
+      <iframe id="modalVideo" title="Vidéo de l'œuvre"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+              style="display:none"></iframe>
+    </div>
+    <div class="modal-info">
+      <button class="close-modal" id="fermerOeuvre"
+              aria-label="Fermer">×</button>
+      <small id="modalNumber"></small>
+      <h2 id="modalTitle"></h2>
+      <p id="modalSubtitle"></p>
+      <div class="price" id="modalPrice"></div>
+      <div class="modal-section">
+        <h3>L'histoire de l'œuvre</h3>
+        <p id="modalStory"></p>
+      </div>
+      <div class="modal-section">
+        <h3>Le parallèle avec notre vie</h3>
+        <p id="modalParallel"></p>
+      </div>
+      <div class="modal-section">
+        <h3>Le message</h3>
+        <p id="modalMessage"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- FORMULAIRE SUR MESURE -->
+<div id="commandeModal" role="dialog"
+     aria-modal="true" aria-labelledby="commandeTitre">
+  <div class="commande-panel">
+    <button class="commande-close" id="fermerCommande"
+            type="button" aria-label="Fermer">×</button>
+    <small class="eyebrow">PETER ANTS · CRÉATION UNIQUE</small>
+    <h2 id="commandeTitre">
+      Imaginez votre œuvre sur mesure
+    </h2>
+    <p>
+      Chaque œuvre Peter Ants est une création unique.
+      Partagez votre univers, votre histoire et vos envies
+      pour permettre à l'artiste de trouver une première
+      inspiration.
+    </p>
+    <form id="commandeForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="paNom">Nom *</label>
+          <input id="paNom" name="nom"
+                 maxlength="100" required
+                 autocomplete="family-name">
+        </div>
+        <div class="field">
+          <label for="paPrenom">Prénom *</label>
+          <input id="paPrenom" name="prenom"
+                 maxlength="100" required
+                 autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="paEmail">E-mail *</label>
+          <input id="paEmail" name="email"
+                 type="email" maxlength="200"
+                 required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="paTelephone">Téléphone *</label>
+          <input id="paTelephone" name="telephone"
+                 type="tel" maxlength="40"
+                 required autocomplete="tel">
+        </div>
+        <div class="field full">
+          <label for="paTheme">Thème de l'œuvre *</label>
+          <select id="paTheme" name="theme" required>
+            <option value="">Choisir un thème</option>
+            <option>Profession / Métier</option>
+            <option>Passion / Sport</option>
+            <option>Famille / Naissance</option>
+            <option>Amour / Amitié</option>
+            <option>Souvenir / Événement</option>
+            <option>Humour / Scène de vie</option>
+            <option>Entreprise / Cadeau professionnel</option>
+            <option>Autre création personnalisée</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="paMessage">
+            Message ou symbolique de l'œuvre *
+          </label>
+          <textarea id="paMessage" name="message"
+            maxlength="3000" required
+            placeholder="Quelle histoire ou quel message souhaitez-vous transmettre ?"></textarea>
+        </div>
+        <div class="field full">
+          <label for="paDetails">
+            Détails particuliers
+          </label>
+          <textarea id="paDetails" name="details"
+            maxlength="5000"
+            placeholder="Décor, objets, personnages, couleurs, ambiance, position des fourmis..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="paDimensions">
+            Dimensions souhaitées
+          </label>
+          <input id="paDimensions" name="dimensions"
+                 maxlength="300"
+                 placeholder="Ex. : 30 × 20 × 20 cm, ou à définir">
+        </div>
+        <div class="field full">
+          <label for="paPhoto">
+            Photo d'inspiration (facultatif)
+          </label>
+          <input id="paPhoto" name="photo"
+                 type="file"
+                 accept="image/jpeg,image/png,image/webp">
+          <small>JPG, PNG ou WebP — 5 Mo maximum.</small>
+          <img id="photoPreview" alt="Aperçu de la photo">
+        </div>
+      </div>
+      <div class="form-note">
+        <strong style="color:#e2b86a">
+          Et après votre demande ?
+        </strong>
+        <p>
+          P
