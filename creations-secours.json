@@ -9,7 +9,7 @@
       "subtitle": "La Naissance",
       "price": "1 600€",
       "image": "naissance.jpg",
-      "video": "",
+      "video": "https://www.youtube-nocookie.com/embed/uaXhBXM9Y6A",
       "story": "Une fourmi émerge de son cocon et découvre pour la première fois le monde qui l'entoure. La scène représente cet instant fragile où quelque chose de nouveau apparaît, encore vulnérable mais déjà prêt à évoluer.",
       "parallel": "La naissance ne représente pas uniquement l'arrivée au monde. Elle évoque également le début d'une idée, d'un projet, d'une entreprise ou d'une nouvelle étape dans une vie. Toutes les grandes réalisations commencent par quelque chose de petit et de fragile.",
       "message": "Chaque commencement possède un potentiel immense. Il faut parfois protéger, nourrir et laisser grandir une idée avant qu'elle puisse révéler toute sa force.",
@@ -17,7 +17,7 @@
         "largeur": 60,
         "profondeur": 40,
         "hauteur": 50,
-        "poids": 3,
+        "poids": 1.5,
         "photo": ""
       }
     },
@@ -34,10 +34,10 @@
       "parallel": "Dans la vie humaine, les grandes réalisations reposent rarement sur une personne seule. Une entreprise, une équipe, une famille ou un groupe progresse lorsque chacun apporte une partie de sa force au collectif.",
       "message": "Individuellement petite, la fourmi devient redoutablement puissante lorsqu'elle agit avec les autres. L'union, l'organisation et la détermination permettent de franchir des obstacles qui semblaient impossibles.",
       "dimensions": {
-        "largeur": null,
-        "profondeur": null,
-        "hauteur": null,
-        "poids": null,
+        "largeur": 50,
+        "profondeur": 90,
+        "hauteur": 40,
+        "poids": 4,
         "photo": ""
       }
     },
@@ -209,7 +209,7 @@
       "subtitle": "La Naissance",
       "price": "1 600€",
       "image": "https://drive.google.com/thumbnail?id=1NpCMVUGOcK5_cvLo2hl7AuNbRwxNu370&sz=w1600",
-      "video": "",
+      "video": "https://www.youtube-nocookie.com/embed/uaXhBXM9Y6A",
       "story": "Une fourmi noire posée sur son enveloppe nymphale, juste au moment de son éclosion, capturant l’instant précis où la vie sur terre commence",
       "parallel": "vivre, ce n’est pas seulement avancer, mais apprendre à regarder derrière soi, à reconnaître ce qu’on a déjà traversé, avant de tracer la suite. Comme si le fait de se retourner un instant permettait de ralentir sans s’arrêter d’avancer",
       "message": "grandir est une étape de la vie, mais rester jeune dans son cœur est un choix",
@@ -217,7 +217,7 @@
         "largeur": 60,
         "profondeur": 40,
         "hauteur": 50,
-        "poids": 3,
+        "poids": 1.5,
         "photo": ""
       }
     },
@@ -424,5 +424,5 @@
       "image": ""
     }
   },
-  "updatedAt": "2026-12-02T15:07:47.781Z"
+  "updatedAt": "2026-12-03T22:47:55.980Z"
 }
