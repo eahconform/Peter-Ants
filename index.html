@@ -4,546 +4,810 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Peter Ants - Créations artistiques de fourmis miniatures.">
-<title>Peter Ants | Créations de Fourmis</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- PETER ANTS - SEO -->
+<title>Peter Ants | Sculptures artistiques et créations sur mesure à Cassis</title>
+<meta name="description" content="Découvrez Peter Ants, artiste à Cassis spécialisé dans les sculptures de fourmis, les œuvres miniatures originales et les créations artistiques personnalisées sur mesure.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Peter Ants">
+<meta name="theme-color" content="#050505">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://peter-ants.pages.dev/">
+
+<!-- GOOGLE SEARCH CONSOLE :
+Ajouter ici la balise de validation fournie par Google. -->
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Peter Ants">
+<meta property="og:title" content="Peter Ants - L'art en minuscule">
+<meta property="og:description" content="Sculptures de fourmis, créations artistiques originales et œuvres personnalisées à Cassis.">
+<meta property="og:url" content="https://peter-ants.pages.dev/">
+<meta property="og:image" content="https://peter-ants.pages.dev/guide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Peter Ants - L'art en minuscule">
+<meta name="twitter:description" content="Découvrez les créations artistiques de Peter Ants.">
+<meta name="twitter:image" content="https://peter-ants.pages.dev/guide.jpg">
+
+<link rel="icon" type="image/jpeg" href="guide.jpg">
+
+<!-- DONNEES STRUCTUREES GOOGLE -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://peter-ants.pages.dev/#artiste",
+      "name": "Peter Ants",
+      "alternateName": "Lionel Franc",
+      "jobTitle": "Artiste",
+      "url": "https://peter-ants.pages.dev/",
+      "image": "https://peter-ants.pages.dev/guide.jpg",
+      "workLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cassis",
+          "postalCode": "13260",
+          "addressCountry": "FR"
+        }
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://peter-ants.pages.dev/#website",
+      "name": "Peter Ants",
+      "url": "https://peter-ants.pages.dev/",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://peter-ants.pages.dev/#artiste"
+      }
+    }
+  ]
+}
+</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --black:#050505;
-  --panel:#11100d;
-  --gold:#c69443;
-  --gold-light:#e2b86a;
-  --gold-dark:#7c5524;
-  --cream:#e7dcc8;
-  --text:#c9bdab;
+:root{
+ --black:#050505;
+ --panel:#11100d;
+ --gold:#c69443;
+ --gold-light:#e2b86a;
+ --gold-dark:#7c5524;
+ --cream:#e7dcc8;
+ --text:#c9bdab;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--black);
+ color:var(--text);
+ font-family:Montserrat,Arial,sans-serif;
+}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+section{scroll-margin-top:100px}
+[hidden]{display:none!important}
+:focus-visible{
+ outline:2px solid var(--gold-light);
+ outline-offset:4px;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ background:rgba(3,3,3,.95);
+ border-bottom:1px solid rgba(198,148,67,.25);
+ backdrop-filter:blur(12px);
+}
+.navbar{
+ width:min(1400px,94%);
+ min-height:90px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:24px;
+}
+.logo-main{
+ display:block;
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:36px;
+ letter-spacing:5px;
+ color:var(--gold-light);
+}
+.logo-small{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-style:italic;
+ color:var(--gold);
+ letter-spacing:1px;
+}
+nav{display:flex;gap:30px}
+nav a{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ color:#d1b98d;
+}
+nav a:hover{color:var(--gold-light)}
+.menu-toggle{
+ display:none;
+ border:0;
+ background:none;
+ color:var(--gold-light);
+ font-size:28px;
+}
+.hero{
+ display:grid;
+ grid-template-columns:45% 55%;
+ min-height:calc(100vh - 90px);
+}
+.hero-text{
+ padding:80px 8%;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-family:"Cormorant Garamond",Georgia,serif;
+}
+.hero h1{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold-light);
+ font-size:clamp(65px,7vw,115px);
+ line-height:.9;
+ font-weight:500;
+ letter-spacing:5px;
+ margin:24px 0;
+}
+.hero h2{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:#dab471;
+ letter-spacing:5px;
+ font-weight:400;
+}
+.hero p{line-height:2;max-width:570px}
+.hero-image{
+ min-height:600px;
+ background:#111;
+ position:relative;
+ overflow:hidden;
+}
+.hero-image img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:center;
+}
+.hero-image::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(to right,#050505,transparent 35%);
+ pointer-events:none;
+}
+.gold-button{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ min-height:54px;
+ padding:12px 28px;
+ margin-top:28px;
+ width:fit-content;
+ max-width:100%;
+ border:1px solid var(--gold-dark);
+ background:transparent;
+ color:var(--gold-light);
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:18px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ text-align:center;
+}
+.gold-button:hover{
+ background:var(--gold);
+ color:#050505;
+}
+.container{
+ width:min(1400px,92%);
+ margin:auto;
+ padding:90px 0;
+}
+.heading{text-align:center;margin-bottom:55px}
+.heading small{
+ color:#b89356;
+ letter-spacing:5px;
+ text-transform:uppercase;
+}
+.heading h2{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold-light);
+ font-size:clamp(42px,5vw,65px);
+ font-weight:400;
+ letter-spacing:4px;
+ margin:12px 0;
+}
+.heading p{
+ max-width:680px;
+ margin:20px auto;
+ line-height:1.9;
+ color:#b0a390;
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:20px;
+}
+.art-card{
+ border:1px solid rgba(198,148,67,.55);
+ background:linear-gradient(145deg,#16130e,#070706);
+ overflow:hidden;
+ cursor:pointer;
+ transition:transform .3s,border-color .3s;
+}
+.art-card:hover{
+ transform:translateY(-6px);
+ border-color:var(--gold-light);
+}
+.art-image{
+ height:390px;
+ position:relative;
+ background:#100e0a;
+}
+.art-image img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+.art-number{
+ position:absolute;
+ top:15px;
+ left:15px;
+ padding:10px;
+ background:#050505c9;
+ border:1px solid var(--gold-dark);
+ color:var(--gold-light);
+}
+.art-info{padding:25px 15px;text-align:center}
+.art-info h3{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold-light);
+ font-size:27px;
+ font-weight:500;
+ margin:0;
+}
+.art-subtitle{
+ color:#b29c7b;
+ text-transform:uppercase;
+ letter-spacing:2px;
+ font-size:11px;
+ margin:10px 0;
+}
+.price{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold-light);
+ font-size:26px;
+ margin-top:18px;
+}
+.discover{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ margin-top:14px;
+}
+.story{
+ background:#080807;
+ border-block:1px solid rgba(198,148,67,.15);
+}
+.story-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:70px;
+ align-items:center;
+}
+.story-image{
+ border:1px solid var(--gold-dark);
+ padding:14px;
+}
+.story-image img{
+ width:100%;
+ max-height:570px;
+ object-fit:contain;
+}
+.story-text small{
+ color:var(--gold);
+ letter-spacing:4px;
+}
+.story-text h2{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold-light);
+ font-size:clamp(38px,5vw,55px);
+ font-weight:400;
+}
+.story-text p{line-height:2}
+.custom-box{
+ min-height:400px;
+ border:1px solid var(--gold-dark);
+ padding:65px;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),
+ url("naissance.jpg") center/cover;
+}
+.custom-content{max-width:650px}
+.custom-content h2{
+ color:var(--gold-light);
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:48px;
+ font-weight:400;
+}
+.custom-content p{line-height:2}
+.contact{text-align:center}
+.contact h2{
+ color:var(--gold-light);
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:48px;
+ font-weight:400;
+}
+.contact p{line-height:1.9}
+footer{
+ padding:55px 5% 25px;
+ border-top:1px solid var(--gold-dark);
+ background:#030303;
+}
+.footer-grid{
+ max-width:1400px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.2fr 1fr 1fr;
+ gap:50px;
+}
+.footer-logo{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold-light);
+ font-size:32px;
+ letter-spacing:4px;
+}
+.footer-links{display:grid;gap:12px}
+footer h4{
+ color:var(--gold);
+ font-family:"Cormorant Garamond",Georgia,serif;
+ letter-spacing:2px;
+}
+.socials{display:flex;gap:12px;flex-wrap:wrap}
+.socials a{
+ border:1px solid var(--gold-dark);
+ color:var(--gold-light);
+ padding:12px;
+}
+.copyright{
+ text-align:center;
+ border-top:1px solid #302515;
+ padding-top:22px;
+ margin-top:45px;
+ font-size:12px;
 }
 
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  background:#050505;
-  color:var(--text);
-  font-family:Montserrat,sans-serif;
-}
-body.locked { overflow:hidden; }
-a { color:inherit;text-decoration:none; }
-button,input,textarea,select { font:inherit; }
-button { cursor:pointer; }
-img { display:block;max-width:100%; }
-section { scroll-margin-top:100px; }
+/* MODALES */
 
-header {
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:rgba(3,3,3,.95);
-  border-bottom:1px solid rgba(198,148,67,.25);
-  backdrop-filter:blur(12px);
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:3000;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#000e;
 }
-.navbar {
-  width:min(1400px,94%);
-  min-height:90px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
+.modal.active{display:flex}
+.modal-content{
+ width:min(1100px,100%);
+ max-height:90vh;
+ overflow:auto;
+ display:grid;
+ grid-template-columns:48% 52%;
+ border:1px solid var(--gold-dark);
+ background:#0b0a08;
 }
-.logo-main {
-  display:block;
-  font-family:"Cormorant Garamond",serif;
-  font-size:36px;
-  letter-spacing:5px;
-  color:var(--gold-light);
-}
-.logo-small {
-  font-family:"Cormorant Garamond",serif;
-  font-style:italic;
-  color:var(--gold);
-  letter-spacing:1px;
-}
-nav { display:flex;gap:30px; }
-nav a {
-  font-family:"Cormorant Garamond",serif;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:#d1b98d;
-}
-nav a:hover { color:var(--gold-light); }
-.menu-toggle {
-  display:none;
-  border:0;
-  background:none;
-  color:var(--gold-light);
-  font-size:28px;
-}
-
-.hero {
-  display:grid;
-  grid-template-columns:45% 55%;
-  min-height:calc(100vh - 90px);
-}
-.hero-text {
-  padding:80px 8%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-.eyebrow {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-family:"Cormorant Garamond",serif;
-}
-.hero h1 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:clamp(65px,7vw,115px);
-  line-height:.9;
-  font-weight:500;
-  letter-spacing:5px;
-  margin:24px 0;
-}
-.hero h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:#dab471;
-  letter-spacing:5px;
-  font-weight:400;
-}
-.hero p { line-height:2;max-width:570px; }
-.hero-image {
-  min-height:600px;
-  background:#111;
-  position:relative;
-  overflow:hidden;
-}
-.hero-image img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-}
-.hero-image::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(to right,#050505,transparent 35%);
-  pointer-events:none;
-}
-
-.gold-button {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  min-height:54px;
-  padding:12px 28px;
-  margin-top:28px;
-  width:fit-content;
-  border:1px solid var(--gold-dark);
-  background:transparent;
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:18px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.gold-button:hover {
-  background:var(--gold);
-  color:#050505;
-}
-
-.container {
-  width:min(1400px,92%);
-  margin:auto;
-  padding:90px 0;
-}
-.heading { text-align:center;margin-bottom:55px; }
-.heading small {
-  color:#9a753c;
-  letter-spacing:5px;
-  text-transform:uppercase;
-}
-.heading h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:clamp(42px,5vw,65px);
-  font-weight:400;
-  letter-spacing:4px;
-  margin:12px 0;
-}
-.heading p {
-  max-width:680px;
-  margin:20px auto;
-  line-height:1.9;
-  color:#988b79;
-}
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:20px;
-}
-.art-card {
-  border:1px solid rgba(198,148,67,.55);
-  background:linear-gradient(145deg,#16130e,#070706);
-  overflow:hidden;
-  cursor:pointer;
-  transition:transform .3s,border-color .3s;
-}
-.art-card:hover {
-  transform:translateY(-6px);
-  border-color:var(--gold-light);
-}
-.art-image {
-  height:390px;
-  position:relative;
-  background:#100e0a;
-}
-.art-image img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.art-number {
-  position:absolute;
-  top:15px;
-  left:15px;
-  padding:10px;
-  background:#050505c9;
-  border:1px solid var(--gold-dark);
-  color:var(--gold-light);
-}
-.art-info {
-  padding:25px 15px;
-  text-align:center;
-}
-.art-info h3 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:27px;
-  font-weight:500;
-  margin:0;
-}
-.art-subtitle {
-  color:#8c795d;
-  text-transform:uppercase;
-  letter-spacing:2px;
-  font-size:11px;
-  margin:10px 0;
-}
-.price {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:26px;
-  margin-top:18px;
-}
-.discover {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin-top:14px;
-}
-
-.story {
-  background:#080807;
-  border-block:1px solid rgba(198,148,67,.15);
-}
-.story-layout {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:70px;
-  align-items:center;
-}
-.story-image {
-  border:1px solid var(--gold-dark);
-  padding:14px;
-}
-.story-image img {
-  width:100%;
-  max-height:570px;
-  object-fit:contain;
-}
-.story-text small {
-  color:var(--gold);
-  letter-spacing:4px;
-}
-.story-text h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:clamp(38px,5vw,55px);
-  font-weight:400;
-}
-.story-text p { line-height:2; }
-
-.custom-box {
-  min-height:400px;
-  border:1px solid var(--gold-dark);
-  padding:65px;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),
-    url("naissance.jpg") center/cover;
-}
-.custom-content { max-width:650px; }
-.custom-content h2 {
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:48px;
-  font-weight:400;
-}
-.custom-content p { line-height:2; }
-
-.contact { text-align:center; }
-.contact h2 {
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:48px;
-  font-weight:400;
-}
-.contact p { line-height:1.9; }
-
-footer {
-  padding:55px 5% 25px;
-  border-top:1px solid var(--gold-dark);
-  background:#030303;
-}
-.footer-grid {
-  max-width:1400px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.2fr 1fr 1fr;
-  gap:50px;
-}
-.footer-logo {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:32px;
-  letter-spacing:4px;
-}
-.footer-links { display:grid;gap:12px; }
-footer h4 {
-  color:var(--gold);
-  font-family:"Cormorant Garamond",serif;
-  letter-spacing:2px;
-}
-.socials { display:flex;gap:12px;flex-wrap:wrap; }
-.socials a {
-  border:1px solid var(--gold-dark);
-  color:var(--gold-light);
-  padding:12px;
-}
-.copyright {
-  text-align:center;
-  border-top:1px solid #302515;
-  padding-top:22px;
-  margin-top:45px;
-  font-size:12px;
-}
-
-/* MODALE OEUVRE */
-.modal {
-  position:fixed;
-  inset:0;
-  z-index:3000;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:#000e;
-}
-.modal.active { display:flex; }
-.modal-content {
-  width:min(1100px,100%);
-  max-height:90vh;
-  overflow:auto;
-  display:grid;
-  grid-template-columns:48% 52%;
-  border:1px solid var(--gold-dark);
-  background:#0b0a08;
-}
-.modal-media {
-  min-height:550px;
-  background:#000;
+.modal-media{
+ min-height:550px;
+ background:#000;
 }
 .modal-media img,
-.modal-media iframe {
-  width:100%;
-  height:100%;
-  min-height:550px;
-  object-fit:contain;
-  border:0;
+.modal-media iframe{
+ width:100%;
+ min-height:550px;
+ object-fit:contain;
+ border:0;
 }
-.modal-info { padding:45px;position:relative; }
-.modal-info h2 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold-light);
-  font-size:50px;
-  font-weight:400;
+.modal-info{padding:45px;position:relative}
+.modal-info h2{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold-light);
+ font-size:50px;
+ font-weight:400;
 }
-.modal-info h3 {
-  font-family:"Cormorant Garamond",serif;
-  color:var(--gold);
-  font-size:24px;
-  font-weight:400;
+.modal-info h3{
+ font-family:"Cormorant Garamond",Georgia,serif;
+ color:var(--gold);
+ font-size:24px;
+ font-weight:400;
 }
-.modal-info p { line-height:1.9;white-space:pre-line; }
-.modal-section {
-  margin-top:22px;
-  padding-top:18px;
-  border-top:1px solid #5c4528;
+.modal-info p{line-height:1.9;white-space:pre-line}
+.modal-section{
+ margin-top:22px;
+ padding-top:18px;
+ border-top:1px solid #5c4528;
 }
-.close-modal {
-  position:absolute;
-  right:18px;
-  top:18px;
-  background:none;
-  border:1px solid var(--gold-dark);
-  color:var(--gold-light);
-  padding:8px 14px;
-  font-size:24px;
+.close-modal{
+ position:absolute;
+ right:18px;
+ top:18px;
+ background:none;
+ border:1px solid var(--gold-dark);
+ color:var(--gold-light);
+ padding:8px 14px;
+ font-size:24px;
+}
+.video-notice{
+ padding:20px;
+ text-align:center;
+ font-size:13px;
+ line-height:1.7;
+ background:#15110c;
 }
 
 /* FORMULAIRE */
-#commandeModal {
-  position:fixed;
-  inset:0;
-  z-index:5000;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  background:#000e;
-  padding:15px;
+
+#commandeModal{
+ position:fixed;
+ inset:0;
+ z-index:5000;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ background:#000e;
+ padding:15px;
 }
-#commandeModal.active { display:flex; }
-.commande-panel {
-  position:relative;
-  width:min(760px,100%);
-  max-height:94vh;
-  overflow:auto;
-  padding:40px;
-  background:linear-gradient(145deg,#15120d,#050505);
-  border:1px solid var(--gold);
+#commandeModal.active{display:flex}
+.commande-panel{
+ position:relative;
+ width:min(760px,100%);
+ max-height:94vh;
+ overflow:auto;
+ padding:40px;
+ background:linear-gradient(145deg,#15120d,#050505);
+ border:1px solid var(--gold);
 }
-.commande-panel h2 {
-  color:var(--gold-light);
-  font-family:"Cormorant Garamond",serif;
-  font-size:45px;
-  font-weight:400;
-  margin:10px 0 20px;
+.commande-panel h2{
+ color:var(--gold-light);
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:45px;
+ font-weight:400;
+ margin:10px 0 20px;
 }
-.commande-panel p { line-height:1.9;font-size:14px; }
-.commande-close {
-  position:absolute;
-  right:14px;
-  top:14px;
-  background:none;
-  color:var(--gold-light);
-  border:1px solid var(--gold-dark);
-  padding:7px 13px;
-  font-size:24px;
+.commande-panel p{line-height:1.9;font-size:14px}
+.commande-close{
+ position:absolute;
+ right:14px;
+ top:14px;
+ background:none;
+ color:var(--gold-light);
+ border:1px solid var(--gold-dark);
+ padding:7px 13px;
+ font-size:24px;
 }
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-top:25px;
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ margin-top:25px;
 }
-.field { display:grid;gap:8px;min-width:0; }
-.field.full { grid-column:1/-1; }
-.field label { color:var(--gold-light);font-size:12px; }
-.field input,.field textarea,.field select {
-  width:100%;
-  padding:13px;
-  min-height:46px;
-  border:1px solid #73532c;
-  background:#0b0a08;
-  color:var(--cream);
-  font-size:15px;
+.field{display:grid;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{color:var(--gold-light);font-size:12px}
+.field input,.field textarea,.field select{
+ width:100%;
+ padding:13px;
+ min-height:46px;
+ border:1px solid #73532c;
+ background:#0b0a08;
+ color:var(--cream);
+ font-size:15px;
 }
-.field textarea { min-height:110px;resize:vertical; }
-.form-note {
-  padding:20px;
-  margin:22px 0;
-  border:1px solid #73532c;
-  line-height:1.9;
-  font-size:13px;
+.field textarea{min-height:110px;resize:vertical}
+.form-note{
+ padding:20px;
+ margin:22px 0;
+ border:1px solid #73532c;
+ line-height:1.9;
+ font-size:13px;
 }
-.consent {
-  display:flex;
-  gap:10px;
-  align-items:flex-start;
-  font-size:12px;
-  line-height:1.8;
-  margin-bottom:20px;
+.submit{
+ width:100%;
+ padding:16px;
+ background:var(--gold);
+ color:#050505;
+ border:0;
+ font-weight:600;
 }
-.submit {
-  width:100%;
-  padding:16px;
-  background:var(--gold);
-  color:#050505;
-  border:0;
-  font-weight:600;
+.submit:disabled{opacity:.55}
+#commandeStatus{
+ margin-top:18px;
+ line-height:1.8;
+ font-size:13px;
+ white-space:pre-line;
 }
-.submit:disabled { opacity:.55; }
-#commandeStatus {
-  margin-top:18px;
-  line-height:1.8;
-  font-size:13px;
-  white-space:pre-line;
-}
-#photoPreview {
-  display:none;
-  max-height:230px;
-  object-fit:contain;
-  margin-top:10px;
+#photoPreview{
+ display:none;
+ max-height:230px;
+ object-fit:contain;
+ margin-top:10px;
 }
 
-@media(max-width:1100px) {
-  .gallery { grid-template-columns:repeat(2,1fr); }
-  .hero { grid-template-columns:1fr; }
-  .hero-image { min-height:450px;height:55vh; }
-  .story-layout { grid-template-columns:1fr; }
-  .modal-content { grid-template-columns:1fr; }
-  .modal-media,.modal-media img,.modal-media iframe {
-    min-height:350px;
-    max-height:450px;
-  }
+/* MENTIONS LEGALES */
+
+.pa-legal{
+ max-width:1400px;
+ margin:35px auto 0;
+ border-top:1px solid #302515;
+ padding-top:15px;
+ font-size:13px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
 }
-@media(max-width:850px) {
-  .navbar { min-height:75px; }
-  .menu-toggle { display:block; }
-  nav {
-    display:none;
-    position:absolute;
-    top:75px;
-    left:0;
-    right:0;
-    padding:25px;
-    background:#080807;
-    flex-direction:column;
-  }
-  nav.active { display:flex; }
-  .footer-grid { grid-template-columns:1fr; }
+.pa-legal details{
+ border-bottom:1px solid #302515;
+ padding:14px 0;
+ scroll-margin-top:100px;
 }
-@media(max-width:620px) {
-  .gallery { grid-template-columns:1fr; }
-  .art-image { height:430px; }
-  .hero-text { padding:65px 6%; }
-  .hero-image { height:360px;min-height:360px; }
-  .container { padding:65px 0; }
-  .custom-box { padding:30px; }
-  .custom-content h2 { font-size:36px; }
-  .modal-info { padding:45px 22px 25px; }
-  .modal-info h2 { font-size:38px; }
-  .commande-panel { padding:55px 20px 25px; }
-  .form-grid { grid-template-columns:1fr; }
-  .field.full { grid-column:auto; }
+.pa-legal summary{
+ color:#d8b576;
+ cursor:pointer;
+ font-weight:500;
+}
+.pa-legal details p{
+ margin:12px 0;
+ color:#c9bdab;
+}
+.pa-legal h5{
+ font-size:14px;
+ color:#e2b86a;
+ margin:20px 0 5px;
+}
+.pa-legal a,.legal-link{
+ color:var(--gold-light);
+ text-decoration:underline;
+ text-underline-offset:3px;
+}
+.legal-box{
+ border:1px solid #73532c;
+ background:#100e0a;
+ padding:20px;
+ margin:20px 0;
+}
+.pa-legal-credit{
+ text-align:center;
+ color:#b3a28b;
+ font-size:12px;
+ margin:25px 0;
+}
+.text-button{
+ color:var(--gold-light);
+ background:transparent;
+ border:0;
+ text-decoration:underline;
+ padding:5px;
+ font-size:inherit;
+}
+
+/* GESTION DES TRACEURS */
+
+#paCookieBanner{
+ position:fixed;
+ bottom:18px;
+ right:18px;
+ z-index:9000;
+ width:min(430px,calc(100% - 36px));
+ padding:25px;
+ background:#11100d;
+ border:1px solid var(--gold);
+ box-shadow:0 10px 45px #000b;
+ max-height:90vh;
+ overflow:auto;
+}
+#paCookieBanner h2{
+ color:var(--gold-light);
+ font-family:"Cormorant Garamond",Georgia,serif;
+ font-weight:500;
+ font-size:28px;
+ margin:0 0 12px;
+}
+#paCookieBanner p{
+ font-size:12px;
+ line-height:1.8;
+}
+.cookie-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:18px;
+}
+.cookie-btn{
+ min-height:44px;
+ background:transparent;
+ color:var(--gold-light);
+ border:1px solid var(--gold);
+ padding:12px;
+ font-size:12px;
+}
+.cookie-btn:hover{
+ background:var(--gold);
+ color:#050505;
+}
+.cookie-options{
+ margin:15px 0;
+ border-top:1px solid #443521;
+}
+.cookie-options label{
+ display:flex;
+ align-items:flex-start;
+ gap:12px;
+ margin:15px 0;
+ font-size:12px;
+ line-height:1.7;
+}
+.cookie-options input{
+ accent-color:var(--gold);
+}
+.cookie-options small{
+ display:block;
+ color:#b7aa98;
+}
+.cookie-wide{grid-column:1/-1}
+
+/* MODULE DIMENSIONS */
+
+#paDimensionsModule{
+ margin-top:30px;
+ padding-top:26px;
+ border-top:1px solid rgba(198,148,67,.35);
+ min-width:0;
+}
+.pad-eyebrow{
+ display:block;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:3px;
+ margin-bottom:10px;
+}
+#paDimensionsModule .pad-title{
+ color:var(--gold-light);
+ font-size:32px;
+ margin:0 0 12px;
+}
+.pad-description{
+ font-size:12px;
+ line-height:1.6;
+ margin:0 0 20px;
+}
+.pad-measures{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+ margin-bottom:20px;
+}
+.pad-measure{
+ background:#14110d;
+ border:1px solid #443521;
+ border-radius:8px;
+ padding:14px 5px;
+ text-align:center;
+}
+.pad-measure strong{
+ display:block;
+ color:var(--gold-light);
+ font-size:24px;
+ font-weight:500;
+}
+.pad-measure small{
+ color:#b7aa98;
+ font-size:10px;
+}
+.pad-visual{
+ overflow:hidden;
+ border:1px solid #443521;
+ border-radius:10px;
+ background:radial-gradient(ellipse at center,#282016,#0d0c0a);
+}
+.pad-visual svg{
+ display:block;
+ width:100%;
+ height:auto;
+}
+.pad-caption,.pad-note{
+ font-size:11px;
+ line-height:1.7;
+ text-align:center;
+ padding:10px;
+ color:#b7aa98;
+}
+.pad-weight{
+ margin-top:12px;
+ padding:12px;
+ text-align:center;
+ color:var(--gold-light);
+ background:#15110d;
+ border:1px solid #443521;
+ border-radius:6px;
+ font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .hero{grid-template-columns:1fr}
+ .hero-image{min-height:450px;height:55vh}
+ .story-layout{grid-template-columns:1fr}
+ .modal-content{grid-template-columns:1fr}
+ .modal-media,.modal-media img,.modal-media iframe{
+  min-height:350px;
+  max-height:450px;
+ }
+ .modal-media{max-height:none}
+}
+@media(max-width:850px){
+ .navbar{min-height:75px}
+ .menu-toggle{display:block}
+ nav{
+  display:none;
+  position:absolute;
+  top:75px;
+  left:0;
+  right:0;
+  padding:25px;
+  background:#080807;
+  flex-direction:column;
+ }
+ nav.active{display:flex}
+ .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .gallery{grid-template-columns:1fr}
+ .art-image{height:430px}
+ .hero-text{padding:65px 6%}
+ .hero-image{height:360px;min-height:360px}
+ .container{padding:65px 0}
+ .custom-box{padding:30px}
+ .custom-content h2{font-size:36px}
+ .modal-info{padding:45px 22px 25px}
+ .modal-info h2{font-size:38px}
+ .commande-panel{padding:55px 20px 25px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .pad-measure strong{font-size:20px}
+ .logo-main{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{
+  transition:none!important;
+  animation:none!important;
+ }
 }
 </style>
 </head>
@@ -551,2415 +815,2712 @@ footer h4 {
 <body>
 
 <header>
-  <div class="navbar">
-    <a href="#accueil">
-      <span class="logo-main">PETER ANTS</span>
-      <span class="logo-small">Créations de Fourmis</span>
-    </a>
+ <div class="navbar">
+  <a href="#accueil">
+   <span class="logo-main">PETER ANTS</span>
+   <span class="logo-small">Créations de Fourmis</span>
+  </a>
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false">☰</button>
+  <button class="menu-toggle" id="menuToggle"
+   type="button" aria-label="Ouvrir le menu"
+   aria-controls="navigation"
+   aria-expanded="false">☰</button>
 
-    <nav id="navigation">
-      <a href="#accueil">Accueil</a>
-      <a href="#collection">Collection</a>
-      <a href="#apropos">À propos</a>
-      <a href="#sur-mesure">Sur mesure</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+  <nav id="navigation">
+   <a href="#accueil">Accueil</a>
+   <a href="#collection">Collection</a>
+   <a href="#apropos">À propos</a>
+   <a href="#sur-mesure">Sur mesure</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
 </header>
 
 <main>
 
 <section class="hero" id="accueil">
-  <div class="hero-text">
-    <span class="eyebrow" id="heroLabel">CRÉATIONS ARTISTIQUES</span>
-    <h1 id="heroTitre">PETER<br>ANTS</h1>
-    <h2 id="heroSousTitre">L'ART EN MINUSCULE</h2>
-    <p id="heroDescription">
-      Des fourmis sculptées et mises en scène dans des
-      univers miniatures inspirés de notre quotidien.
-    </p>
-    <a class="gold-button" href="#collection">
-      Découvrir la collection
-    </a>
-  </div>
+ <div class="hero-text">
+  <span class="eyebrow" id="heroLabel">CRÉATIONS ARTISTIQUES</span>
+  <h1 id="heroTitre">PETER<br>ANTS</h1>
+  <h2 id="heroSousTitre">L'ART EN MINUSCULE</h2>
 
-  <div class="hero-image">
-    <img id="heroImage" src="guide.jpg"
-         alt="Création artistique Peter Ants">
-  </div>
+  <p id="heroDescription">
+   Des fourmis sculptées et mises en scène dans des
+   univers miniatures inspirés de notre quotidien.
+  </p>
+
+  <a class="gold-button" href="#collection">
+   Découvrir la collection
+  </a>
+ </div>
+
+ <div class="hero-image">
+  <img id="heroImage" src="guide.jpg"
+   alt="Sculpture de fourmi - création artistique Peter Ants"
+   fetchpriority="high">
+ </div>
 </section>
 
 <section id="collection">
-  <div class="container">
-    <div class="heading">
-      <small>Galerie artistique</small>
-      <h2 id="collectionTitre">LES CRÉATIONS</h2>
-      <p id="collectionDescription">
-        Entrez dans l'univers de Peter Ants.
-        Cliquez sur une œuvre pour découvrir son histoire.
-      </p>
-    </div>
-
-    <div class="gallery" id="paGallery">
-      <p>Chargement des créations...</p>
-    </div>
+ <div class="container">
+  <div class="heading">
+   <small>Galerie artistique</small>
+   <h2 id="collectionTitre">LES CRÉATIONS</h2>
+   <p id="collectionDescription">
+    Entrez dans l'univers de Peter Ants.
+    Cliquez sur une œuvre pour découvrir son histoire.
+   </p>
   </div>
+
+  <div class="gallery" id="paGallery">
+   <p>Chargement des créations...</p>
+  </div>
+
+  <noscript>
+   <p>
+    Découvrez les sculptures de fourmis et les créations
+    artistiques personnalisées de Peter Ants à Cassis.
+    Contactez l'artiste pour découvrir les œuvres disponibles.
+   </p>
+   <a href="mailto:Lionel.cassis@free.fr">Contacter Peter Ants</a>
+  </noscript>
+ </div>
 </section>
 
 <section class="story" id="apropos">
-  <div class="container story-layout">
-    <div class="story-image">
-      <img id="aproposImage" src="tank.jpg"
-           alt="L'univers Peter Ants">
-    </div>
-
-    <div class="story-text">
-      <small>L'UNIVERS PETER ANTS</small>
-      <h2 id="aproposTitre">
-        Des petites fourmis. De grandes histoires.
-      </h2>
-      <p id="aproposP1"></p>
-      <p id="aproposP2"></p>
-      <p id="aproposP3"></p>
-    </div>
+ <div class="container story-layout">
+  <div class="story-image">
+   <img id="aproposImage" src="tank.jpg"
+    alt="Œuvre miniature de l'artiste Peter Ants"
+    loading="lazy">
   </div>
+
+  <div class="story-text">
+   <small>L'UNIVERS PETER ANTS</small>
+   <h2 id="aproposTitre">
+    Des petites fourmis. De grandes histoires.
+   </h2>
+   <p id="aproposP1">
+    Peter Ants est un univers artistique consacré aux
+    sculptures de fourmis et aux scènes miniatures.
+   </p>
+   <p id="aproposP2">
+    Chaque création raconte une histoire inspirée
+    de notre quotidien, de nos passions et de nos émotions.
+   </p>
+   <p id="aproposP3">
+    À Cassis, l'artiste imagine également des œuvres
+    personnalisées autour de vos propres histoires.
+   </p>
+  </div>
+ </div>
 </section>
 
 <section id="sur-mesure">
-  <div class="container">
-    <div class="custom-box" id="customBox">
-      <div class="custom-content">
-        <h2 id="surMesureTitre">
-          Une création unique pour vous
-        </h2>
-        <p id="surMesureDescription">
-          Peter Ants imagine des scènes de fourmis
-          personnalisées autour de votre univers.
-        </p>
-        <button class="gold-button" type="button"
-                id="ouvrirCommande">
-          Commander sur mesure
-        </button>
-      </div>
-    </div>
+ <div class="container">
+  <div class="custom-box" id="customBox">
+   <div class="custom-content">
+    <h2 id="surMesureTitre">
+     Une création unique pour vous
+    </h2>
+    <p id="surMesureDescription">
+     Peter Ants imagine des scènes de fourmis
+     personnalisées autour de votre univers.
+    </p>
+    <button class="gold-button" type="button"
+     id="ouvrirCommande">
+     Demander un devis personnalisé
+    </button>
+    <p style="font-size:12px">
+     Demande gratuite et sans engagement.
+    </p>
+   </div>
   </div>
+ </div>
 </section>
 
 <section id="contact">
-  <div class="container contact">
-    <h2 id="contactTitre">CONTACTER PETER ANTS</h2>
-    <p id="contactDescription">
-      Pour l'achat d'une œuvre, une création personnalisée
-      ou une demande d'information.
-    </p>
-    <a class="gold-button" id="contactEmail"
-       href="mailto:Lionel.cassis@free.fr">
-      Envoyer un e-mail
-    </a>
-  </div>
+ <div class="container contact">
+  <h2 id="contactTitre">CONTACTER PETER ANTS</h2>
+  <p id="contactDescription">
+   Pour l'achat d'une œuvre, une création personnalisée
+   ou une demande d'information.
+  </p>
+
+  <a class="gold-button" id="contactEmail"
+   href="mailto:Lionel.cassis@free.fr">
+   Envoyer un e-mail
+  </a>
+
+  <p>
+   <a href="tel:+33615138972">06 15 13 89 72</a>
+   · Cassis, France
+  </p>
+ </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-logo">PETER ANTS</div>
-      <p id="footerDescription">
-        Des œuvres miniatures qui racontent
-        de grandes histoires.
-      </p>
-    </div>
-
-    <div>
-      <h4>Navigation</h4>
-      <div class="footer-links">
-        <a href="#accueil">Accueil</a>
-        <a href="#collection">Collection</a>
-        <a href="#apropos">À propos</a>
-        <a href="#sur-mesure">Sur mesure</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-
-    <div>
-      <h4>Réseaux sociaux</h4>
-      <div class="socials" id="socialLinks"></div>
-    </div>
+ <div class="footer-grid">
+  <div>
+   <div class="footer-logo">PETER ANTS</div>
+   <p id="footerDescription">
+    Des œuvres miniatures qui racontent
+    de grandes histoires.
+   </p>
   </div>
 
-  <div class="copyright">
-    © <span id="year"></span> Peter Ants.
-    Tous droits réservés.
+  <div>
+   <h4>Navigation</h4>
+   <div class="footer-links">
+    <a href="#accueil">Accueil</a>
+    <a href="#collection">Collection</a>
+    <a href="#apropos">À propos</a>
+    <a href="#sur-mesure">Sur mesure</a>
+    <a href="#contact">Contact</a>
+   </div>
   </div>
-  <!-- INFORMATIONS LEGALES PETER ANTS -->
-  <style>
-    .pa-legal{max-width:1400px;margin:35px auto 0;border-top:1px solid #302515;padding-top:15px;font-size:12px;line-height:1.9}
-    .pa-legal details{border-bottom:1px solid #302515;padding:10px 0}
-    .pa-legal summary{color:#d8b576;cursor:pointer;font-weight:500;list-style-position:inside}
-    .pa-legal details p{margin:12px 0;color:#c9bdab}
-    .pa-legal h5{font-size:13px;color:#e2b86a;margin:15px 0 5px}
-    .pa-legal a{text-decoration:underline;text-underline-offset:3px}
-    .pa-legal-credit{text-align:center;color:#9c8b73;font-size:11px;margin:20px 0 0}
-  </style>
-  <div class="pa-legal">
-    <details id="mentions-legales">
-      <summary>Mentions légales</summary>
-      <h5>Éditeur et directeur de la publication</h5>
-      <p>Lionel Franc, entrepreneur individuel (EI), sous le régime de la micro-entreprise, exerçant sous le nom Peter Ants.<br>
-      Adresse professionnelle : 45 avenue du Maréchal Foch, 13260 Cassis, France.<br>
-      SIRET : [À COMPLÉTER AVEC LE VÉRITABLE NUMÉRO].<br>
-      Immatriculation RNE / RCS si applicable : [À COMPLÉTER].<br>
-      Téléphone : <a href="tel:+33615138972">06 15 13 89 72</a><br>
-      E-mail : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a><br>
-      TVA non applicable, art. 293 B du CGI (sous réserve du bénéfice effectif de la franchise en base).</p>
-      <h5>Hébergement</h5>
-      <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>
-      Téléphone : +1 415 448 6673.<br>
-      Site : <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a>.</p>
-      <h5>Création du site et propriété intellectuelle</h5>
-      <p>Conception et réalisation : EAH Conformité. Les œuvres, photographies, textes et autres contenus protégés appartiennent à leurs titulaires respectifs. Toute reproduction ou utilisation non autorisée est interdite, sauf exceptions légales. Les dimensions et mises en situation sont indicatives ; les caractéristiques exactes peuvent être confirmées auprès de l’artiste.</p>
-    </details>
-    <details id="confidentialite">
-      <summary>Politique de confidentialité et traceurs</summary>
-      <p>Responsable du traitement : Lionel Franc EI (Peter Ants), aux coordonnées indiquées dans les mentions légales.</p>
-      <p>Le formulaire recueille le nom, le prénom, l’adresse électronique, le téléphone, les informations sur le projet et, facultativement, une photographie. Les champs obligatoires permettent d’étudier et de traiter votre demande ; à défaut, celle-ci peut ne pas être traitée. Les données servent à répondre, préparer un devis, échanger sur la création et, le cas échéant, exécuter la commande. Base légale : mesures précontractuelles à votre demande et exécution du contrat ; obligations légales pour les documents comptables. La photo est facultative ; ne transmettez pas de données sensibles ni de photos de tiers sans autorisation.</p>
-      <p>Les données sont destinées à l’artiste et aux prestataires techniques nécessaires (GitHub et services Google Apps Script, Sheets et Drive). Ces prestataires peuvent traiter des données hors de l’Espace économique européen ; les garanties applicables doivent être vérifiées auprès d’eux. Durées de conservation des demandes, photos et données clients : [À PRÉCISER SELON LA POLITIQUE EFFECTIVEMENT APPLIQUÉE]. Les pièces comptables sont conservées conformément aux obligations légales.</p>
-      <p>Vous disposez, dans les conditions du RGPD, de droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité, selon la base légale applicable. Pour les exercer : <a href="mailto:Lionel.cassis@free.fr">Lionel.cassis@free.fr</a>. Vous pouvez saisir la <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
-      <p>Le site utilise un stockage local pour faciliter le chargement de la collection, des polices Google Fonts et peut intégrer des vidéos YouTube. Ces services externes peuvent recevoir des données techniques et utiliser des traceurs. Les traitements et l’éventuel recueil du consentement préalable pour les traceurs non nécessaires doivent être vérifiés avant publication.</p>
-    </details>
-    <details id="conditions-vente">
-      <summary>Informations commerciales et médiation</summary>
-      <p>Le formulaire sur mesure constitue une demande de contact et d’étude du projet, et non une commande ferme ni un paiement. Avant toute vente, les caractéristiques, le prix total, les frais, les modalités de règlement et de livraison, les délais ainsi que les conditions de vente doivent être communiqués au client.</p>
-      <p>Pour les contrats conclus à distance, le consommateur bénéficie en principe d’un délai de rétractation de 14 jours à compter de la réception du bien. Ce droit ne s’applique pas aux biens confectionnés selon ses spécifications ou nettement personnalisés (article L.221-28, 3° du Code de la consommation). Le caractère artistique ou unique d’une œuvre ne suffit pas à lui seul à exclure ce droit. Les garanties légales applicables restent dues. Les CGV définitives et le formulaire type de rétractation doivent être complétés si les ventes sont conclues à distance.</p>
-      <h5>Médiateur de la consommation</h5>
-      <p>Après une réclamation écrite préalable auprès de Peter Ants restée sans solution, le consommateur peut saisir gratuitement le médiateur conventionné compétent.<br>
-      Nom : [À COMPLÉTER]<br>
-      Adresse postale : [À COMPLÉTER]<br>
-      Site internet : [À COMPLÉTER].</p>
-    </details>
-    <p class="pa-legal-credit">Site créé par EAH Conformité.</p>
+
+  <div>
+   <h4>Réseaux sociaux</h4>
+   <div class="socials" id="socialLinks"></div>
+
+   <h4>Informations légales</h4>
+   <div class="footer-links">
+    <a href="#mentions-legales" data-legal>Mentions légales</a>
+    <a href="#conditions-vente" data-legal>Conditions générales de vente</a>
+    <a href="#confidentialite" data-legal>Confidentialité</a>
+    <a href="#retractation" data-legal>Droit de rétractation</a>
+    <button class="text-button" type="button"
+     id="paCookieSettings">
+     Gérer mes préférences de confidentialité
+    </button>
+   </div>
   </div>
+ </div>
+
+ <div class="copyright">
+  © <span id="year"></span> Peter Ants.
+  Tous droits réservés.
+ </div>
+
+ <div class="pa-legal">
+
+ <!-- MENTIONS LEGALES -->
+
+ <details id="mentions-legales">
+  <summary>Mentions légales</summary>
+
+  <h5>Éditeur du site</h5>
+  <p>
+   Lionel Franc EI, entrepreneur individuel sous
+   le régime de la micro-entreprise, exerçant
+   sous le nom commercial Peter Ants.
+  </p>
+
+  <p>
+   Activité : création et vente d'œuvres artistiques,
+   sculptures miniatures et créations personnalisées.
+  </p>
+
+  <p>
+   Adresse professionnelle :<br>
+   45 avenue du Maréchal Foch<br>
+   13260 Cassis, France.
+  </p>
+
+  <!-- ZONE A COMPLETER AVEC LE JUSTIFICATIF OFFICIEL -->
+  <p>
+   SIREN : [SIREN À COMPLÉTER]<br>
+   SIRET : [SIRET À COMPLÉTER]<br>
+   Immatriculation : informations du RNE et,
+   le cas échéant, du RCS à compléter avec
+   le justificatif d'immatriculation.
+  </p>
+
+  <p>
+   Téléphone :
+   <a href="tel:+33615138972">06 15 13 89 72</a><br>
+   E-mail :
+   <a href="mailto:Lionel.cassis@free.fr">
+    Lionel.cassis@free.fr
+   </a><br>
+   Directeur de la publication : Lionel Franc.
+  </p>
+
+  <p>
+   TVA non applicable, article 293 B du CGI,
+   dans le cadre du régime de franchise en base.
+  </p>
+
+  <h5>Hébergement</h5>
+  <p>
+   Cloudflare, Inc.<br>
+   101 Townsend Street<br>
+   San Francisco, CA 94107<br>
+   États-Unis.<br>
+   Téléphone : +1 888 993 5273<br>
+   Site :
+   <a href="https://www.cloudflare.com/"
+    target="_blank" rel="noopener noreferrer">
+    www.cloudflare.com
+   </a>
+  </p>
+
+  <h5>Propriété intellectuelle</h5>
+  <p>
+   Les œuvres, photographies, textes et créations
+   originales présentés sur ce site sont protégés
+   par les dispositions du Code de la propriété
+   intellectuelle.
+  </p>
+
+  <p>
+   Toute reproduction, représentation, diffusion
+   ou exploitation sans autorisation préalable
+   du titulaire des droits est interdite,
+   sauf exceptions prévues par la loi.
+  </p>
+
+  <p>
+   L'acquisition d'une œuvre physique n'entraîne
+   pas automatiquement la cession des droits
+   de propriété intellectuelle associés.
+  </p>
+
+  <p>
+   Conception et réalisation du site :
+   EAH Conformité.
+  </p>
+
+  <h5>Informations sur les œuvres</h5>
+  <p>
+   Les mises en situation et représentations
+   proportionnelles sont indicatives.
+   Les caractéristiques essentielles, les matériaux,
+   les dimensions, le prix et la disponibilité
+   sont confirmés avant toute vente.
+   Cette indication ne limite pas les garanties
+   et les droits légaux du consommateur.
+  </p>
+ </details>
+
+ <!-- CGV -->
+
+ <details id="conditions-vente">
+  <summary>Conditions générales de vente (CGV)</summary>
+
+  <p>Version du 5 décembre 2026.</p>
+
+  <h5>Article 1 — Identité du vendeur</h5>
+  <p>
+   Les ventes sont réalisées par Lionel Franc EI,
+   exerçant sous le nom Peter Ants,
+   45 avenue du Maréchal Foch,
+   13260 Cassis, France.
+  </p>
+  <p>
+   Les coordonnées et informations d'immatriculation
+   figurent dans les mentions légales.
+  </p>
+
+  <h5>Article 2 — Objet</h5>
+  <p>
+   Les présentes conditions s'appliquent aux ventes
+   d'œuvres artistiques physiques, existantes ou
+   personnalisées, proposées aux consommateurs.
+  </p>
+
+  <h5>Article 3 — Demandes et devis</h5>
+  <p>
+   Les demandes de devis sont gratuites et sans
+   engagement. L'envoi du formulaire présent sur
+   ce site ne constitue ni une commande ferme,
+   ni une obligation de paiement.
+  </p>
+  <p>
+   Les devis sont valables pendant 30 jours à compter
+   de leur date d'émission.
+   Avant acceptation, le client reçoit les caractéristiques
+   essentielles de l'œuvre, le prix total, les frais
+   éventuels, les délais de réalisation ou de livraison,
+   les modalités de paiement et les présentes CGV.
+  </p>
+  <p>
+   La commande est conclue après acceptation écrite
+   du devis par le client et confirmation par le vendeur.
+   Une confirmation contractuelle est communiquée sur
+   un support durable, notamment par e-mail.
+  </p>
+
+  <h5>Article 4 — Prix</h5>
+  <p>
+   Les prix sont exprimés en euros, toutes taxes
+   comprises. TVA non applicable, article 293 B du CGI,
+   lorsque le régime de franchise en base s'applique.
+  </p>
+  <p>
+   Les éventuels frais de livraison sont indiqués
+   avant l'acceptation de la commande.
+   Aucuns frais supplémentaires non acceptés
+   par le client ne seront facturés.
+  </p>
+
+  <h5>Article 5 — Paiement</h5>
+  <p>
+   Le règlement est effectué par virement bancaire.
+   Pour une création personnalisée, un acompte de 30 %
+   est demandé après validation du devis.
+   Le solde est réglé avant expédition ou lors
+   de la remise de l'œuvre.
+  </p>
+  <p>
+   Les règles relatives aux acomptes ne font pas
+   obstacle aux droits légaux du consommateur,
+   notamment en matière de remboursement,
+   de rétractation et d'inexécution du contrat.
+  </p>
+  <p>
+   Le site ne collecte aucune coordonnée bancaire
+   et ne propose pas de paiement en ligne.
+  </p>
+
+  <h5>Article 6 — Créations personnalisées</h5>
+  <p>
+   Les caractéristiques de la création sont définies
+   avec le client : thème, dimensions, matériaux,
+   composition, tarif et délai.
+  </p>
+  <p>
+   Toute modification ayant une incidence sur le prix
+   ou le délai nécessite l'accord préalable du client.
+  </p>
+
+  <h5>Article 7 — Livraison</h5>
+  <p>
+   Les livraisons sont proposées en France métropolitaine.
+   Les modalités, frais et délais sont précisés
+   dans le devis ou la confirmation de commande.
+   Le retrait à Cassis est possible sur rendez-vous.
+  </p>
+  <p>
+   À défaut de date ou délai convenu,
+   la livraison intervient au plus tard dans
+   les 30 jours suivant la conclusion du contrat.
+  </p>
+  <p>
+   En cas de retard, le consommateur peut exercer
+   ses droits conformément aux articles L.216-6
+   et suivants du Code de la consommation.
+  </p>
+  <p>
+   Le risque de perte ou de détérioration est transféré
+   au client lors de la prise de possession physique
+   du bien, sous réserve des exceptions légales.
+  </p>
+
+  <h5>Article 8 — Droit de rétractation</h5>
+  <p>
+   Pour l'achat à distance d'une œuvre existante,
+   le consommateur dispose en principe de 14 jours
+   à compter de sa réception pour exercer son droit
+   de rétractation sans justification.
+  </p>
+  <p>
+   Conformément à l'article L.221-28, 3° du Code
+   de la consommation, ce droit ne s'applique pas
+   aux biens confectionnés selon les spécifications
+   du consommateur ou nettement personnalisés.
+   Le simple caractère unique ou artistique
+   d'une œuvre ne suffit pas à exclure ce droit.
+  </p>
+  <p>
+   Les modalités complètes figurent dans la rubrique
+   <a href="#retractation" data-legal>
+    Droit de rétractation
+   </a>.
+  </p>
+
+  <h5>Article 9 — Garanties légales</h5>
+
+  <div class="legal-box">
+   <strong>Garanties légales du consommateur</strong>
+
+   <p>
+    La garantie légale de conformité s'exerce pendant
+    deux ans à compter de la délivrance du bien.
+    Pour les œuvres neuves, le consommateur doit établir
+    l'existence du défaut et non sa date d'apparition.
+   </p>
+
+   <p>
+    La mise en conformité s'effectue, selon les conditions
+    légales, par réparation ou remplacement sans frais,
+    dans un délai maximal de trente jours et sans
+    inconvénient majeur pour le consommateur.
+   </p>
+
+   <p>
+    Une réparation au titre de cette garantie prolonge
+    celle-ci de six mois. Lorsque le consommateur demande
+    une réparation et que le vendeur impose un remplacement,
+    une nouvelle garantie de deux ans court à compter
+    de la délivrance du bien de remplacement.
+   </p>
+
+   <p>
+    Une réduction du prix ou la résolution du contrat
+    peut être demandée dans les cas prévus par la loi,
+    notamment lorsque la mise en conformité est refusée,
+    tardive, impossible, entraîne un inconvénient majeur
+    ou ne permet pas de supprimer le défaut.
+    Un défaut suffisamment grave peut justifier une
+    résolution ou une réduction immédiate du prix.
+    Un défaut mineur ne permet pas la résolution.
+   </p>
+
+   <p>
+    L'immobilisation du bien pour réparation ou remplacement
+    suspend la durée de garantie restant à courir.
+    Lorsque des éléments numériques sont concernés,
+    les obligations légales de fourniture et de mise à jour
+    restent applicables.
+   </p>
+
+   <p>
+    Ces droits résultent des articles L.217-1 à L.217-32
+    du Code de la consommation. L'obstruction de mauvaise
+    foi à cette garantie peut entraîner l'amende civile
+    prévue par l'article L.241-5.
+   </p>
+
+   <p>
+    Le consommateur bénéficie également de la garantie
+    des vices cachés, conformément aux articles 1641
+    à 1649 du Code civil. L'action doit être engagée
+    dans les deux ans suivant la découverte du vice,
+    sous réserve des autres délais légaux applicables.
+    Elle peut permettre une réduction du prix ou
+    le remboursement contre restitution du bien.
+   </p>
+
+   <p>
+    Texte réglementaire de référence :
+    <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000045981314"
+     target="_blank" rel="noopener noreferrer">
+     annexe à l'article D.211-2 du Code de la consommation.
+    </a>
+   </p>
+  </div>
+
+  <p>
+   Pour exercer ces garanties, contactez le vendeur
+   par e-mail ou courrier postal aux coordonnées
+   des mentions légales. Aucune disposition
+   des présentes CGV ne réduit les garanties légales.
+  </p>
+
+  <h5>Article 10 — Propriété intellectuelle</h5>
+  <p>
+   La vente d'une œuvre matérielle ne comporte
+   pas de cession automatique des droits d'auteur.
+   Toute cession éventuelle fait l'objet
+   d'un accord distinct.
+  </p>
+
+  <h5>Article 11 — Données personnelles</h5>
+  <p>
+   Les données sont traitées dans les conditions
+   définies dans la
+   <a href="#confidentialite" data-legal>
+    politique de confidentialité
+   </a>.
+  </p>
+
+  <h5>Article 12 — Réclamations et médiation</h5>
+  <p>
+   Pour toute réclamation, le consommateur peut
+   contacter Peter Ants à l'adresse
+   Lionel.cassis@free.fr ou par courrier postal.
+  </p>
+
+  <p>
+   Après une réclamation écrite préalable restée
+   sans solution, le consommateur peut saisir
+   gratuitement le médiateur de la consommation
+   compétent, dans les conditions prévues aux articles
+   L.612-1 et suivants du Code de la consommation.
+  </p>
+
+  <!-- ZONE MEDIATEUR A COMPLETER -->
+  <div class="legal-box" id="mediateur">
+   <strong>Médiateur de la consommation</strong>
+   <p>
+    Nom : [MÉDIATEUR À COMPLÉTER]<br>
+    Adresse : [ADRESSE DU MÉDIATEUR]<br>
+    Site internet : [SITE DU MÉDIATEUR]
+   </p>
+  </div>
+
+  <h5>Article 13 — Droit applicable</h5>
+  <p>
+   Les présentes conditions sont soumises au droit
+   français, sans priver le consommateur des
+   protections impératives qui lui sont applicables.
+   En cas de litige, le consommateur conserve
+   le droit de saisir toute juridiction compétente
+   selon les règles légales.
+  </p>
+ </details>
+
+ <!-- RETRACTATION -->
+
+ <details id="retractation">
+  <summary>Droit et formulaire de rétractation</summary>
+
+  <h5>Conditions d'exercice</h5>
+  <p>
+   Pour les ventes à distance concernées, vous disposez
+   d'un délai de 14 jours suivant la réception
+   de votre œuvre pour notifier votre décision
+   de vous rétracter.
+  </p>
+  <p>
+   Adressez une déclaration dénuée d'ambiguïté
+   au vendeur par e-mail ou courrier postal.
+   Vous pouvez utiliser le formulaire proposé ci-dessous,
+   sans que son utilisation soit obligatoire.
+  </p>
+  <p>
+   Vous devez retourner l'œuvre au plus tard
+   dans les 14 jours suivant votre notification.
+   Les frais directs de retour restent à votre charge
+   si vous en avez été informé avant la commande.
+   Pour une œuvre ne pouvant être renvoyée normalement
+   par voie postale, le coût de retour applicable
+   doit être communiqué avant la vente.
+  </p>
+  <p>
+   Le remboursement comprend les sommes versées,
+   y compris les frais de livraison standard,
+   dans un délai maximal de 14 jours à compter de la
+   notification. Il peut être différé jusqu'à la
+   récupération du bien ou la réception de la preuve
+   de son expédition, selon le premier événement.
+  </p>
+  <p>
+   Le remboursement est réalisé par le moyen de paiement
+   initial, sauf accord exprès sur un autre moyen
+   n'entraînant aucun frais supplémentaire.
+  </p>
+  <p>
+   Les biens confectionnés selon vos spécifications
+   ou nettement personnalisés peuvent être exclus
+   du droit de rétractation conformément à
+   l'article L.221-28, 3° du Code de la consommation.
+   Les garanties légales restent applicables.
+  </p>
+
+  <div class="legal-box" id="paRetractionText">
+   <strong>Formulaire type de rétractation</strong>
+   <p>
+    À l'attention de Lionel Franc EI — Peter Ants<br>
+    45 avenue du Maréchal Foch, 13260 Cassis<br>
+    Lionel.cassis@free.fr
+   </p>
+   <p>
+    Je vous notifie par la présente ma rétractation
+    du contrat portant sur la vente du bien ci-dessous :
+   </p>
+   <p>
+    Œuvre concernée : __________________<br>
+    Référence de commande : ______________<br>
+    Commandé le : ______________________<br>
+    Reçu le : ___________________________<br>
+    Nom du consommateur : _______________<br>
+    Adresse du consommateur : ____________<br>
+    Date : ______________________________
+   </p>
+   <p>
+    Signature du consommateur,
+    uniquement en cas d'envoi sur papier.
+   </p>
+  </div>
+
+  <button class="cookie-btn" type="button"
+   id="downloadRetraction">
+   Télécharger le formulaire
+  </button>
+
+  <a class="gold-button" id="emailRetraction"
+   href="mailto:Lionel.cassis@free.fr?subject=Notification%20de%20r%C3%A9tractation">
+   Envoyer une rétractation par e-mail
+  </a>
+
+  <p>
+   Le lien e-mail ouvre votre messagerie.
+   Vous devez envoyer votre notification pour
+   exercer votre droit de rétractation.
+  </p>
+ </details>
+
+ <!-- RGPD -->
+
+ <details id="confidentialite">
+  <summary>Politique de confidentialité et RGPD</summary>
+
+  <h5>Responsable du traitement</h5>
+  <p>
+   Lionel Franc EI — Peter Ants<br>
+   45 avenue du Maréchal Foch, 13260 Cassis<br>
+   E-mail : Lionel.cassis@free.fr.
+  </p>
+
+  <h5>Données collectées</h5>
+  <p>
+   Nom, prénom, coordonnées électroniques et téléphoniques,
+   informations sur le projet artistique, dimensions
+   souhaitées et photographie facultative.
+   Des informations techniques peuvent également
+   être traitées lors de l'accès au site.
+  </p>
+
+  <h5>Finalités et bases légales</h5>
+  <p>
+   Les données servent à répondre aux demandes,
+   préparer des devis, traiter les commandes,
+   organiser les livraisons et assurer le suivi client.
+  </p>
+  <p>
+   Ces traitements reposent sur les mesures
+   précontractuelles sollicitées par le visiteur,
+   l'exécution du contrat, les obligations légales
+   et, pour la sécurité technique, l'intérêt légitime
+   du responsable du traitement.
+   Les traceurs facultatifs reposent sur le consentement.
+  </p>
+
+  <h5>Caractère obligatoire des informations</h5>
+  <p>
+   Les champs marqués d'un astérisque sont nécessaires
+   au traitement de la demande.
+   L'absence de ces informations peut empêcher
+   son traitement. La photographie est facultative.
+   Ne transmettez pas de données sensibles ni de
+   photographies de tiers sans autorisation.
+  </p>
+
+  <h5>Durées de conservation</h5>
+  <ul>
+   <li>Demandes sans commande : 12 mois maximum
+   après le dernier échange.</li>
+   <li>Photographies liées aux demandes sans commande :
+   3 mois maximum après la clôture de la demande.</li>
+   <li>Données nécessaires aux commandes : pendant leur
+   traitement, puis archivage contractuel en principe
+   pendant 5 ans, sauf obligations spécifiques.</li>
+   <li>Documents comptables : 10 ans.</li>
+   <li>Préférences de confidentialité : 6 mois.</li>
+   <li>Cache facultatif de la galerie : 24 heures
+   d'utilisation maximale avant invalidation.</li>
+  </ul>
+
+  <p>
+   Les obligations légales de conservation et
+   les nécessités de défense d'un droit en justice
+   peuvent justifier un archivage spécifique.
+  </p>
+
+  <h5>Destinataires des données</h5>
+  <p>
+   Les données sont destinées à l'artiste et aux
+   prestataires techniques nécessaires à la fourniture
+   des services : Cloudflare pour l'hébergement,
+   Google Apps Script, Google Sheets et Google Drive
+   pour les demandes et la gestion des contenus,
+   ainsi que les personnes autorisées à assurer
+   la maintenance technique.
+  </p>
+  <p>
+   Les informations nécessaires peuvent également
+   être transmises aux prestataires de livraison
+   ou aux autorités lorsque la loi l'impose.
+   Les données personnelles ne sont pas vendues.
+  </p>
+
+  <h5>Transferts internationaux</h5>
+  <p>
+   Certains prestataires techniques peuvent traiter
+   des informations en dehors de l'Espace économique
+   européen. Ces transferts doivent être encadrés
+   par les mécanismes prévus au chapitre V du RGPD,
+   notamment une décision d'adéquation applicable
+   ou des clauses contractuelles types.
+   Des informations sur les garanties effectivement
+   utilisées peuvent être demandées au responsable
+   du traitement.
+  </p>
+
+  <h5>Services externes</h5>
+  <p>
+   Le site utilise Google Fonts pour la typographie
+   et les services Google pour l'affichage des œuvres
+   et le traitement des demandes.
+   Ces services peuvent recevoir votre adresse IP
+   et des informations techniques de connexion.
+  </p>
+
+  <p>
+   Les vidéos YouTube intégrées ne sont chargées
+   qu'après autorisation du visiteur pour cette finalité.
+   Leur activation peut entraîner des traitements
+   de données et le dépôt de traceurs par Google.
+  </p>
+
+  <p>
+   Informations complémentaires :
+   <a href="https://policies.google.com/privacy?hl=fr"
+    target="_blank" rel="noopener noreferrer">
+    confidentialité Google
+   </a>
+   et
+   <a href="https://www.cloudflare.com/privacypolicy/"
+    target="_blank" rel="noopener noreferrer">
+    confidentialité Cloudflare
+   </a>.
+  </p>
+
+  <h5>Cookies et stockage local</h5>
+  <p>
+   Le site mémorise vos préférences de confidentialité
+   afin de respecter votre choix.
+   Le stockage facultatif de la collection sur votre
+   appareil est activé uniquement avec votre accord.
+  </p>
+
+  <p>
+   Vous pouvez refuser l'ensemble des usages facultatifs
+   sans perdre l'accès à la galerie ni au formulaire.
+   Les vidéos externes restent désactivées en cas de refus.
+   Ce site n'intègre pas de publicité personnalisée
+   ni de script d'analyse d'audience dans son code.
+  </p>
+
+  <button class="cookie-btn" type="button"
+   id="paCookieSettingsLegal">
+   Modifier mes préférences
+  </button>
+
+  <h5>Vos droits</h5>
+  <p>
+   Vous disposez, dans les conditions prévues par le RGPD,
+   des droits d'accès, de rectification, d'effacement,
+   de limitation, d'opposition et de portabilité.
+   Vous pouvez retirer votre consentement à tout moment,
+   sans remettre en cause les traitements antérieurs licites.
+  </p>
+
+  <p>
+   Pour exercer vos droits :
+   <a href="mailto:Lionel.cassis@free.fr">
+    Lionel.cassis@free.fr
+   </a>.
+  </p>
+  <p>
+   Une réponse est apportée dans les délais légaux,
+   en principe dans un délai d'un mois.
+   Vous pouvez également introduire une réclamation
+   auprès de la
+   <a href="https://www.cnil.fr/"
+    target="_blank" rel="noopener noreferrer">
+    CNIL
+   </a>.
+  </p>
+
+  <h5>Prospection commerciale</h5>
+  <p>
+   L'envoi d'une demande de devis ne constitue pas
+   une inscription à une liste publicitaire.
+   Aucune prospection électronique n'est réalisée
+   sans base légale appropriée.
+  </p>
+ </details>
+
+ <p class="pa-legal-credit">
+  Conception et réalisation : EAH Conformité
+ </p>
+
+ </div>
 </footer>
 
 <!-- MODALE DES OEUVRES -->
+
 <div class="modal" id="antModal"
-     role="dialog" aria-modal="true"
-     aria-labelledby="modalTitle">
-  <div class="modal-content">
-    <div class="modal-media">
-      <img id="modalImage" alt="">
-      <iframe id="modalVideo" title="Vidéo de l'œuvre"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowfullscreen
-              style="display:none"></iframe>
-    </div>
+ role="dialog" aria-modal="true"
+ aria-labelledby="modalTitle">
 
-    <div class="modal-info">
-      <button class="close-modal" id="fermerOeuvre"
-              aria-label="Fermer">×</button>
+ <div class="modal-content">
 
-      <small id="modalNumber"></small>
-      <h2 id="modalTitle"></h2>
-      <p id="modalSubtitle"></p>
-      <div class="price" id="modalPrice"></div>
+  <div class="modal-media">
+   <img id="modalImage" alt="">
+   <iframe id="modalVideo"
+    title="Vidéo de l'œuvre"
+    allow="encrypted-media; picture-in-picture"
+    referrerpolicy="no-referrer"
+    allowfullscreen hidden></iframe>
 
-      <div class="modal-section">
-        <h3>L'histoire de l'œuvre</h3>
-        <p id="modalStory"></p>
-      </div>
-
-      <div class="modal-section">
-        <h3>Le parallèle avec notre vie</h3>
-        <p id="modalParallel"></p>
-      </div>
-
-      <div class="modal-section">
-        <h3>Le message</h3>
-        <p id="modalMessage"></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- FORMULAIRE SUR MESURE -->
-<div id="commandeModal" role="dialog"
-     aria-modal="true" aria-labelledby="commandeTitre">
-  <div class="commande-panel">
-    <button class="commande-close" id="fermerCommande"
-            type="button" aria-label="Fermer">×</button>
-
-    <small class="eyebrow">PETER ANTS · CRÉATION UNIQUE</small>
-
-    <h2 id="commandeTitre">
-      Imaginez votre œuvre sur mesure
-    </h2>
-
+   <div class="video-notice" id="paVideoNotice" hidden>
     <p>
-      Chaque œuvre Peter Ants est une création unique.
-      Partagez votre univers, votre histoire et vos envies
-      pour permettre à l'artiste de trouver une première
-      inspiration.
+     Cette vidéo est hébergée par YouTube.
+     Sa lecture nécessite votre autorisation
+     concernant les contenus externes.
+    </p>
+    <button class="cookie-btn" type="button"
+     id="paEnableVideo">
+     Autoriser les vidéos YouTube
+    </button>
+   </div>
+  </div>
+
+  <div class="modal-info">
+   <button class="close-modal" id="fermerOeuvre"
+    type="button" aria-label="Fermer">×</button>
+
+   <small id="modalNumber"></small>
+   <h2 id="modalTitle"></h2>
+   <p id="modalSubtitle"></p>
+   <div class="price" id="modalPrice"></div>
+
+   <div class="modal-section">
+    <h3>L'histoire de l'œuvre</h3>
+    <p id="modalStory"></p>
+   </div>
+
+   <div class="modal-section">
+    <h3>Le parallèle avec notre vie</h3>
+    <p id="modalParallel"></p>
+   </div>
+
+   <div class="modal-section">
+    <h3>Le message</h3>
+    <p id="modalMessage"></p>
+   </div>
+
+   <div id="paDimensionsModule" hidden>
+
+    <span class="pad-eyebrow">
+     PETER ANTS · À VOTRE ÉCHELLE
+    </span>
+
+    <h3 class="pad-title">Les dimensions de l'œuvre</h3>
+
+    <p class="pad-description">
+     Visualisez les proportions de cette création
+     sur une table de référence.
     </p>
 
-    <form id="commandeForm">
-      <div class="form-grid">
+    <div class="pad-measures">
+     <div class="pad-measure">
+      <strong id="padLargeur">—</strong>
+      <small>Largeur · cm</small>
+     </div>
+     <div class="pad-measure">
+      <strong id="padProfondeur">—</strong>
+      <small>Profondeur · cm</small>
+     </div>
+     <div class="pad-measure">
+      <strong id="padHauteur">—</strong>
+      <small>Hauteur · cm</small>
+     </div>
+    </div>
 
-        <div class="field">
-          <label for="paNom">Nom *</label>
-          <input id="paNom" name="nom"
-                 maxlength="100" required
-                 autocomplete="family-name">
-        </div>
+    <div class="pad-visual">
+     <div id="padScene"></div>
+     <div class="pad-caption" id="padCaption"></div>
+    </div>
 
-        <div class="field">
-          <label for="paPrenom">Prénom *</label>
-          <input id="paPrenom" name="prenom"
-                 maxlength="100" required
-                 autocomplete="given-name">
-        </div>
+    <div class="pad-weight" id="padWeight" hidden></div>
 
-        <div class="field">
-          <label for="paEmail">E-mail *</label>
-          <input id="paEmail" name="email"
-                 type="email" maxlength="200"
-                 required autocomplete="email">
-        </div>
+    <p class="pad-note">
+     Représentation indicative à échelle proportionnelle.
+     La profondeur est indiquée séparément.
+    </p>
+   </div>
 
-        <div class="field">
-          <label for="paTelephone">Téléphone *</label>
-          <input id="paTelephone" name="telephone"
-                 type="tel" maxlength="40"
-                 required autocomplete="tel">
-        </div>
-
-        <div class="field full">
-          <label for="paTheme">Thème de l'œuvre *</label>
-          <select id="paTheme" name="theme" required>
-            <option value="">Choisir un thème</option>
-            <option>Profession / Métier</option>
-            <option>Passion / Sport</option>
-            <option>Famille / Naissance</option>
-            <option>Amour / Amitié</option>
-            <option>Souvenir / Événement</option>
-            <option>Humour / Scène de vie</option>
-            <option>Entreprise / Cadeau professionnel</option>
-            <option>Autre création personnalisée</option>
-          </select>
-        </div>
-
-        <div class="field full">
-          <label for="paMessage">
-            Message ou symbolique de l'œuvre *
-          </label>
-          <textarea id="paMessage" name="message"
-            maxlength="3000" required
-            placeholder="Quelle histoire ou quel message souhaitez-vous transmettre ?"></textarea>
-        </div>
-
-        <div class="field full">
-          <label for="paDetails">
-            Détails particuliers
-          </label>
-          <textarea id="paDetails" name="details"
-            maxlength="5000"
-            placeholder="Décor, objets, personnages, couleurs, ambiance, position des fourmis..."></textarea>
-        </div>
-
-        <div class="field full">
-          <label for="paDimensions">
-            Dimensions souhaitées
-          </label>
-          <input id="paDimensions" name="dimensions"
-                 maxlength="300"
-                 placeholder="Ex. : 30 × 20 × 20 cm, ou à définir">
-        </div>
-
-        <div class="field full">
-          <label for="paPhoto">
-            Photo d'inspiration (facultatif)
-          </label>
-          <input id="paPhoto" name="photo"
-                 type="file"
-                 accept="image/jpeg,image/png,image/webp">
-          <small>JPG, PNG ou WebP — 5 Mo maximum.</small>
-          <img id="photoPreview" alt="Aperçu de la photo">
-        </div>
-      </div>
-
-      <div class="form-note">
-        <strong style="color:#e2b86a">
-          Et après votre demande ?
-        </strong>
-        <p>
-          Peter Ants vous contactera personnellement pour
-          discuter de votre projet, approfondir vos idées
-          et définir les modalités de réalisation, les
-          dimensions, le tarif et les délais.
-        </p>
-        <p>
-          Ces informations permettront à l'artiste d'avoir
-          une première inspiration. Cette demande est
-          sans engagement.
-        </p>
-      </div>
-
-      <p style="font-size:11px;line-height:1.8;color:#b7aa98">
-        Lionel Franc EI (Peter Ants) traite les informations saisies pour étudier votre demande et vous recontacter. Les champs marqués d'un astérisque sont nécessaires ; la photo reste facultative. Vous pouvez exercer vos droits à l'adresse Lionel.cassis@free.fr. Consultez la politique de confidentialité dans le pied de page.
-      </p>
-      <label class="consent">
-        <input type="checkbox" id="paConsentement" required>
-        <span>
-          J'accepte que mes informations et ma photo
-          éventuelle soient utilisées par Peter Ants
-          pour étudier ma demande et me recontacter.
-        </span>
-      </label>
-
-      <button class="submit" id="envoyerCommande"
-              type="submit">
-        ENVOYER MON PROJET
-      </button>
-
-      <div id="commandeStatus" role="status"
-           aria-live="polite"></div>
-    </form>
   </div>
+ </div>
 </div>
+
+<!-- FORMULAIRE -->
+
+<div id="commandeModal" role="dialog"
+ aria-modal="true" aria-labelledby="commandeTitre">
+
+ <div class="commande-panel">
+
+  <button class="commande-close" id="fermerCommande"
+   type="button" aria-label="Fermer">×</button>
+
+  <small class="eyebrow">PETER ANTS · CRÉATION UNIQUE</small>
+
+  <h2 id="commandeTitre">
+   Imaginez votre œuvre sur mesure
+  </h2>
+
+  <p>
+   Chaque œuvre Peter Ants est une création unique.
+   Partagez votre univers, votre histoire et vos envies.
+  </p>
+
+  <form id="commandeForm">
+
+   <div class="form-grid">
+
+    <div class="field">
+     <label for="paNom">Nom *</label>
+     <input id="paNom" name="nom"
+      maxlength="100" required
+      autocomplete="family-name">
+    </div>
+
+    <div class="field">
+     <label for="paPrenom">Prénom *</label>
+     <input id="paPrenom" name="prenom"
+      maxlength="100" required
+      autocomplete="given-name">
+    </div>
+
+    <div class="field">
+     <label for="paEmail">E-mail *</label>
+     <input id="paEmail" name="email"
+      type="email" maxlength="200"
+      required autocomplete="email">
+    </div>
+
+    <div class="field">
+     <label for="paTelephone">Téléphone *</label>
+     <input id="paTelephone" name="telephone"
+      type="tel" maxlength="40"
+      required autocomplete="tel">
+    </div>
+
+    <div class="field full">
+     <label for="paTheme">Thème de l'œuvre *</label>
+     <select id="paTheme" name="theme" required>
+      <option value="">Choisir un thème</option>
+      <option>Profession / Métier</option>
+      <option>Passion / Sport</option>
+      <option>Famille / Naissance</option>
+      <option>Amour / Amitié</option>
+      <option>Souvenir / Événement</option>
+      <option>Humour / Scène de vie</option>
+      <option>Entreprise / Cadeau professionnel</option>
+      <option>Autre création personnalisée</option>
+     </select>
+    </div>
+
+    <div class="field full">
+     <label for="paMessage">
+      Message ou symbolique de l'œuvre *
+     </label>
+     <textarea id="paMessage" name="message"
+      maxlength="3000" required
+      placeholder="Quelle histoire souhaitez-vous transmettre ?"></textarea>
+    </div>
+
+    <div class="field full">
+     <label for="paDetails">Détails particuliers</label>
+     <textarea id="paDetails" name="details"
+      maxlength="5000"
+      placeholder="Décor, objets, personnages, couleurs, ambiance..."></textarea>
+    </div>
+
+    <div class="field full">
+     <label for="paDimensions">Dimensions souhaitées</label>
+     <input id="paDimensions" name="dimensions"
+      maxlength="300"
+      placeholder="Ex. : 30 × 20 × 20 cm">
+    </div>
+
+    <div class="field full">
+     <label for="paPhoto">
+      Photo d'inspiration (facultatif)
+     </label>
+     <input id="paPhoto" name="photo" type="file"
+      accept="image/jpeg,image/png,image/webp">
+
+     <small>
+      JPG, PNG ou WebP — 5 Mo maximum.
+      Ne transmettez pas de données sensibles
+      ni de photos de tiers sans autorisation.
+     </small>
+
+     <img id="photoPreview" alt="Aperçu de la photo">
+    </div>
+
+   </div>
+
+   <div class="form-note">
+    <strong style="color:#e2b86a">
+     Et après votre demande ?
+    </strong>
+    <p>
+     Peter Ants vous contactera pour discuter de
+     votre projet, définir les dimensions,
+     le tarif et les délais de réalisation.
+    </p>
+    <p>
+     Votre demande est gratuite, sans engagement
+     et n'entraîne aucune obligation de paiement.
+    </p>
+   </div>
+
+   <p style="font-size:12px;color:#c9bdab">
+    Lionel Franc EI traite vos données pour étudier
+    votre demande et vous recontacter, sur la base
+    de mesures précontractuelles.
+    Les champs marqués d'un astérisque sont nécessaires.
+    La photographie est facultative.
+    Les demandes sans commande sont conservées au maximum
+    12 mois après le dernier échange.
+    Vous pouvez exercer vos droits auprès de
+    Lionel.cassis@free.fr.
+   </p>
+
+   <p style="font-size:12px">
+    <button class="text-button" type="button"
+     id="paFormPrivacy">
+     Consulter la politique de confidentialité
+    </button>
+   </p>
+
+   <button class="submit" id="envoyerCommande"
+    type="submit">
+    ENVOYER MA DEMANDE DE DEVIS
+   </button>
+
+   <div id="commandeStatus" role="status"
+    aria-live="polite"></div>
+
+  </form>
+ </div>
+</div>
+
+<!-- BANDEAU DE CONFIDENTIALITE -->
+
+<aside id="paCookieBanner"
+ aria-labelledby="paCookieTitle" hidden>
+
+ <small class="eyebrow">PETER ANTS</small>
+
+ <h2 id="paCookieTitle">
+  Respect de votre vie privée
+ </h2>
+
+ <p>
+  Nous mémorisons vos préférences pour respecter
+  vos choix. Avec votre autorisation, le site peut
+  conserver temporairement la collection sur votre
+  appareil et charger des vidéos YouTube.
+ </p>
+
+ <p>
+  Vous pouvez refuser ces usages facultatifs
+  sans perdre l'accès aux œuvres ni au formulaire.
+  Vos choix peuvent être modifiés à tout moment.
+ </p>
+
+ <p>
+  <a class="legal-link" href="#confidentialite"
+   data-legal id="paBannerPrivacy">
+   Politique de confidentialité
+  </a>
+ </p>
+
+ <div class="cookie-options" id="paCookieOptions" hidden>
+
+  <label>
+   <input type="checkbox" checked disabled>
+   <span>
+    Préférences nécessaires
+    <small>Mémorisation de vos choix.</small>
+   </span>
+  </label>
+
+  <label>
+   <input type="checkbox" id="paCookieCache">
+   <span>
+    Cache de la collection
+    <small>
+     Conservation temporaire pour faciliter le chargement.
+    </small>
+   </span>
+  </label>
+
+  <label>
+   <input type="checkbox" id="paCookieVideos">
+   <span>
+    Vidéos YouTube
+    <small>
+     Autorisation des contenus externes et
+     des traceurs pouvant leur être associés.
+    </small>
+   </span>
+  </label>
+
+ </div>
+
+ <div class="cookie-actions">
+
+  <button class="cookie-btn" type="button"
+   id="paRejectAll">
+   Tout refuser
+  </button>
+
+  <button class="cookie-btn" type="button"
+   id="paAcceptAll">
+   Tout accepter
+  </button>
+
+  <button class="cookie-btn cookie-wide" type="button"
+   id="paCustomize">
+   Personnaliser mes préférences
+  </button>
+
+  <button class="cookie-btn cookie-wide" type="button"
+   id="paSavePreferences" hidden>
+   Enregistrer mes choix
+  </button>
+
+ </div>
+</aside>
 
 <script>
 "use strict";
 
-/* ================= CONFIGURATION ================= */
+/* ==================================================
+   CONFIGURATION PETER ANTS
+   ================================================== */
 
 const PA_API_URL =
-  "https://script.google.com/macros/s/AKfycbwpdGw6ixQDogd9ExhtTKapJak36jHMvwy3-laDbsfD_qz9dYupR32-h3vz5dSejPJOnw/exec";
+ "https://script.google.com/macros/s/AKfycbwpdGw6ixQDogd9ExhtTKapJak36jHMvwy3-laDbsfD_qz9dYupR32-h3vz5dSejPJOnw/exec";
+
+const PA_SECOURS_URL = "./creations-secours.json";
+const PA_CACHE_KEY = "PETER_ANTS_COLLECTION_V7";
+const PA_CONSENT_KEY = "PETER_ANTS_PRIVACY_V1";
 
 const PA = {
-  creations: [],
-  byId: {},
-  loaded: false
+ creations: [],
+ byId: Object.create(null),
+ loaded: false,
+ currentItem: null,
+ currentData: null
 };
 
 const $ = id => document.getElementById(id);
 
-function paImageUrl(value) {
-  const url = String(value || "").trim();
-  if (!url) return "";
-
-  const match = url.match(
-    /drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/
-  );
-
-  if (match) {
-    return "https://drive.google.com/thumbnail?id=" +
-      encodeURIComponent(match[1]) + "&sz=w1600";
-  }
-
-  return url;
-}
-
-function paVideoUrl(value) {
-  const url = String(value || "").trim();
-  if (!url) return "";
-
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/
-  );
-
-  if (!match) return "";
-
-  return "https://www.youtube-nocookie.com/embed/" +
-    match[1];
-}
-
-function paText(id, value) {
-  if (value == null || value === "") return;
-  const el = $(id);
-  if (el) el.textContent = String(value);
-}
-
-function paImage(id, value) {
-  if (!value) return;
-  const el = $(id);
-  if (el) el.src = paImageUrl(value);
-}
-
-function paConfig(config, key) {
-  const entry = config && config[key];
-  return entry ? entry.texte || "" : "";
-}
-
-function paConfigImage(config, key) {
-  const entry = config && config[key];
-  return entry ? entry.image || "" : "";
-}
-
-/* ================= JSONP ================= */
-
-function paChargerDonnees() {
-  const callbackName =
-    "PA_JSONP_" + Date.now() + "_" +
-    Math.floor(Math.random() * 100000);
-
-  const script = document.createElement("script");
-  let completed = false;
-
-  const timeout = setTimeout(() => {
-    finish(new Error("Délai de chargement dépassé."));
-  }, 20000);
-
-  function finish(error) {
-    if (completed) return;
-    completed = true;
-
-    clearTimeout(timeout);
-    script.remove();
-    delete window[callbackName];
-
-    if (error) {
-      console.error("Peter Ants :", error);
-      $("paGallery").textContent =
-        "Impossible de charger les créations. Veuillez réessayer ultérieurement.";
-    }
-  }
-
-  window[callbackName] = function(data) {
-    if (!data || data.success !== true) {
-      finish(new Error("Réponse API invalide."));
-      return;
-    }
-
-    try {
-      PA.creations = Array.isArray(data.creations)
-        ? data.creations : [];
-
-      PA.byId = {};
-
-      PA.creations.forEach(item => {
-        PA.byId[item.id] = item;
-      });
-
-      paAfficherCreations();
-      paAppliquerConfiguration(data);
-      PA.loaded = true;
-
-      finish();
-    } catch (error) {
-      finish(error);
-    }
-  };
-
-  script.onerror = function() {
-    finish(new Error("Script JSONP inaccessible."));
-  };
-
-  script.src = PA_API_URL +
-    "?callback=" + encodeURIComponent(callbackName) +
-    "&t=" + Date.now();
-
-  document.head.appendChild(script);
-}
-
-/* ================= GALERIE ================= */
-
-function paAfficherCreations() {
-  const gallery = $("paGallery");
-  gallery.replaceChildren();
-
-  if (!PA.creations.length) {
-    gallery.textContent =
-      "Aucune création active actuellement.";
-    return;
-  }
-
-  PA.creations.forEach((item, index) => {
-    const card = document.createElement("article");
-    card.className = "art-card";
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.setAttribute("aria-label",
-      "Découvrir " + (item.title || "l'œuvre"));
-
-    const imageBox = document.createElement("div");
-    imageBox.className = "art-image";
-
-    const img = document.createElement("img");
-    img.src = paImageUrl(item.image) || "naissance.jpg";
-    img.alt = item.title || "Œuvre Peter Ants";
-    img.loading = index < 4 ? "eager" : "lazy";
-
-    const number = document.createElement("span");
-    number.className = "art-number";
-    number.textContent =
-      item.number || "ŒUVRE " +
-      String(index + 1).padStart(2, "0");
-
-    imageBox.append(img, number);
-
-    const info = document.createElement("div");
-    info.className = "art-info";
-
-    const title = document.createElement("h3");
-    title.textContent = item.title || "";
-
-    const subtitle = document.createElement("div");
-    subtitle.className = "art-subtitle";
-    subtitle.textContent = item.subtitle || "";
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = item.price || "";
-
-    const discover = document.createElement("div");
-    discover.className = "discover";
-    discover.textContent = "Découvrir l'œuvre";
-
-    info.append(title, subtitle, price, discover);
-    card.append(imageBox, info);
-
-    card.addEventListener("click", () => {
-      paOuvrirOeuvre(item.id);
-    });
-
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        paOuvrirOeuvre(item.id);
-      }
-    });
-
-    gallery.appendChild(card);
-  });
-}
-
-/* ================= CONFIGURATION SHEETS ================= */
-
-function paAppliquerConfiguration(data) {
-  const accueil = data.accueil || {};
-  const apropos = data.apropos || {};
-  const parametres = data.parametres || {};
-
-  paText("heroLabel", paConfig(accueil, "HERO_LABEL"));
-  paText("heroTitre", paConfig(accueil, "HERO_TITRE"));
-  paText("heroSousTitre",
-    paConfig(accueil, "HERO_SOUS_TITRE"));
-  paText("heroDescription",
-    paConfig(accueil, "HERO_DESCRIPTION"));
-  paImage("heroImage",
-    paConfigImage(accueil, "HERO_IMAGE"));
-
-  paText("collectionTitre",
-    paConfig(accueil, "COLLECTION_TITRE"));
-  paText("collectionDescription",
-    paConfig(accueil, "COLLECTION_DESCRIPTION"));
-
-  paText("aproposTitre", paConfig(apropos, "TITRE"));
-  paText("aproposP1", paConfig(apropos, "PARAGRAPHE_1"));
-  paText("aproposP2", paConfig(apropos, "PARAGRAPHE_2"));
-  paText("aproposP3", paConfig(apropos, "PARAGRAPHE_3"));
-  paImage("aproposImage",
-    paConfigImage(apropos, "IMAGE"));
-
-  paText("surMesureTitre",
-    paConfig(apropos, "SUR_MESURE_TITRE"));
-  paText("surMesureDescription",
-    paConfig(apropos, "SUR_MESURE_DESCRIPTION"));
-
-  const customImage =
-    paConfigImage(apropos, "SUR_MESURE_IMAGE");
-
-  if (customImage) {
-    $("customBox").style.backgroundImage =
-      "linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),url(" +
-      JSON.stringify(paImageUrl(customImage)) + ")";
-  }
-
-  paText("contactTitre",
-    paConfig(parametres, "CONTACT_TITRE"));
-  paText("contactDescription",
-    paConfig(parametres, "CONTACT_DESCRIPTION"));
-  paText("footerDescription",
-    paConfig(parametres, "FOOTER_DESCRIPTION"));
-
-  const email = paConfig(parametres, "EMAIL_CONTACT");
-  if (email) {
-    $("contactEmail").href = "mailto:" + email;
-  }
-
-  const socials = $("socialLinks");
-  socials.replaceChildren();
-
-  [
-    ["INSTAGRAM", "Instagram"],
-    ["FACEBOOK", "Facebook"],
-    ["GOOGLE", "Google"]
-  ].forEach(([key, label]) => {
-    const url = paConfig(parametres, key);
-
-    if (!/^https:\/\//i.test(url)) return;
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = label;
-    socials.appendChild(link);
-  });
-}
-
-/* ================= FICHE OEUVRE ================= */
-
-function paOuvrirOeuvre(id) {
-  const item = PA.byId[id];
-  if (!item) return;
-
-  paText("modalNumber", item.number);
-  paText("modalTitle", item.title);
-  paText("modalSubtitle", item.subtitle);
-  paText("modalPrice", item.price);
-  paText("modalStory", item.story);
-  paText("modalParallel", item.parallel);
-  paText("modalMessage", item.message);
-
-  const img = $("modalImage");
-  const video = $("modalVideo");
-  const videoUrl = paVideoUrl(item.video);
-
-  if (videoUrl) {
-    img.style.display = "none";
-    video.style.display = "block";
-    video.src = videoUrl;
-  } else {
-    video.src = "";
-    video.style.display = "none";
-    img.style.display = "block";
-    img.src = paImageUrl(item.image);
-    img.alt = item.title || "";
-  }
-
-  $("antModal").classList.add("active");
-  document.body.classList.add("locked");
-  $("fermerOeuvre").focus();
-}
-
-function paFermerOeuvre() {
-  $("antModal").classList.remove("active");
-  $("modalVideo").src = "";
-  document.body.classList.remove("locked");
-}
-
-$("fermerOeuvre").addEventListener("click", paFermerOeuvre);
-
-$("antModal").addEventListener("click", event => {
-  if (event.target === $("antModal")) {
-    paFermerOeuvre();
-  }
-});
-
-/* ================= FORMULAIRE ================= */
-
+let paLoading = false;
+let paLiveLoaded = false;
 let paSending = false;
 let paPreviewUrl = "";
+let paPreviousFocus = null;
+let paConsent = {
+ cache: false,
+ videos: false,
+ date: 0
+};
 
-function paOuvrirCommande() {
-  $("commandeModal").classList.add("active");
-  document.body.classList.add("locked");
-  $("paNom").focus();
-}
-
-function paFermerCommande() {
-  if (paSending) return;
-  $("commandeModal").classList.remove("active");
-  document.body.classList.remove("locked");
-}
-
-$("ouvrirCommande").addEventListener(
-  "click", paOuvrirCommande
-);
-
-$("fermerCommande").addEventListener(
-  "click", paFermerCommande
-);
-
-$("commandeModal").addEventListener("click", event => {
-  if (event.target === $("commandeModal")) {
-    paFermerCommande();
-  }
-});
-
-$("paPhoto").addEventListener("change", event => {
-  const file = event.target.files[0];
-  const preview = $("photoPreview");
-
-  if (paPreviewUrl) {
-    URL.revokeObjectURL(paPreviewUrl);
-    paPreviewUrl = "";
-  }
-
-  preview.style.display = "none";
-
-  if (!file) return;
-
-  if (![
-    "image/jpeg", "image/png", "image/webp"
-  ].includes(file.type) || file.size > 5 * 1024 * 1024) {
-    event.target.value = "";
-    $("commandeStatus").textContent =
-      "Photo invalide. JPG, PNG ou WebP, 5 Mo maximum.";
-    return;
-  }
-
-  paPreviewUrl = URL.createObjectURL(file);
-  preview.src = paPreviewUrl;
-  preview.style.display = "block";
-});
-
-function paLirePhoto(file) {
-  return new Promise((resolve, reject) => {
-    if (!file) {
-      resolve({ photoBase64: "", photoMime: "" });
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      resolve({
-        photoBase64:
-          String(reader.result).split(",")[1] || "",
-        photoMime: file.type
-      });
-    };
-
-    reader.onerror = () => {
-      reject(new Error("Impossible de lire la photo."));
-    };
-
-    reader.readAsDataURL(file);
-  });
-}
-
-$("commandeForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const form = $("commandeForm");
-  if (paSending || !form.reportValidity()) return;
-
-  paSending = true;
-
-  const button = $("envoyerCommande");
-  const status = $("commandeStatus");
-
-  button.disabled = true;
-  button.textContent = "ENVOI EN COURS...";
-  status.style.color = "#e2b86a";
-  status.textContent = "Transmission de votre projet...";
-
-  try {
-    const photo = await paLirePhoto(
-      $("paPhoto").files[0] || null
-    );
-
-    const payload = {
-      nom: $("paNom").value.trim(),
-      prenom: $("paPrenom").value.trim(),
-      email: $("paEmail").value.trim(),
-      telephone: $("paTelephone").value.trim(),
-      theme: $("paTheme").value,
-      message: $("paMessage").value.trim(),
-      details: $("paDetails").value.trim(),
-      dimensions: $("paDimensions").value.trim(),
-      photoBase64: photo.photoBase64,
-      photoMime: photo.photoMime
-    };
-
-    /*
-      POST simple vers Apps Script.
-      no-cors ne permet pas de lire la réponse serveur.
-    */
-    await fetch(PA_API_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=UTF-8"
-      },
-      body: JSON.stringify(payload)
-    });
-
-    status.textContent =
-      "Votre projet a été transmis au service Peter Ants. " +
-      "La confirmation de son enregistrement n'est pas " +
-      "disponible automatiquement. " +
-      "Pour toute question : Lionel.cassis@free.fr.";
-
-  } catch (error) {
-    console.error(error);
-    status.style.color = "#ffb0a0";
-    status.textContent =
-      "La transmission a échoué. Veuillez réessayer.";
-  } finally {
-    paSending = false;
-    button.disabled = false;
-    button.textContent = "ENVOYER MON PROJET";
-  }
-});
-
-/* ================= NAVIGATION ================= */
-
-$("menuToggle").addEventListener("click", () => {
-  const nav = $("navigation");
-  const active = nav.classList.toggle("active");
-  $("menuToggle").setAttribute(
-    "aria-expanded", String(active)
-  );
-});
-
-document.querySelectorAll("#navigation a")
-  .forEach(link => {
-    link.addEventListener("click", () => {
-      $("navigation").classList.remove("active");
-      $("menuToggle").setAttribute(
-        "aria-expanded", "false"
-      );
-    });
-  });
-
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-
-  if ($("commandeModal").classList.contains("active")) {
-    paFermerCommande();
-  } else if ($("antModal").classList.contains("active")) {
-    paFermerOeuvre();
-  }
-});
-
-$("year").textContent = new Date().getFullYear();
-
-
-/* ==============================================
-   PETER ANTS V5
-   CHARGEMENT MULTIPLATEFORME
-   IPHONE / SAFARI / ANDROID / TABLETTE / PC
-   ============================================== */
-
-var PA_CACHE_KEY = "PETER_ANTS_COLLECTION_V6";
-var PA_SECOURS_URL = "./creations-secours.json";
-
-var paEnCours = false;
-var paLiveLoaded = false;
-
-/* ==============================================
-   COMPATIBILITE SAFARI
-   ============================================== */
+/* COMPATIBILITE */
 
 if (!Element.prototype.replaceChildren) {
-
-  Element.prototype.replaceChildren = function() {
-
-    while (this.firstChild) {
-      this.removeChild(this.firstChild);
-    }
-
-    for (var i = 0; i < arguments.length; i++) {
-      this.appendChild(arguments[i]);
-    }
-
-  };
-
+ Element.prototype.replaceChildren = function() {
+  while (this.firstChild) {
+   this.removeChild(this.firstChild);
+  }
+  for (let i=0;i<arguments.length;i++) {
+   this.appendChild(arguments[i]);
+  }
+ };
 }
 
-/* ==============================================
-   IDENTIFICATION DES IMAGES
-   ============================================== */
+/* ==================================================
+   CONFIDENTIALITE ET CONSENTEMENT
+   ================================================== */
 
-function paDriveId(value) {
-
-  var url = String(value || "").trim();
-
-  if (!/drive\.google\.com|googleusercontent\.com/i.test(url)) {
-    return "";
-  }
-
-  var match = url.match(
-    /\/(?:file\/d|d)\/([A-Za-z0-9_-]+)/
+function paReadConsent() {
+ try {
+  const saved = JSON.parse(
+   localStorage.getItem(PA_CONSENT_KEY) || "null"
   );
 
-  if (!match) {
-
-    match = url.match(
-      /[?&]id=([A-Za-z0-9_-]+)/
-    );
-
+  if (
+   saved &&
+   typeof saved.cache === "boolean" &&
+   typeof saved.videos === "boolean" &&
+   Number.isFinite(saved.date) &&
+   Date.now() >= saved.date &&
+   Date.now() - saved.date < 180*24*60*60*1000
+  ) {
+   paConsent = saved;
+   return true;
   }
+ } catch(error) {
+  console.warn("Préférences non disponibles.");
+ }
 
-  return match ? match[1] : "";
-
+ return false;
 }
 
-paImageUrl = function(value) {
+function paClearCache() {
+ try {
+  localStorage.removeItem(PA_CACHE_KEY);
+ } catch(error) {}
+}
 
-  var url = String(value || "").trim();
+function paOpenPreferences(customize) {
+ $("paCookieCache").checked = paConsent.cache;
+ $("paCookieVideos").checked = paConsent.videos;
+ $("paCookieOptions").hidden = !customize;
+ $("paSavePreferences").hidden = !customize;
+ $("paCookieBanner").hidden = false;
+}
 
-  if (!url) return "";
+function paSaveConsent(cache,videos) {
+ paConsent = {
+  cache: Boolean(cache),
+  videos: Boolean(videos),
+  date: Date.now()
+ };
 
-  var id = paDriveId(url);
-
-  if (id) {
-
-    return "https://lh3.googleusercontent.com/d/" +
-      encodeURIComponent(id) + "=w1200";
-
-  }
-
-  if (/^javascript:|^data:/i.test(url)) {
-    return "";
-  }
-
-  return url;
-
-};
-
-/* ==============================================
-   CHARGEMENT DES IMAGES AVEC SECOURS
-   ============================================== */
-
-function paChargerImage(img, value, largeur, eager) {
-
-  var url = String(value || "").trim();
-  var id = paDriveId(url);
-  var sources = [];
-
-  largeur = largeur || 1200;
-
-  if (id) {
-
-    sources.push(
-      "https://lh3.googleusercontent.com/d/" +
-      encodeURIComponent(id) +
-      "=w" + largeur
-    );
-
-    sources.push(
-      "https://drive.google.com/thumbnail?id=" +
-      encodeURIComponent(id) +
-      "&sz=w" + largeur
-    );
-
-    if (url && sources.indexOf(url) === -1) {
-      sources.push(url);
-    }
-
-  } else if (paImageUrl(url)) {
-
-    sources.push(paImageUrl(url));
-
-  }
-
-  var tentative = 0;
-
-  img.setAttribute("decoding", "async");
-
-  img.setAttribute(
-    "loading",
-    eager ? "eager" : "lazy"
+ try {
+  localStorage.setItem(
+   PA_CONSENT_KEY,
+   JSON.stringify(paConsent)
   );
+ } catch(error) {}
 
-  img.setAttribute(
-    "referrerpolicy",
-    "no-referrer"
-  );
+ if (!paConsent.cache) {
+  paClearCache();
+ } else if (PA.currentData) {
+  paSauvegarderCache(PA.currentData);
+ }
 
-  img.onerror = function() {
+ $("paCookieBanner").hidden = true;
 
-    tentative++;
-
-    if (tentative < sources.length) {
-
-      img.src = sources[tentative];
-
-    } else {
-
-      img.onerror = null;
-      img.removeAttribute("src");
-
-      img.alt =
-        "Photo temporairement indisponible";
-
-    }
-
-  };
-
-  if (sources.length) {
-
-    img.src = sources[0];
-
-  } else {
-
-    img.onerror = null;
-    img.removeAttribute("src");
-    img.alt = "Photo non disponible";
-
-  }
-
+ if (PA.currentItem) {
+  paUpdateVideo(PA.currentItem);
+ }
 }
 
-/* Images de présentation */
-
-paImage = function(id, value) {
-
-  var img = $(id);
-
-  if (img && value) {
-
-    paChargerImage(img, value, 1600, true);
-
-  }
-
-};
-
-/* ==============================================
-   AFFICHAGE DES OEUVRES
-   ============================================== */
-
-paAfficherCreations = function() {
-
-  var gallery = $("paGallery");
-
-  gallery.innerHTML = "";
-
-  if (!PA.creations.length) {
-
-    gallery.textContent =
-      "Aucune création active actuellement.";
-
-    return;
-
-  }
-
-  var fragment =
-    document.createDocumentFragment();
-
-  PA.creations.forEach(function(item, index) {
-
-    var card =
-      document.createElement("article");
-
-    card.className = "art-card";
-    card.tabIndex = 0;
-
-    card.setAttribute("role", "button");
-
-    card.setAttribute(
-      "aria-label",
-      "Découvrir " + (item.title || "l'œuvre")
-    );
-
-    var imageBox =
-      document.createElement("div");
-
-    imageBox.className = "art-image";
-
-    var img =
-      document.createElement("img");
-
-    img.alt =
-      item.title || "Œuvre Peter Ants";
-
-    paChargerImage(
-      img,
-      item.image,
-      1000,
-      index < 4
-    );
-
-    var number =
-      document.createElement("span");
-
-    number.className = "art-number";
-
-    number.textContent =
-      item.number ||
-      "ŒUVRE " +
-      ("0" + (index + 1)).slice(-2);
-
-    imageBox.appendChild(img);
-    imageBox.appendChild(number);
-
-    var info =
-      document.createElement("div");
-
-    info.className = "art-info";
-
-    var title =
-      document.createElement("h3");
-
-    title.textContent = item.title || "";
-
-    var subtitle =
-      document.createElement("div");
-
-    subtitle.className = "art-subtitle";
-
-    subtitle.textContent =
-      item.subtitle || "";
-
-    var price =
-      document.createElement("div");
-
-    price.className = "price";
-    price.textContent = item.price || "";
-
-    var discover =
-      document.createElement("div");
-
-    discover.className = "discover";
-    discover.textContent =
-      "Découvrir l'œuvre";
-
-    info.appendChild(title);
-    info.appendChild(subtitle);
-    info.appendChild(price);
-    info.appendChild(discover);
-
-    card.appendChild(imageBox);
-    card.appendChild(info);
-
-    card.addEventListener(
-      "click",
-      function() {
-        paOuvrirOeuvre(item.id);
-      }
-    );
-
-    card.addEventListener(
-      "keydown",
-      function(event) {
-
-        if (
-          event.key === "Enter" ||
-          event.key === " "
-        ) {
-
-          event.preventDefault();
-
-          paOuvrirOeuvre(item.id);
-
-        }
-
-      }
-    );
-
-    fragment.appendChild(card);
-
-  });
-
-  gallery.appendChild(fragment);
-
-};
-
-/* ==============================================
-   FICHES DES OEUVRES
-   ============================================== */
-
-paOuvrirOeuvre = function(id) {
-
-  var item = PA.byId[id];
-
-  if (!item) return;
-
-  $("modalNumber").textContent =
-    item.number || "";
-
-  $("modalTitle").textContent =
-    item.title || "";
-
-  $("modalSubtitle").textContent =
-    item.subtitle || "";
-
-  $("modalPrice").textContent =
-    item.price || "";
-
-  $("modalStory").textContent =
-    item.story || "";
-
-  $("modalParallel").textContent =
-    item.parallel || "";
-
-  $("modalMessage").textContent =
-    item.message || "";
-
-  var img = $("modalImage");
-  var video = $("modalVideo");
-
-  var videoUrl = paVideoUrl(item.video);
-
-  img.onerror = null;
-
-  if (videoUrl) {
-
-    img.style.display = "none";
-
-    video.style.display = "block";
-    video.src = videoUrl;
-
-  } else {
-
-    video.src = "about:blank";
-    video.style.display = "none";
-
-    img.style.display = "block";
-    img.alt = item.title || "";
-
-    paChargerImage(
-      img,
-      item.image,
-      1600,
-      true
-    );
-
-  }
-
-  $("antModal").classList.add("active");
-
-  document.body.classList.add("locked");
-
-  $("fermerOeuvre").focus();
-
-};
-
-/* ==============================================
-   VERIFICATION DES DONNEES
-   ============================================== */
-
-function paDonneesValides(data) {
-
-  return Boolean(
-
-    data &&
-    data.success === true &&
-    Array.isArray(data.creations)
-
-  );
-
+$("paAcceptAll").addEventListener("click",function(){
+ paSaveConsent(true,true);
+});
+
+$("paRejectAll").addEventListener("click",function(){
+ paSaveConsent(false,false);
+});
+
+$("paCustomize").addEventListener("click",function(){
+ paOpenPreferences(true);
+});
+
+$("paSavePreferences").addEventListener("click",function(){
+ paSaveConsent(
+  $("paCookieCache").checked,
+  $("paCookieVideos").checked
+ );
+});
+
+$("paCookieSettings").addEventListener("click",function(){
+ paOpenPreferences(true);
+});
+
+$("paCookieSettingsLegal").addEventListener("click",function(){
+ paOpenPreferences(true);
+});
+
+$("paEnableVideo").addEventListener("click",function(){
+ paSaveConsent(paConsent.cache,true);
+});
+
+const paHasConsent = paReadConsent();
+
+try {
+ localStorage.removeItem("PETER_ANTS_COLLECTION_V6");
+} catch(error) {}
+
+if (!paConsent.cache) {
+ paClearCache();
 }
 
-function paAfficherDonnees(data) {
-
-  if (!paDonneesValides(data)) {
-
-    throw new Error(
-      "Données de collection invalides."
-    );
-
-  }
-
-  PA.creations = data.creations;
-  PA.byId = Object.create(null);
-
-  PA.creations.forEach(function(item) {
-
-    PA.byId[item.id] = item;
-
-  });
-
-  paAfficherCreations();
-
-  PA.loaded = true;
-
-  try {
-
-    paAppliquerConfiguration(data);
-
-  } catch (error) {
-
-    console.warn(
-      "Configuration secondaire :",
-      error
-    );
-
-  }
-
+if (!paHasConsent) {
+ paOpenPreferences(false);
 }
 
-/* ==============================================
-   CACHE LOCAL DU TELEPHONE
-   ============================================== */
+/* ==================================================
+   GESTION DU CACHE
+   ================================================== */
 
 function paSauvegarderCache(data) {
+ if (!paConsent.cache) return;
 
-  try {
-
-    localStorage.setItem(
-      PA_CACHE_KEY,
-      JSON.stringify(data)
-    );
-
-  } catch (error) {
-
-    console.warn(
-      "Cache local non disponible."
-    );
-
-  }
-
+ try {
+  localStorage.setItem(
+   PA_CACHE_KEY,
+   JSON.stringify({
+    date: Date.now(),
+    data: data
+   })
+  );
+ } catch(error) {}
 }
 
 function paLireCache() {
-
-  try {
-
-    var contenu =
-      localStorage.getItem(PA_CACHE_KEY);
-
-    if (!contenu) return null;
-
-    var data = JSON.parse(contenu);
-
-    if (paDonneesValides(data)) {
-
-      return data;
-
-    }
-
-  } catch (error) {
-
-    console.warn(
-      "Cache local inaccessible."
-    );
-
-  }
-
-  return null;
-
-}
-
-/* ==============================================
-   REQUETE JSON COMPATIBLE SAFARI
-   ============================================== */
-
-function paLireJSON(url, delai) {
-
-  return new Promise(function(resolve, reject) {
-
-    var xhr = new XMLHttpRequest();
-
-    xhr.open("GET", url, true);
-
-    xhr.timeout = delai || 10000;
-    xhr.withCredentials = false;
-
-    xhr.onload = function() {
-
-      if (
-        xhr.status < 200 ||
-        xhr.status >= 300
-      ) {
-
-        reject(
-          new Error("Erreur HTTP " + xhr.status)
-        );
-
-        return;
-
-      }
-
-      try {
-
-        var data =
-          JSON.parse(xhr.responseText);
-
-        if (!paDonneesValides(data)) {
-
-          throw new Error(
-            "Réponse JSON invalide"
-          );
-
-        }
-
-        resolve(data);
-
-      } catch (error) {
-
-        reject(error);
-
-      }
-
-    };
-
-    xhr.onerror = function() {
-
-      reject(
-        new Error("Connexion inaccessible")
-      );
-
-    };
-
-    xhr.ontimeout = function() {
-
-      reject(
-        new Error("Délai de connexion dépassé")
-      );
-
-    };
-
-    xhr.send();
-
-  });
-
-}
-
-/* ==============================================
-   CONNEXION JSONP DE SECOURS
-   ============================================== */
-
-function paConnexionJSONP() {
-
-  return new Promise(function(resolve, reject) {
-
-    var callbackName =
-      "PA_CALLBACK_" +
-      Date.now() +
-      "_" +
-      Math.floor(Math.random() * 100000);
-
-    var script =
-      document.createElement("script");
-
-    var completed = false;
-
-    var timer = setTimeout(function() {
-
-      terminer(
-        new Error("Google ne répond pas")
-      );
-
-    }, 12000);
-
-    function terminer(error, data) {
-
-      if (completed) return;
-
-      completed = true;
-
-      clearTimeout(timer);
-
-      if (script.parentNode) {
-
-        script.parentNode.removeChild(script);
-
-      }
-
-      window[callbackName] = function() {};
-
-      setTimeout(function() {
-
-        delete window[callbackName];
-
-      }, 60000);
-
-      if (error) {
-
-        reject(error);
-
-      } else {
-
-        resolve(data);
-
-      }
-
-    }
-
-    window[callbackName] = function(data) {
-
-      if (!paDonneesValides(data)) {
-
-        terminer(
-          new Error("Données Google invalides")
-        );
-
-        return;
-
-      }
-
-      terminer(null, data);
-
-    };
-
-    script.async = true;
-
-    script.onerror = function() {
-
-      terminer(
-        new Error("Connexion JSONP impossible")
-      );
-
-    };
-
-    script.src =
-      PA_API_URL +
-      "?callback=" +
-      encodeURIComponent(callbackName) +
-      "&t=" +
-      Date.now();
-
-    document.head.appendChild(script);
-
-  });
-
-}
-
-/* ==============================================
-   CHARGEMENT DU FICHIER GITHUB
-   ============================================== */
-
-function paChargerSecours() {
-
-  return paLireJSON(
-    "./creations-secours.json?v=" + Date.now(),
-    10000
-  )
-  .then(function(data) {
-
-    if (paLiveLoaded) return;
-
-    paAfficherDonnees(data);
-    paSauvegarderCache(data);
-
-  })
-  .catch(function(error) {
-
-    console.warn("Collection de secours :", error);
-
-  });
-
-}
-
-/* ==============================================
-   ACTUALISATION GOOGLE SHEETS
-   ============================================== */
-
-function paActualiserDepuisGoogle() {
-
-  return paLireJSON(
-
-    PA_API_URL +
-    "?t=" +
-    Date.now(),
-
-    10000
-
-  )
-
-  .catch(function() {
-
-    return paConnexionJSONP();
-
-  })
-
-  .then(function(data) {
-
-    paAfficherDonnees(data);
-
-    paLiveLoaded = true;
-
-    paSauvegarderCache(data);
-
-    console.log(
-      "Peter Ants : collection Google actualisée."
-    );
-
-  })
-
-  .catch(function(error) {
-
-    console.warn(
-      "Google indisponible. Collection conservée.",
-      error
-    );
-
-  });
-
-}
-
-/* ==============================================
-   MESSAGE DE SECOURS
-   ============================================== */
-
-function paAfficherErreur() {
-
-  if (PA.loaded) return;
-
-  var gallery = $("paGallery");
-
-  gallery.innerHTML = "";
-
-  var box =
-    document.createElement("div");
-
-  box.style.gridColumn = "1 / -1";
-  box.style.textAlign = "center";
-  box.style.padding = "35px";
-
-  var message =
-    document.createElement("p");
-
-  message.textContent =
-    "La collection est temporairement indisponible.";
-
-  var button =
-    document.createElement("button");
-
-  button.type = "button";
-  button.className = "gold-button";
-  button.textContent = "Actualiser la collection";
-
-  button.onclick = function() {
-
-    paChargerDonnees();
-
-  };
-
-  box.appendChild(message);
-  box.appendChild(button);
-
-  gallery.appendChild(box);
-
-}
-
-/* ==============================================
-   DEMARRAGE PRINCIPAL
-   ============================================== */
-
-paChargerDonnees = function() {
-
-  if (paEnCours) return;
-
-  paEnCours = true;
-  paLiveLoaded = false;
-
-  /* 1. Affichage immédiat du cache existant */
-
-  var cache = paLireCache();
-
-  if (cache && !PA.loaded) {
-
-    try {
-
-      paAfficherDonnees(cache);
-
-    } catch (error) {
-
-      console.warn(error);
-
-    }
-
-  }
-
-  if (!PA.loaded) {
-
-    $("paGallery").textContent =
-      "Découverte de la collection Peter Ants...";
-
-  }
-
-  /* 2. Collection GitHub et Google en parallèle */
-
-  Promise.all([
-
-    paChargerSecours(),
-
-    paActualiserDepuisGoogle()
-
-  ])
-
-  .then(function() {
-
-    paEnCours = false;
-
-    if (!PA.loaded) {
-
-      paAfficherErreur();
-
-    }
-
-  })
-
-  .catch(function(error) {
-
-    paEnCours = false;
-
-    console.warn(error);
-
-    if (!PA.loaded) {
-
-      paAfficherErreur();
-
-    }
-
-  });
-
-};
-
-/* Actualisation au retour de la connexion */
-
-window.addEventListener(
-  "online",
-  function() {
-
-    paChargerDonnees();
-
-  }
-);
-
-/* Lancement du site */
-
-if (document.readyState === "loading") {
-
-  document.addEventListener(
-    "DOMContentLoaded",
-    paChargerDonnees
+ if (!paConsent.cache) return null;
+
+ try {
+  const saved = JSON.parse(
+   localStorage.getItem(PA_CACHE_KEY) || "null"
   );
 
-} else {
+  if (
+   saved &&
+   Date.now() >= saved.date &&
+   Date.now()-saved.date < 86400000 &&
+   paDonneesValides(saved.data)
+  ) {
+   return saved.data;
+  }
 
-  paChargerDonnees();
+  paClearCache();
+ } catch(error) {
+  paClearCache();
+ }
 
+ return null;
 }
 
-</script>
+/* ==================================================
+   GESTION DES URL ET IMAGES
+   ================================================== */
 
-<!-- ========================================================
-     PETER ANTS — MODULE VISUALISATION DES DIMENSIONS V9
-     ======================================================== -->
+function paSafeUrl(value) {
+ const text = String(value || "").trim();
+ if (!text) return "";
 
-<style>
-
-#paDimensionsModule {
-  margin-top: 30px;
-  padding-top: 26px;
-  border-top: 1px solid rgba(198,148,67,.35);
-  color: #f3ede3;
-  font-family: Montserrat, Arial, sans-serif;
-  min-width: 0;
+ try {
+  const url = new URL(text,document.baseURI);
+  return url.protocol === "https:" ? url.href : "";
+ } catch(error) {
+  return "";
+ }
 }
 
-#paDimensionsModule[hidden] {
-  display: none !important;
-}
+function paDriveId(value) {
+ const safe = paSafeUrl(value);
+ if (!safe) return "";
 
-#paDimensionsModule .pad-eyebrow {
-  display: block;
-  color: #c69443;
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
+ try {
+  const url = new URL(safe);
+  const host = url.hostname;
 
-#paDimensionsModule .pad-title {
-  color: #e2b86a;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 500;
-  font-size: 32px;
-  line-height: 1.15;
-  margin: 0 0 12px;
-}
+  if (
+   host !== "drive.google.com" &&
+   host !== "lh3.googleusercontent.com" &&
+   !host.endsWith(".googleusercontent.com")
+  ) {
+   return "";
+  }
 
-#paDimensionsModule .pad-description {
-  color: #a9a197;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 0 0 20px;
-}
-
-.pad-measures {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.pad-measure {
-  background: #14110d;
-  border: 1px solid #443521;
-  border-radius: 8px;
-  padding: 14px 5px;
-  text-align: center;
-}
-
-.pad-measure strong {
-  display: block;
-  color: #e2b86a;
-  font-size: 24px;
-  font-weight: 500;
-}
-
-.pad-measure small {
-  color: #b7aa98;
-  font-size: 10px;
-}
-
-.pad-tabs {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-#paDimensionsModule .pad-tab {
-  background: #18140f;
-  border: 1px solid #493822;
-  border-radius: 6px;
-  padding: 12px 4px;
-  min-height: 45px;
-  font-family: inherit;
-  font-size: 10px;
-  color: #d7c6ac;
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-
-#paDimensionsModule .pad-tab.active {
-  background: #c69443;
-  color: #100d08;
-  border-color: #e2b86a;
-  font-weight: 600;
-}
-
-.pad-visual {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #443521;
-  border-radius: 10px;
-  background: radial-gradient(
-    ellipse at center,
-    #282016,
-    #0d0c0a
+  const match = url.pathname.match(
+   /\/(?:file\/d|d)\/([A-Za-z0-9_-]+)/
   );
+
+  const id = match
+   ? match[1]
+   : url.searchParams.get("id") || "";
+
+  return /^[A-Za-z0-9_-]+$/.test(id) ? id : "";
+
+ } catch(error) {
+  return "";
+ }
 }
 
-.pad-visual svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
+function paImageUrl(value) {
+ const id = paDriveId(value);
+
+ if (id) {
+  return "https://lh3.googleusercontent.com/d/" +
+   encodeURIComponent(id) + "=w1200";
+ }
+
+ return paSafeUrl(value);
 }
 
-.pad-caption {
-  font-size: 10px;
-  letter-spacing: .3px;
-  line-height: 1.7;
-  text-align: center;
-  padding: 10px 12px;
-  color: #aa9b85;
+function paChargerImage(img,value,largeur,eager) {
+ const id = paDriveId(value);
+ const sources = [];
+ const safe = paSafeUrl(value);
+
+ largeur = largeur || 1200;
+
+ if (id) {
+  sources.push(
+   "https://lh3.googleusercontent.com/d/" +
+   encodeURIComponent(id) + "=w" + largeur
+  );
+  sources.push(
+   "https://drive.google.com/thumbnail?id=" +
+   encodeURIComponent(id) + "&sz=w" + largeur
+  );
+ }
+
+ if (safe && !sources.includes(safe)) {
+  sources.push(safe);
+ }
+
+ let index = 0;
+
+ img.decoding = "async";
+ img.loading = eager ? "eager" : "lazy";
+ img.referrerPolicy = "no-referrer";
+
+ img.onerror = function() {
+  index++;
+
+  if (index < sources.length) {
+   img.src = sources[index];
+  } else {
+   img.onerror = null;
+   img.removeAttribute("src");
+   img.alt = "Photo temporairement indisponible";
+  }
+ };
+
+ if (sources.length) {
+  img.src = sources[0];
+ } else {
+  img.onerror = null;
+  img.removeAttribute("src");
+  img.alt = "Photo non disponible";
+ }
 }
 
-.pad-weight {
-  margin-top: 12px;
-  padding: 12px;
-  text-align: center;
-  color: #e2b86a;
-  background: #15110d;
-  border: 1px solid #443521;
-  border-radius: 6px;
-  font-size: 12px;
-}
+function paVideoUrl(value) {
+ const safe = paSafeUrl(value);
+ if (!safe) return "";
 
-.pad-note {
-  text-align: center;
-  font-size: 10px;
-  color: #9c9387;
-  margin: 14px 0 0;
-  line-height: 1.6;
-}
+ try {
+  const url = new URL(safe);
+  const host = url.hostname.replace(/^www\./,"");
+  let id = "";
 
-@media(max-width:600px) {
-
-  #paDimensionsModule .pad-title {
-    font-size: 28px;
+  if (host === "youtu.be") {
+   id = url.pathname.split("/")[1];
+  } else if (
+   host === "youtube.com" ||
+   host === "m.youtube.com" ||
+   host === "youtube-nocookie.com"
+  ) {
+   id = url.searchParams.get("v") ||
+    url.pathname.split("/")[2] || "";
   }
 
-  .pad-measure strong {
-    font-size: 20px;
-  }
+  return /^[A-Za-z0-9_-]{11}$/.test(id)
+   ? "https://www.youtube-nocookie.com/embed/" + id
+   : "";
 
-  .pad-measure small {
-    font-size: 9px;
-  }
-
-  #paDimensionsModule .pad-tab {
-    font-size: 9px;
-    padding: 10px 3px;
-  }
-
+ } catch(error) {
+  return "";
+ }
 }
 
-</style>
+function paText(id,value) {
+ if (value == null || value === "") return;
+ const el = $(id);
+ if (el) el.textContent = String(value);
+}
 
-<script>
+function paImage(id,value) {
+ const el = $(id);
+ if (el && value) {
+  paChargerImage(el,value,1600,true);
+ }
+}
 
-(function() {
+function paConfig(config,key) {
+ const entry = config && config[key];
+ return entry ? entry.texte || "" : "";
+}
 
-"use strict";
+function paConfigImage(config,key) {
+ const entry = config && config[key];
+ return entry ? entry.image || "" : "";
+}
 
-/* ==============================================
-   CONFIGURATION
-   ============================================== */
+/* ==================================================
+   GALERIE DYNAMIQUE
+   ================================================== */
 
-var PAD_MEUBLE_H = 75;
-var PAD_MEUBLE_L = 120;
+function paAfficherCreations() {
 
-var PAD_STATE = {
-  oeuvre: null,
-  mode: "interieur"
-};
+ const gallery = $("paGallery");
+ gallery.replaceChildren();
+
+ if (!PA.creations.length) {
+  gallery.textContent = "Aucune création active actuellement.";
+  return;
+ }
+
+ const fragment = document.createDocumentFragment();
+
+ PA.creations.forEach(function(item,index){
+
+  const card = document.createElement("article");
+  card.className = "art-card";
+  card.tabIndex = 0;
+  card.setAttribute("role","button");
+  card.setAttribute("aria-label",
+   "Découvrir " + (item.title || "l'œuvre"));
+
+  const imageBox = document.createElement("div");
+  imageBox.className = "art-image";
+
+  const img = document.createElement("img");
+  img.alt = item.title
+   ? "Sculpture Peter Ants : " + item.title
+   : "Œuvre artistique Peter Ants";
+
+  paChargerImage(img,item.image,1000,index<4);
+
+  const number = document.createElement("span");
+  number.className = "art-number";
+  number.textContent = item.number ||
+   "ŒUVRE " + String(index+1).padStart(2,"0");
+
+  imageBox.appendChild(img);
+  imageBox.appendChild(number);
+
+  const info = document.createElement("div");
+  info.className = "art-info";
+
+  const title = document.createElement("h3");
+  title.textContent = item.title || "";
+
+  const subtitle = document.createElement("div");
+  subtitle.className = "art-subtitle";
+  subtitle.textContent = item.subtitle || "";
+
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = item.price || "";
+
+  const discover = document.createElement("div");
+  discover.className = "discover";
+  discover.textContent = "Découvrir l'œuvre";
+
+  info.appendChild(title);
+  info.appendChild(subtitle);
+  info.appendChild(price);
+  info.appendChild(discover);
+
+  card.appendChild(imageBox);
+  card.appendChild(info);
+
+  card.addEventListener("click",function(){
+   paOuvrirOeuvre(item.id);
+  });
+
+  card.addEventListener("keydown",function(event){
+   if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    paOuvrirOeuvre(item.id);
+   }
+  });
+
+  fragment.appendChild(card);
+
+ });
+
+ gallery.appendChild(fragment);
+}
+
+/* ==================================================
+   CONFIGURATION GOOGLE SHEETS
+   ================================================== */
+
+function paAppliquerConfiguration(data) {
+
+ const accueil = data.accueil || {};
+ const apropos = data.apropos || {};
+ const parametres = data.parametres || {};
+
+ paText("heroLabel",paConfig(accueil,"HERO_LABEL"));
+ paText("heroTitre",paConfig(accueil,"HERO_TITRE"));
+ paText("heroSousTitre",paConfig(accueil,"HERO_SOUS_TITRE"));
+ paText("heroDescription",paConfig(accueil,"HERO_DESCRIPTION"));
+ paImage("heroImage",paConfigImage(accueil,"HERO_IMAGE"));
+
+ paText("collectionTitre",
+  paConfig(accueil,"COLLECTION_TITRE"));
+
+ paText("collectionDescription",
+  paConfig(accueil,"COLLECTION_DESCRIPTION"));
+
+ paText("aproposTitre",paConfig(apropos,"TITRE"));
+ paText("aproposP1",paConfig(apropos,"PARAGRAPHE_1"));
+ paText("aproposP2",paConfig(apropos,"PARAGRAPHE_2"));
+ paText("aproposP3",paConfig(apropos,"PARAGRAPHE_3"));
+ paImage("aproposImage",paConfigImage(apropos,"IMAGE"));
+
+ paText("surMesureTitre",
+  paConfig(apropos,"SUR_MESURE_TITRE"));
+
+ paText("surMesureDescription",
+  paConfig(apropos,"SUR_MESURE_DESCRIPTION"));
+
+ const customImage = paImageUrl(
+  paConfigImage(apropos,"SUR_MESURE_IMAGE")
+ );
+
+ if (customImage) {
+  $("customBox").style.backgroundImage =
+   "linear-gradient(90deg,#050505 15%,#050505b8 65%,#05050555),url(" +
+   JSON.stringify(customImage) + ")";
+ }
+
+ paText("contactTitre",
+  paConfig(parametres,"CONTACT_TITRE"));
+
+ paText("contactDescription",
+  paConfig(parametres,"CONTACT_DESCRIPTION"));
+
+ paText("footerDescription",
+  paConfig(parametres,"FOOTER_DESCRIPTION"));
+
+ const email = paConfig(parametres,"EMAIL_CONTACT");
+
+ if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  $("contactEmail").href = "mailto:" + email;
+ }
+
+ const socials = $("socialLinks");
+ socials.replaceChildren();
+
+ [
+  ["INSTAGRAM","Instagram"],
+  ["FACEBOOK","Facebook"],
+  ["GOOGLE","Google"]
+ ].forEach(function(entry){
+
+  const url = paSafeUrl(
+   paConfig(parametres,entry[0])
+  );
+
+  if (!url) return;
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = entry[1];
+
+  socials.appendChild(link);
+
+ });
+}
+
+/* ==================================================
+   VIDEOS ET FICHES OEUVRES
+   ================================================== */
+
+function paUpdateVideo(item) {
+
+ const img = $("modalImage");
+ const video = $("modalVideo");
+ const notice = $("paVideoNotice");
+ const videoUrl = paVideoUrl(item.video);
+
+ if (videoUrl && paConsent.videos) {
+
+  img.hidden = true;
+  notice.hidden = true;
+  video.hidden = false;
+
+  if (video.getAttribute("src") !== videoUrl) {
+   video.src = videoUrl;
+  }
+
+ } else {
+
+  video.removeAttribute("src");
+  video.hidden = true;
+  img.hidden = false;
+  notice.hidden = !videoUrl;
+
+ }
+}
+
+function paOuvrirOeuvre(id) {
+
+ const item = PA.byId[id];
+ if (!item) return;
+
+ paPreviousFocus = document.activeElement;
+ PA.currentItem = item;
+
+ const fields = {
+  modalNumber:item.number,
+  modalTitle:item.title,
+  modalSubtitle:item.subtitle,
+  modalPrice:item.price,
+  modalStory:item.story,
+  modalParallel:item.parallel,
+  modalMessage:item.message
+ };
+
+ Object.keys(fields).forEach(function(key){
+  $(key).textContent = fields[key] || "";
+ });
+
+ $("modalImage").alt = item.title || "Œuvre Peter Ants";
+
+ paChargerImage(
+  $("modalImage"),
+  item.image,
+  1600,
+  true
+ );
+
+ paUpdateVideo(item);
+ padAfficher(item);
+
+ $("antModal").classList.add("active");
+ document.body.classList.add("locked");
+ $("fermerOeuvre").focus();
+}
+
+function paFermerOeuvre() {
+ $("antModal").classList.remove("active");
+ $("modalVideo").removeAttribute("src");
+ $("modalVideo").hidden = true;
+ document.body.classList.remove("locked");
+ PA.currentItem = null;
+
+ if (paPreviousFocus &&
+     document.contains(paPreviousFocus)) {
+  paPreviousFocus.focus();
+ }
+}
+
+$("fermerOeuvre").addEventListener("click",paFermerOeuvre);
+
+$("antModal").addEventListener("click",function(event){
+ if (event.target === $("antModal")) {
+  paFermerOeuvre();
+ }
+});
+
+/* ==================================================
+   VISUALISATION DES DIMENSIONS
+   ================================================== */
 
 function padNombre(value) {
-
-  if (value === "" || value == null) {
-    return null;
-  }
-
-  var n = Number(
-    String(value).replace(",", ".")
-  );
-
-  return isFinite(n) && n > 0 ? n : null;
-
+ if (value == null || value === "") return null;
+ const n = Number(String(value).replace(",","."));
+ return Number.isFinite(n) && n>0 ? n : null;
 }
 
 function padFormat(n) {
-
-  return Number(n).toLocaleString("fr-FR", {
-    maximumFractionDigits: 2
-  });
-
+ return Number(n).toLocaleString("fr-FR",{
+  maximumFractionDigits:2
+ });
 }
 
-function padGet(id) {
-  return document.getElementById(id);
-}
-
-
-/* ==============================================
-   CREATION DU MODULE DANS LA FICHE OEUVRE
-   ============================================== */
-
-function padInstaller() {
-
-  if (padGet("paDimensionsModule")) {
-    return;
-  }
-
-  var info = document.querySelector(
-    "#antModal .modal-info"
-  );
-
-  if (!info) return;
-
-  var module = document.createElement("div");
-
-  module.id = "paDimensionsModule";
-  module.hidden = true;
-
-  module.innerHTML = `
-
-    <span class="pad-eyebrow">
-      PETER ANTS · À VOTRE ÉCHELLE
-    </span>
-
-    <h3 class="pad-title">
-      Les dimensions de l'œuvre
-    </h3>
-
-    <p class="pad-description">
-      Visualisez les proportions de cette création sur une table de référence.
-    </p>
-
-    <div class="pad-measures">
-
-      <div class="pad-measure">
-        <strong id="padLargeur">—</strong>
-        <small>Largeur · cm</small>
-      </div>
-
-      <div class="pad-measure">
-        <strong id="padProfondeur">—</strong>
-        <small>Profondeur · cm</small>
-      </div>
-
-      <div class="pad-measure">
-        <strong id="padHauteur">—</strong>
-        <small>Hauteur · cm</small>
-      </div>
-
-    </div>
-
-    
-
-    <div class="pad-visual">
-
-      <div id="padScene"></div>
-
-      <div class="pad-caption"
-           id="padCaption"></div>
-
-    </div>
-
-    <div id="padWeight"
-         class="pad-weight"
-         hidden></div>
-
-    <div class="pad-note">
-      Représentation indicative à échelle proportionnelle. La profondeur est indiquée séparément.
-    </div>
-
-  `;
-
-  info.appendChild(module);
-
-  var buttons = module.querySelectorAll(
-    "[data-pad-mode]"
-  );
-
-  for (var i = 0; i < buttons.length; i++) {
-
-    buttons[i].addEventListener(
-      "click",
-      function() {
-
-        PAD_STATE.mode =
-          this.getAttribute("data-pad-mode");
-
-        padDessiner();
-
-      }
-    );
-
-  }
-
-}
-
-
-/* ==============================================
-   OUTILS DE DESSIN SVG
-   ============================================== */
-
-function padSvg(content) {
-
-  return `
-    <svg xmlns="http://www.w3.org/2000/svg"
-         xmlns:xlink="http://www.w3.org/1999/xlink"
-         viewBox="0 0 420 300"
-         role="img"
-         aria-label="Visualisation proportionnelle de l'œuvre">
-
-      <defs>
-
-        <linearGradient id="padGold"
-                        x1="0%" y1="0%"
-                        x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f2d69f"/>
-          <stop offset="50%" stop-color="#c69443"/>
-          <stop offset="100%" stop-color="#765221"/>
-        </linearGradient>
-
-        <linearGradient id="padWood"
-                        x1="0%" y1="0%"
-                        x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#604729"/>
-          <stop offset="50%" stop-color="#ab8653"/>
-          <stop offset="100%" stop-color="#604729"/>
-        </linearGradient>
-
-      </defs>
-
-      ${content}
-
-    </svg>
-  `;
-
-}
-
-function padTexte(x, y, texte, taille, couleur) {
-
-  return `
-    <text x="${x}"
-          y="${y}"
-          fill="${couleur || "#e2b86a"}"
-          font-size="${taille || 12}"
-          text-anchor="middle"
-          font-family="Arial,sans-serif">
-      ${texte}
-    </text>
-  `;
-
-}
-
-function padLigne(x1,y1,x2,y2,couleur) {
-
-  return `
-    <line x1="${x1}" y1="${y1}"
-          x2="${x2}" y2="${y2}"
-          stroke="${couleur || "#c69443"}"
-          stroke-width="1"/>
-  `;
-
-}
-
-function padHorizontal(x1,x2,y,texte) {
-
-  return padLigne(x1,y,x2,y)
-    + padLigne(x1,y-5,x1,y+5)
-    + padLigne(x2,y-5,x2,y+5)
-    + padTexte((x1+x2)/2,y+17,texte,12);
-
-}
-
-function padVertical(x,y1,y2,texte) {
-
-  var centre = (y1+y2)/2;
-
-  return padLigne(x,y1,x,y2)
-    + padLigne(x-5,y1,x+5,y1)
-    + padLigne(x-5,y2,x+5,y2)
-    + `
-      <text x="${x-9}" y="${centre}"
-            fill="#e2b86a"
-            font-size="12"
-            text-anchor="middle"
-            font-family="Arial,sans-serif"
-            transform="rotate(-90 ${x-9} ${centre})">
-        ${texte}
-      </text>
-    `;
-
-}
-
-
-/* ==============================================
-   MODE 1 — VOLUME EN 3D
-   ============================================== */
-
-/* Aperçu unique : fourmi sur une table à échelle commune. */
 function padFourmi(x,y,w,h) {
-  return `
-    <g id="padAntFallback" transform="translate(${x} ${y}) scale(${w/100} ${h/100})">
-      <defs>
-        <radialGradient id="paAntMetal" cx="30%" cy="20%" r="80%">
-          <stop offset="0" stop-color="#f9e3b1"/>
-          <stop offset=".36" stop-color="#cf9d50"/>
-          <stop offset=".72" stop-color="#815322"/>
-          <stop offset="1" stop-color="#402a15"/>
-        </radialGradient>
-      </defs>
-      <!-- Trois pattes de chaque côté, attachées au thorax. -->
-      <g fill="none" stroke="#67431e" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M56 49 L66 66 L86 84 L91 96"/>
-        <path d="M51 48 L47 68 L61 83 L67 96"/>
-        <path d="M46 49 L31 65 L11 79 L4 95"/>
-      </g>
-      <g fill="none" stroke="#cda05a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M58 50 L76 63 L78 83 L99 98"/>
-        <path d="M51 51 L54 75 L43 89 L34 99"/>
-        <path d="M45 51 L25 67 L22 84 L1 99"/>
-      </g>
-      <!-- Abdomen, pétiole, thorax et tête. -->
-      <ellipse cx="22" cy="39" rx="21" ry="17" transform="rotate(-15 22 39)" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
-      <ellipse cx="42" cy="46" rx="7" ry="5" fill="url(#paAntMetal)"/>
-      <ellipse cx="52" cy="44" rx="12" ry="11" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
-      <ellipse cx="70" cy="35" rx="12" ry="13" transform="rotate(18 70 35)" fill="url(#paAntMetal)" stroke="#d7ae6b" stroke-width=".8"/>
-      <ellipse cx="75" cy="31" rx="2.4" ry="3" fill="#17100a"/>
-      <!-- Deux antennes coudées. -->
-      <g fill="none" stroke="#d9b477" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M70 24 L76 12 L95 2"/>
-        <path d="M77 26 L87 17 L99 16"/>
-      </g>
-    </g>`;
-}
-function padInterieur(w,h,photo) {
-  var sol = 245;
-  var s = Math.min(290 / Math.max(120,w), 195/(75+h));
-  var mw = 120*s, mh = 75*s;
-  var mx = (420-mw)/2, my = sol-mh;
-  var ox = (420-w*s)/2, oy = my-h*s;
-  var content = `
-    <rect x="10" y="12" width="400" height="233" rx="6" fill="#28241e" opacity=".55"/>
-    <line x1="10" y1="${sol}" x2="410" y2="${sol}" stroke="#8a7658"/>
-    <ellipse cx="210" cy="${sol+1}" rx="${mw*.54}" ry="5" fill="#000" opacity=".28"/>
-    <rect x="${mx+6*s}" y="${my+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/>
-    <rect x="${mx+mw-11*s}" y="${my+4*s}" width="${5*s}" height="${mh-4*s}" fill="#705333"/>
-    <rect x="${mx+9*s}" y="${my+12*s}" width="${mw-18*s}" height="${3*s}" fill="#94734b"/>
-    <rect x="${mx}" y="${my}" width="${mw}" height="${4*s}" rx="1" fill="url(#padWood)" stroke="#ad8955" stroke-width=".6"/>
-    <ellipse cx="210" cy="${my}" rx="${Math.min(w*s*.46,mw*.48)}" ry="2.2" fill="#050505" opacity=".42"/>
-  `;
-  content += padFourmi(ox,oy,w*s,h*s);
-  content += `<image id="padPhotoOeuvre" x="${ox}" y="${oy}" width="${w*s}" height="${h*s}" preserveAspectRatio="xMidYMax meet"/>`;
-  content += padVertical(Math.max(18,ox-16),oy,my,padFormat(h)+" cm");
-  content += padHorizontal(ox,ox+w*s,Math.max(28,oy-13),padFormat(w)+" cm");
-  content += padTexte(210,18,"APERÇU SUR UNE TABLE",10,"#ad9a7f");
-  content += padTexte(210,sol+22,"Table de 120 × 75 cm",11,"#c6b89f");
-  padGet("padScene").innerHTML=padSvg(content);
-  if(photo){
-    try{
-      var url=new URL(String(photo).trim(),document.baseURI);
-      if(url.protocol==="https:" || url.protocol==="http:"){
-        var img=padGet("padPhotoOeuvre");
-        img.addEventListener("load",function(){
-          var fallback=padGet("padAntFallback");
-          if(fallback && img.isConnected) fallback.setAttribute("visibility","hidden");
-        },{once:true});
-        img.addEventListener("error",function(){
-          if(img.isConnected){img.removeAttribute("href");img.removeAttributeNS("http://www.w3.org/1999/xlink","href");}
-        },{once:true});
-        img.setAttribute("href",url.href);
-        img.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",url.href);
-      }
-    }catch(error){console.warn("Peter Ants : photo dimensions invalide.",error);}
-  }
-  padGet("padCaption").textContent=w>120
-    ?"Attention : la création dépasse la largeur de la table."
-    :"Comparaison proportionnelle avec une table de 120 cm de large et 75 cm de haut.";
+
+ return `
+ <g id="padAntFallback"
+ transform="translate(${x} ${y}) scale(${w/100} ${h/100})">
+
+ <g fill="none" stroke="#67431e"
+ stroke-width="4.3" stroke-linecap="round"
+ stroke-linejoin="round">
+ <path d="M56 49 L66 66 L86 84 L91 96"/>
+ <path d="M51 48 L47 68 L61 83 L67 96"/>
+ <path d="M46 49 L31 65 L11 79 L4 95"/>
+ </g>
+
+ <g fill="none" stroke="#cda05a"
+ stroke-width="3.1" stroke-linecap="round"
+ stroke-linejoin="round">
+ <path d="M58 50 L76 63 L78 83 L99 98"/>
+ <path d="M51 51 L54 75 L43 89 L34 99"/>
+ <path d="M45 51 L25 67 L22 84 L1 99"/>
+ </g>
+
+ <ellipse cx="22" cy="39" rx="21" ry="17"
+ transform="rotate(-15 22 39)"
+ fill="url(#paAntMetal)"
+ stroke="#d7ae6b" stroke-width=".8"/>
+
+ <ellipse cx="42" cy="46" rx="7" ry="5"
+ fill="url(#paAntMetal)"/>
+
+ <ellipse cx="52" cy="44" rx="12" ry="11"
+ fill="url(#paAntMetal)"
+ stroke="#d7ae6b" stroke-width=".8"/>
+
+ <ellipse cx="70" cy="35" rx="12" ry="13"
+ transform="rotate(18 70 35)"
+ fill="url(#paAntMetal)"
+ stroke="#d7ae6b" stroke-width=".8"/>
+
+ <ellipse cx="75" cy="31" rx="2.4" ry="3"
+ fill="#17100a"/>
+
+ <g fill="none" stroke="#d9b477"
+ stroke-width="2.4" stroke-linecap="round">
+ <path d="M70 24 L76 12 L95 2"/>
+ <path d="M77 26 L87 17 L99 16"/>
+ </g>
+
+ </g>`;
 }
 
-function padDessiner() {
-  var oeuvre=PAD_STATE.oeuvre;
-  if(!oeuvre || !oeuvre.dimensions) return;
-  var d=oeuvre.dimensions;
-  var largeur=padNombre(d.largeur);
-  var profondeur=padNombre(d.profondeur);
-  var hauteur=padNombre(d.hauteur);
-  if(!largeur || !profondeur || !hauteur) return;
-  padInterieur(largeur,hauteur,d.photo);
+function padInterieur(w,h,photo) {
+
+ const sol = 245;
+ const s = Math.min(290/Math.max(120,w),195/(75+h));
+
+ const mw = 120*s;
+ const mh = 75*s;
+
+ const mx = (420-mw)/2;
+ const my = sol-mh;
+
+ const ox = (420-w*s)/2;
+ const oy = my-h*s;
+
+ const verticalX = Math.max(18,ox-16);
+ const horizontalY = Math.max(30,oy-13);
+
+ $("padScene").innerHTML = `
+
+ <svg xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ viewBox="0 0 420 300"
+ role="img"
+ aria-label="Comparaison proportionnelle avec une table">
+
+ <defs>
+ <radialGradient id="paAntMetal" cx="30%" cy="20%" r="80%">
+  <stop offset="0" stop-color="#f9e3b1"/>
+  <stop offset=".36" stop-color="#cf9d50"/>
+  <stop offset=".72" stop-color="#815322"/>
+  <stop offset="1" stop-color="#402a15"/>
+ </radialGradient>
+
+ <linearGradient id="padWood">
+  <stop offset="0" stop-color="#604729"/>
+  <stop offset=".5" stop-color="#ab8653"/>
+  <stop offset="1" stop-color="#604729"/>
+ </linearGradient>
+ </defs>
+
+ <rect x="10" y="12" width="400" height="233"
+ rx="6" fill="#28241e" opacity=".55"/>
+
+ <line x1="10" y1="${sol}" x2="410" y2="${sol}"
+ stroke="#8a7658"/>
+
+ <ellipse cx="210" cy="${sol+1}" rx="${mw*.54}"
+ ry="5" fill="#000" opacity=".28"/>
+
+ <rect x="${mx+6*s}" y="${my+4*s}"
+ width="${5*s}" height="${mh-4*s}" fill="#705333"/>
+
+ <rect x="${mx+mw-11*s}" y="${my+4*s}"
+ width="${5*s}" height="${mh-4*s}" fill="#705333"/>
+
+ <rect x="${mx+9*s}" y="${my+12*s}"
+ width="${mw-18*s}" height="${3*s}" fill="#94734b"/>
+
+ <rect x="${mx}" y="${my}" width="${mw}"
+ height="${4*s}" rx="1" fill="url(#padWood)"
+ stroke="#ad8955"/>
+
+ ${padFourmi(ox,oy,w*s,h*s)}
+
+ <image id="padPhotoOeuvre"
+ x="${ox}" y="${oy}"
+ width="${w*s}" height="${h*s}"
+ preserveAspectRatio="xMidYMax meet"/>
+
+ <g stroke="#c69443" stroke-width="1">
+
+ <line x1="${verticalX}" y1="${oy}"
+ x2="${verticalX}" y2="${my}"/>
+
+ <line x1="${verticalX-5}" y1="${oy}"
+ x2="${verticalX+5}" y2="${oy}"/>
+
+ <line x1="${verticalX-5}" y1="${my}"
+ x2="${verticalX+5}" y2="${my}"/>
+
+ <line x1="${ox}" y1="${horizontalY}"
+ x2="${ox+w*s}" y2="${horizontalY}"/>
+
+ <line x1="${ox}" y1="${horizontalY-5}"
+ x2="${ox}" y2="${horizontalY+5}"/>
+
+ <line x1="${ox+w*s}" y1="${horizontalY-5}"
+ x2="${ox+w*s}" y2="${horizontalY+5}"/>
+
+ </g>
+
+ <g font-family="Arial,sans-serif"
+ text-anchor="middle" fill="#e2b86a" font-size="12">
+
+ <text x="${verticalX-9}" y="${(oy+my)/2}"
+ transform="rotate(-90 ${verticalX-9} ${(oy+my)/2})">
+ ${padFormat(h)} cm
+ </text>
+
+ <text x="210" y="${horizontalY-5}">
+ ${padFormat(w)} cm
+ </text>
+
+ <text x="210" y="18" font-size="10">
+ APERÇU SUR UNE TABLE
+ </text>
+
+ <text x="210" y="267" font-size="11">
+ Table de 120 × 75 cm
+ </text>
+
+ </g>
+ </svg>`;
+
+ const url = paImageUrl(photo);
+
+ if (url) {
+
+  const img = $("padPhotoOeuvre");
+
+  img.addEventListener("load",function(){
+   const fallback = $("padAntFallback");
+
+   if (fallback && img.isConnected) {
+    fallback.setAttribute("visibility","hidden");
+   }
+  },{once:true});
+
+  img.addEventListener("error",function(){
+   if (img.isConnected) {
+    img.removeAttribute("href");
+    img.removeAttributeNS(
+     "http://www.w3.org/1999/xlink","href"
+    );
+   }
+  },{once:true});
+
+  img.setAttribute("href",url);
+
+  img.setAttributeNS(
+   "http://www.w3.org/1999/xlink",
+   "xlink:href",
+   url
+  );
+
+ }
+
+ $("padCaption").textContent = w>120
+  ? "Attention : la création dépasse la largeur de la table."
+  : "Comparaison proportionnelle avec une table de 120 cm de large et 75 cm de haut.";
 }
 
 function padAfficher(oeuvre) {
 
-  padInstaller();
+ $("paDimensionsModule").hidden = true;
 
-  var module = padGet("paDimensionsModule");
+ if (!oeuvre || !oeuvre.dimensions) return;
 
-  if (!module) return;
+ const d = oeuvre.dimensions;
+ const largeur = padNombre(d.largeur);
+ const profondeur = padNombre(d.profondeur);
+ const hauteur = padNombre(d.hauteur);
+ const poids = padNombre(d.poids);
 
-  module.hidden = true;
+ if (!largeur || !profondeur || !hauteur) return;
 
-  PAD_STATE.oeuvre = null;
+ $("padLargeur").textContent = padFormat(largeur);
+ $("padProfondeur").textContent = padFormat(profondeur);
+ $("padHauteur").textContent = padFormat(hauteur);
 
-  if (!oeuvre || !oeuvre.dimensions) {
-    return;
-  }
+ $("padWeight").hidden = !poids;
 
-  var d = oeuvre.dimensions;
+ $("padWeight").textContent = poids
+  ? "Poids de l'œuvre : " + padFormat(poids) + " kg"
+  : "";
 
-  var largeur = padNombre(d.largeur);
-  var profondeur = padNombre(d.profondeur);
-  var hauteur = padNombre(d.hauteur);
-  var poids = padNombre(d.poids);
+ $("paDimensionsModule").hidden = false;
 
-  if (!largeur || !profondeur || !hauteur) {
-    return;
-  }
-
-  PAD_STATE.oeuvre = oeuvre;
-  PAD_STATE.mode = "interieur";
-
-  padGet("padLargeur").textContent =
-    padFormat(largeur);
-
-  padGet("padProfondeur").textContent =
-    padFormat(profondeur);
-
-  padGet("padHauteur").textContent =
-    padFormat(hauteur);
-
-  var weight = padGet("padWeight");
-
-  if (poids) {
-
-    weight.textContent =
-      "Poids de l'œuvre : " +
-      padFormat(poids) + " kg";
-
-    weight.hidden = false;
-
-  } else {
-
-    weight.textContent = "";
-    weight.hidden = true;
-
-  }
-
-  module.hidden = false;
-
-  padDessiner();
-
+ padInterieur(largeur,hauteur,d.photo);
 }
 
+/* ==================================================
+   FORMULAIRE DE DEVIS
+   ================================================== */
 
-/* ==============================================
-   INTEGRATION AVEC LE SITE PETER ANTS EXISTANT
-   Compatible avec la version mobile actuelle
-   ============================================== */
+function paOuvrirCommande() {
+ paPreviousFocus = document.activeElement;
+ $("commandeModal").classList.add("active");
+ document.body.classList.add("locked");
+ $("paNom").focus();
+}
 
-if (typeof paOuvrirOeuvre === "function") {
+function paFermerCommande() {
 
-  var PAD_OUVERTURE_ORIGINALE =
-    paOuvrirOeuvre;
+ if (paSending) return;
 
-  paOuvrirOeuvre = function(id) {
+ $("commandeModal").classList.remove("active");
+ document.body.classList.remove("locked");
 
-    var retour =
-      PAD_OUVERTURE_ORIGINALE.apply(
-        this,arguments
-      );
+ if (paPreviousFocus &&
+     document.contains(paPreviousFocus)) {
+  paPreviousFocus.focus();
+ }
+}
 
-    try {
+$("ouvrirCommande").addEventListener("click",paOuvrirCommande);
 
-      if (typeof PA !== "undefined" && PA.byId) {
+$("fermerCommande").addEventListener("click",paFermerCommande);
 
-        padAfficher(PA.byId[id]);
+$("commandeModal").addEventListener("click",function(event){
+ if (event.target === $("commandeModal")) {
+  paFermerCommande();
+ }
+});
 
-      }
+$("paPhoto").addEventListener("change",function(event){
 
-    } catch(error) {
+ const file = event.target.files[0];
+ const preview = $("photoPreview");
 
-      console.warn(
-        "Peter Ants — module dimensions :",
-        error
-      );
+ if (paPreviewUrl) {
+  URL.revokeObjectURL(paPreviewUrl);
+  paPreviewUrl = "";
+ }
 
+ preview.style.display = "none";
+ preview.removeAttribute("src");
+
+ if (!file) return;
+
+ if (
+  !["image/jpeg","image/png","image/webp"].includes(file.type)
+  || file.size > 5*1024*1024
+ ) {
+  event.target.value = "";
+  $("commandeStatus").textContent =
+   "Photo invalide. JPG, PNG ou WebP, 5 Mo maximum.";
+  return;
+ }
+
+ paPreviewUrl = URL.createObjectURL(file);
+ preview.src = paPreviewUrl;
+ preview.style.display = "block";
+ $("commandeStatus").textContent = "";
+
+});
+
+function paLirePhoto(file) {
+
+ return new Promise(function(resolve,reject){
+
+  if (!file) {
+   resolve({photoBase64:"",photoMime:""});
+   return;
+  }
+
+  if (
+   !["image/jpeg","image/png","image/webp"].includes(file.type)
+   || file.size > 5*1024*1024
+  ) {
+   reject(new Error("Format ou taille de fichier invalide."));
+   return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(){
+   resolve({
+    photoBase64:String(reader.result).split(",")[1] || "",
+    photoMime:file.type
+   });
+  };
+
+  reader.onerror = function(){
+   reject(new Error("Impossible de lire la photo."));
+  };
+
+  reader.readAsDataURL(file);
+
+ });
+}
+
+$("commandeForm").addEventListener("submit",async function(event){
+
+ event.preventDefault();
+
+ const form = $("commandeForm");
+
+ if (paSending || !form.reportValidity()) return;
+
+ const button = $("envoyerCommande");
+ const status = $("commandeStatus");
+
+ paSending = true;
+
+ button.disabled = true;
+ button.textContent = "ENVOI EN COURS...";
+ status.style.color = "#e2b86a";
+ status.textContent = "Transmission de votre demande...";
+
+ try {
+
+  const photo = await paLirePhoto(
+   $("paPhoto").files[0] || null
+  );
+
+  const payload = {
+   nom:$("paNom").value.trim(),
+   prenom:$("paPrenom").value.trim(),
+   email:$("paEmail").value.trim(),
+   telephone:$("paTelephone").value.trim(),
+   theme:$("paTheme").value,
+   message:$("paMessage").value.trim(),
+   details:$("paDetails").value.trim(),
+   dimensions:$("paDimensions").value.trim(),
+   photoBase64:photo.photoBase64,
+   photoMime:photo.photoMime
+  };
+
+  if (
+   !payload.nom ||
+   !payload.prenom ||
+   !payload.email ||
+   !payload.telephone ||
+   !payload.theme ||
+   !payload.message
+  ) {
+   throw new Error("Veuillez compléter les champs obligatoires.");
+  }
+
+  /*
+   Connexion conservée avec le Google Apps Script existant.
+   Le mode no-cors ne permet pas de confirmer
+   l'enregistrement de la demande côté serveur.
+  */
+
+  await fetch(PA_API_URL,{
+   method:"POST",
+   mode:"no-cors",
+   headers:{
+    "Content-Type":"text/plain;charset=UTF-8"
+   },
+   body:JSON.stringify(payload)
+  });
+
+  status.textContent =
+   "Votre demande a été envoyée vers le service Peter Ants. " +
+   "Son enregistrement ne peut pas être confirmé automatiquement. " +
+   "Si vous ne recevez pas de réponse, contactez " +
+   "Lionel.cassis@free.fr.";
+
+ } catch(error) {
+
+  console.error("Transmission impossible.");
+
+  status.style.color = "#ffb0a0";
+  status.textContent =
+   "La transmission n'a pas pu être confirmée. " +
+   "Veuillez vérifier vos informations ou contacter l'artiste.";
+
+ } finally {
+
+  paSending = false;
+  button.disabled = false;
+  button.textContent = "ENVOYER MA DEMANDE DE DEVIS";
+
+ }
+
+});
+
+/* ==================================================
+   CHARGEMENT MULTIPLATEFORME
+   ================================================== */
+
+function paDonneesValides(data) {
+ return Boolean(
+  data &&
+  data.success === true &&
+  Array.isArray(data.creations)
+ );
+}
+
+function paAfficherDonnees(data) {
+
+ if (!paDonneesValides(data)) {
+  throw new Error("Données invalides.");
+ }
+
+ PA.creations = data.creations.filter(function(item){
+  return item && typeof item === "object";
+ });
+
+ PA.byId = Object.create(null);
+
+ PA.creations.forEach(function(item){
+  PA.byId[item.id] = item;
+ });
+
+ PA.currentData = data;
+
+ paAfficherCreations();
+ PA.loaded = true;
+
+ try {
+  paAppliquerConfiguration(data);
+ } catch(error) {
+  console.warn("Configuration secondaire indisponible.");
+ }
+}
+
+function paLireJSON(url,delai) {
+
+ return new Promise(function(resolve,reject){
+
+  const xhr = new XMLHttpRequest();
+
+  xhr.open("GET",url,true);
+  xhr.timeout = delai || 10000;
+  xhr.withCredentials = false;
+
+  xhr.onload = function(){
+
+   if (xhr.status<200 || xhr.status>=300) {
+    reject(new Error("Erreur HTTP " + xhr.status));
+    return;
+   }
+
+   try {
+
+    const data = JSON.parse(xhr.responseText);
+
+    if (!paDonneesValides(data)) {
+     throw new Error("Réponse JSON invalide.");
     }
 
-    return retour;
+    resolve(data);
+
+   } catch(error) {
+    reject(error);
+   }
 
   };
 
-} else {
+  xhr.onerror = function(){
+   reject(new Error("Connexion inaccessible."));
+  };
 
-  console.warn(
-    "Peter Ants : fonction d'ouverture introuvable."
-  );
+  xhr.ontimeout = function(){
+   reject(new Error("Délai dépassé."));
+  };
+
+  xhr.send();
+
+ });
+}
+
+/* SECOURS JSONP */
+
+function paConnexionJSONP() {
+
+ return new Promise(function(resolve,reject){
+
+  const callbackName =
+   "PA_CALLBACK_" + Date.now() + "_" +
+   Math.floor(Math.random()*100000);
+
+  const script = document.createElement("script");
+  let completed = false;
+
+  const timer = setTimeout(function(){
+   terminer(new Error("Google ne répond pas."));
+  },12000);
+
+  function terminer(error,data) {
+
+   if (completed) return;
+   completed = true;
+
+   clearTimeout(timer);
+   script.remove();
+
+   window[callbackName] = function(){};
+
+   setTimeout(function(){
+    delete window[callbackName];
+   },60000);
+
+   if (error) reject(error);
+   else resolve(data);
+
+  }
+
+  window[callbackName] = function(data){
+
+   if (!paDonneesValides(data)) {
+    terminer(new Error("Données Google invalides."));
+    return;
+   }
+
+   terminer(null,data);
+
+  };
+
+  script.async = true;
+
+  script.onerror = function(){
+   terminer(new Error("Connexion JSONP impossible."));
+  };
+
+  script.src =
+   PA_API_URL +
+   "?callback=" +
+   encodeURIComponent(callbackName) +
+   "&t=" + Date.now();
+
+  document.head.appendChild(script);
+
+ });
+}
+
+/* FICHIER JSON DE SECOURS */
+
+function paChargerSecours() {
+
+ return paLireJSON(
+  PA_SECOURS_URL + "?v=" + Date.now(),
+  10000
+ ).then(function(data){
+
+  if (paLiveLoaded) return;
+
+  paAfficherDonnees(data);
+  paSauvegarderCache(data);
+
+ }).catch(function(){
+  console.warn("Collection de secours indisponible.");
+ });
 
 }
 
-padInstaller();
+/* ACTUALISATION GOOGLE */
 
-})();
+function paActualiserDepuisGoogle() {
+
+ return paLireJSON(
+  PA_API_URL + "?t=" + Date.now(),
+  10000
+ ).catch(function(){
+
+  return paConnexionJSONP();
+
+ }).then(function(data){
+
+  paAfficherDonnees(data);
+  paLiveLoaded = true;
+  paSauvegarderCache(data);
+
+ }).catch(function(){
+  console.warn("Google indisponible. Collection conservée.");
+ });
+
+}
+
+function paAfficherErreur() {
+
+ if (PA.loaded) return;
+
+ const gallery = $("paGallery");
+ gallery.replaceChildren();
+
+ const box = document.createElement("div");
+ box.style.gridColumn = "1/-1";
+ box.style.textAlign = "center";
+ box.style.padding = "35px";
+
+ const message = document.createElement("p");
+ message.textContent =
+  "La collection est temporairement indisponible.";
+
+ const button = document.createElement("button");
+ button.type = "button";
+ button.className = "gold-button";
+ button.textContent = "Actualiser la collection";
+ button.addEventListener("click",paChargerDonnees);
+
+ box.appendChild(message);
+ box.appendChild(button);
+ gallery.appendChild(box);
+}
+
+function paChargerDonnees() {
+
+ if (paLoading) return;
+
+ paLoading = true;
+ paLiveLoaded = false;
+
+ const cache = paLireCache();
+
+ if (cache && !PA.loaded) {
+  try {
+   paAfficherDonnees(cache);
+  } catch(error) {}
+ }
+
+ if (!PA.loaded) {
+  $("paGallery").textContent =
+   "Découverte de la collection Peter Ants...";
+ }
+
+ Promise.all([
+  paChargerSecours(),
+  paActualiserDepuisGoogle()
+ ]).then(function(){
+
+  paLoading = false;
+
+  if (!PA.loaded) paAfficherErreur();
+
+ }).catch(function(){
+
+  paLoading = false;
+
+  if (!PA.loaded) paAfficherErreur();
+
+ });
+
+}
+
+/* ==================================================
+   ACCES AUX INFORMATIONS LEGALES
+   ================================================== */
+
+function paOpenLegal(id) {
+
+ const section = $(id);
+
+ if (!section) return;
+
+ if (section.tagName === "DETAILS") {
+  section.open = true;
+ }
+
+ section.scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+document.querySelectorAll("[data-legal]")
+ .forEach(function(link){
+
+  link.addEventListener("click",function(event){
+
+   const id = link.getAttribute("href").slice(1);
+
+   event.preventDefault();
+   history.replaceState(null,"","#"+id);
+   paOpenLegal(id);
+
+  });
+
+ });
+
+$("paFormPrivacy").addEventListener("click",function(){
+
+ if (paSending) return;
+
+ paFermerCommande();
+ paOpenLegal("confidentialite");
+
+});
+
+function paDownloadText(filename,content) {
+
+ const blob = new Blob(
+  [content],
+  {type:"text/plain;charset=utf-8"}
+ );
+
+ const url = URL.createObjectURL(blob);
+
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = filename;
+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ setTimeout(function(){
+  URL.revokeObjectURL(url);
+ },1000);
+
+}
+
+$("downloadRetraction").addEventListener("click",function(){
+
+ paDownloadText(
+  "Peter-Ants-Formulaire-Retractation.txt",
+  $("paRetractionText").innerText
+ );
+
+});
+
+const paRetractionBody =
+ "À l'attention de Lionel Franc EI - Peter Ants\n\n" +
+ "Je vous notifie ma rétractation du contrat portant sur :\n\n" +
+ "Œuvre :\nRéférence de commande :\n" +
+ "Commandé le :\nReçu le :\n" +
+ "Nom :\nAdresse :\nDate :";
+
+$("emailRetraction").href =
+ "mailto:Lionel.cassis@free.fr?subject=" +
+ encodeURIComponent("Notification de rétractation") +
+ "&body=" + encodeURIComponent(paRetractionBody);
+
+/* ==================================================
+   NAVIGATION ET ACCESSIBILITE
+   ================================================== */
+
+$("menuToggle").addEventListener("click",function(){
+
+ const active = $("navigation").classList.toggle("active");
+
+ $("menuToggle").setAttribute(
+  "aria-expanded",
+  String(active)
+ );
+
+});
+
+document.querySelectorAll("#navigation a")
+ .forEach(function(link){
+
+  link.addEventListener("click",function(){
+
+   $("navigation").classList.remove("active");
+   $("menuToggle").setAttribute("aria-expanded","false");
+
+  });
+
+ });
+
+document.addEventListener("keydown",function(event){
+
+ if (event.key === "Escape") {
+
+  if (!$("paCookieBanner").hidden) {
+   $("paCookieBanner").hidden = true;
+   return;
+  }
+
+  if ($("commandeModal").classList.contains("active")) {
+   paFermerCommande();
+  } else if ($("antModal").classList.contains("active")) {
+   paFermerOeuvre();
+  }
+
+ }
+
+ if (event.key === "Tab") {
+
+  let modal = null;
+
+  if ($("commandeModal").classList.contains("active")) {
+   modal = $("commandeModal");
+  } else if ($("antModal").classList.contains("active")) {
+   modal = $("antModal");
+  }
+
+  if (!modal) return;
+
+  const focusable = Array.from(
+   modal.querySelectorAll(
+    "a[href],button,input,select,textarea,[tabindex='0']"
+   )
+  ).filter(function(el){
+   return !el.disabled &&
+    !el.closest("[hidden]") &&
+    el.getClientRects().length;
+  });
+
+  if (!focusable.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length-1];
+
+  if (event.shiftKey && document.activeElement === first) {
+   event.preventDefault();
+   last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+   event.preventDefault();
+   first.focus();
+  }
+
+ }
+
+});
+
+$("year").textContent = new Date().getFullYear();
+
+window.addEventListener("online",paChargerDonnees);
+
+/* DEMARRAGE */
+
+function paStart() {
+
+ paChargerDonnees();
+
+ const hash = location.hash.slice(1);
+
+ if ([
+  "mentions-legales",
+  "conditions-vente",
+  "confidentialite",
+  "retractation"
+ ].includes(hash)) {
+  paOpenLegal(hash);
+ }
+
+}
+
+if (document.readyState === "loading") {
+ document.addEventListener("DOMContentLoaded",paStart);
+} else {
+ paStart();
+}
 
 </script>
 
-<!-- FIN DU MODULE DIMENSIONS PETER ANTS -->
-
 </body>
 </html>
-
-
-
-
-
