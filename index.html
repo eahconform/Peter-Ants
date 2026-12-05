@@ -3524,3 +3524,170 @@ if (document.readyState === "loading") {
 
 </body>
 </html>
+<style>
+.pa-youtube-link{min-height:40px;padding:8px 14px;margin-top:12px;font-size:13px;letter-spacing:.5px;text-transform:none}
+</style>
+<script>
+/* PETER ANTS — Optimisation photos + accès direct YouTube */
+(function(){
+ "use strict";
+ const cards=new Map(), readySources=new Map();
+ let configSignature="";
+ const imgKey=value=>paDriveId(value)?"drive:"+paDriveId(value):paSafeUrl(value);
+ const videoLink=value=>{
+  const embed=paVideoUrl(value);
+  return embed?"https://www.youtube.com/watch?v="+embed.split("/").pop():"";
+ };
+ // Aucune lecture intégrée de YouTube et aucun cache applicatif facultatif.
+ paConsent={cache:false,videos:false,date:0};
+ paLireCache=function(){return null;};
+ paSauvegarderCache=function(){};
+ paOpenPreferences=function(){};
+ paSaveConsent=function(){};
+ try {
+  ["PETER_ANTS_COLLECTION_V6",PA_CACHE_KEY,PA_CONSENT_KEY].forEach(k=>localStorage.removeItem(k));
+ } catch(e){}
+ ["paCookieBanner","paCookieSettings","paCookieSettingsLegal"].forEach(id=>{
+  const el=$(id); if(el)el.hidden=true;
+ });
+ // Actualisation des informations RGPD, sans toucher aux autres textes légaux.
+ const privacy=$("confidentialite");
+ if(privacy){
+  privacy.querySelectorAll("li").forEach(el=>{
+   if(/Préférences de confidentialité|Cache facultatif de la galerie/i.test(el.textContent))el.remove();
+  });
+  privacy.querySelectorAll("p").forEach(el=>{
+   const t=el.textContent.replace(/\s+/g," ").trim();
+   if(t.startsWith("Les vidéos YouTube intégrées"))el.textContent="Les vidéos sont accessibles par des liens externes vers YouTube. Aucun lecteur YouTube n'est chargé sur Peter Ants. En ouvrant un lien, vous accédez à un service tiers régi par sa propre politique de confidentialité et ses choix de cookies.";
+   else if(t.startsWith("Le site mémorise vos préférences"))el.textContent="Le site utilise le cache HTTP ordinaire du navigateur pour accélérer le chargement des ressources publiques. Il n'enregistre plus de cache facultatif de la galerie dans le stockage local.";
+   else if(t.startsWith("Vous pouvez refuser l'ensemble"))el.textContent="L'accès aux œuvres et au formulaire ne nécessite pas d'autoriser les vidéos externes. Le site n'intègre pas de publicité personnalisée ni de script d'analyse d'audience dans son code.";
+  });
+ }
+ // Même URL pour la miniature et la fiche : réutilisation de la photo déjà chargée.
+ paChargerImage=function(img,value,largeur,eager){
+  const key=imgKey(value), id=paDriveId(value);
+  const safe=paSafeUrl(value);
+  if(key && img.dataset.paImageKey===key && img.getAttribute("src") && img.dataset.paImageFailed!=="1")return;
+  const candidates=[];
+  if(readySources.has(key))candidates.push(readySources.get(key));
+  if(id){
+   candidates.push("https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w1200");
+   candidates.push("https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1200");
+  }else if(safe)candidates.push(safe);
+  const urls=Array.from(new Set(candidates));
+  let i=0;
+  img.dataset.paImageKey=key;
+  img.dataset.paImageFailed="0";
+  img.loading="eager";
+  img.decoding="async";
+  img.setAttribute("fetchpriority",eager?"high":"low");
+  img.referrerPolicy="no-referrer";
+  img.style.visibility="hidden";
+  img.onload=null;
+  img.onerror=null;
+  img.removeAttribute("src");
+  function failed(){
+   img.dataset.paImageFailed="1";
+   img.removeAttribute("src");
+   img.style.visibility="visible";
+   img.alt="Photo temporairement indisponible";
+  }
+  if(!urls.length){failed();return;}
+  img.onload=function(){
+   if(img.dataset.paImageKey!==key)return;
+   readySources.set(key,img.currentSrc||img.src);
+   img.style.visibility="visible";
+  };
+  img.onerror=function(){
+   if(img.dataset.paImageKey!==key)return;
+   i++;
+   if(i<urls.length)img.src=urls[i];
+   else failed();
+  };
+  img.src=urls[0];
+  if(img.complete&&img.naturalWidth)img.onload();
+ };
+ function makeLink(url){
+  const a=document.createElement("a");
+  a.className="gold-button pa-youtube-link";
+  a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
+  a.textContent="Voir la vidéo sur YouTube ↗";
+  a.addEventListener("click",e=>e.stopPropagation());
+  return a;
+ }
+ paUpdateVideo=function(item){
+  const video=$("modalVideo"), img=$("modalImage"), notice=$("paVideoNotice");
+  video.removeAttribute("src"); video.hidden=true;
+  img.hidden=false;
+  notice.replaceChildren();
+  const url=videoLink(item.video);
+  notice.hidden=!url;
+  if(url){
+   const p=document.createElement("p");
+   p.textContent="Vidéo de cette œuvre — ouverture directe sur YouTube.";
+   notice.appendChild(p); notice.appendChild(makeLink(url));
+  }
+ };
+ function createCard(key){
+  const record={};
+  const card=document.createElement("article");
+  card.className="art-card"; card.tabIndex=0; card.setAttribute("role","button");
+  const box=document.createElement("div"); box.className="art-image";
+  const img=document.createElement("img");
+  const number=document.createElement("span"); number.className="art-number";
+  box.append(img,number);
+  const info=document.createElement("div"); info.className="art-info";
+  const title=document.createElement("h3");
+  const subtitle=document.createElement("div"); subtitle.className="art-subtitle";
+  const price=document.createElement("div"); price.className="price";
+  const discover=document.createElement("div"); discover.className="discover"; discover.textContent="Découvrir l'œuvre";
+  const linkbox=document.createElement("div");
+  info.append(title,subtitle,price,discover,linkbox);card.append(box,info);
+  card.addEventListener("click",()=>paOuvrirOeuvre(key));
+  card.addEventListener("keydown",e=>{
+   if(e.target===card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();paOuvrirOeuvre(key);}
+  });
+  return Object.assign(record,{card,img,number,title,subtitle,price,linkbox,video:""});
+ }
+ paAfficherCreations=function(){
+  const gallery=$("paGallery"), nextKeys=new Set(), counts=new Map();
+  PA.byId=Object.create(null);
+  if(!PA.creations.length){cards.clear();gallery.textContent="Aucune création active actuellement.";return;}
+  if(!cards.size)gallery.replaceChildren();
+  PA.creations.forEach((item,index)=>{
+   const id=String(item.id||item.title||"oeuvre");
+   const n=(counts.get(id)||0)+1;counts.set(id,n);
+   const key=JSON.stringify([id,n]); // même ID dans Sheets : deux fiches distinctes
+   nextKeys.add(key); PA.byId[key]=item;
+   let r=cards.get(key);
+   if(!r){r=createCard(key);cards.set(key,r);}
+   r.card.setAttribute("aria-label","Découvrir "+(item.title||"l’œuvre"));
+   r.number.textContent=item.number||"ŒUVRE "+String(index+1).padStart(2,"0");
+   r.title.textContent=item.title||"";
+   r.subtitle.textContent=item.subtitle||"";
+   r.price.textContent=item.price||"";
+   r.img.alt=item.title?"Sculpture Peter Ants : "+item.title:"Œuvre artistique Peter Ants";
+   paChargerImage(r.img,item.image,1200,index<4);
+   const url=videoLink(item.video);
+   if(r.video!==url){r.linkbox.replaceChildren();if(url)r.linkbox.appendChild(makeLink(url));r.video=url;}
+   if(gallery.children[index]!==r.card)gallery.insertBefore(r.card,gallery.children[index]||null);
+  });
+  cards.forEach((r,k)=>{if(!nextKeys.has(k)){r.card.remove();cards.delete(k);}});
+ };
+ paAfficherDonnees=function(data){
+  if(!paDonneesValides(data))throw new Error("Données invalides.");
+  PA.creations=data.creations.filter(x=>x&&typeof x==="object");
+  PA.currentData=data;paAfficherCreations();PA.loaded=true;
+  const signature=JSON.stringify([data.accueil,data.apropos,data.parametres]);
+  if(configSignature!==signature){
+   try{paAppliquerConfiguration(data);configSignature=signature;}catch(e){console.warn("Configuration secondaire indisponible.");}
+  }
+ };
+ // URL stable : Cloudflare et le navigateur peuvent réutiliser le fichier JSON.
+ paChargerSecours=function(){
+  return paLireJSON(PA_SECOURS_URL,10000).then(data=>{
+   if(!paLiveLoaded)paAfficherDonnees(data);
+  }).catch(()=>console.warn("Collection de secours indisponible."));
+ };
+})();
+</script>
