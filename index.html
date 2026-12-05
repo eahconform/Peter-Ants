@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -470,6 +469,12 @@ footer h4{
  background:#15110c;
 }
 
+/* LECTEUR YOUTUBE */
+#modalVideo {display:block;width:100%;min-height:0;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+#modalVideo[hidden],#paVideoNotice[hidden],#paVideoFallback[hidden]{display:none!important}
+.pa-video-fallback{display:block;color:var(--gold-light);padding:14px;text-align:center;font-size:12px;text-decoration:underline}
+.pa-youtube-link{min-height:40px;padding:8px 14px;margin-top:12px;font-size:13px;letter-spacing:.5px;text-transform:none}
+@media(max-width:1100px){#modalVideo{min-height:0;max-height:none;height:auto}.modal-media:has(#modalVideo:not([hidden])){min-height:0}}
 /* FORMULAIRE */
 
 #commandeModal{
@@ -992,10 +997,6 @@ footer h4{
     <a href="#conditions-vente" data-legal>Conditions générales de vente</a>
     <a href="#confidentialite" data-legal>Confidentialité</a>
     <a href="#retractation" data-legal>Droit de rétractation</a>
-    <button class="text-button" type="button"
-     id="paCookieSettings">
-     Gérer mes préférences de confidentialité
-    </button>
    </div>
   </div>
  </div>
@@ -1498,7 +1499,7 @@ footer h4{
    l'exécution du contrat, les obligations légales
    et, pour la sécurité technique, l'intérêt légitime
    du responsable du traitement.
-   Les traceurs facultatifs reposent sur le consentement.
+   Les traceurs facultatifs, lorsqu’ils sont utilisés, nécessitent en principe un consentement préalable.
   </p>
 
   <h5>Caractère obligatoire des informations</h5>
@@ -1521,9 +1522,6 @@ footer h4{
    traitement, puis archivage contractuel en principe
    pendant 5 ans, sauf obligations spécifiques.</li>
    <li>Documents comptables : 10 ans.</li>
-   <li>Préférences de confidentialité : 6 mois.</li>
-   <li>Cache facultatif de la galerie : 24 heures
-   d'utilisation maximale avant invalidation.</li>
   </ul>
 
   <p>
@@ -1572,10 +1570,7 @@ footer h4{
   </p>
 
   <p>
-   Les vidéos YouTube intégrées ne sont chargées
-   qu'après autorisation du visiteur pour cette finalité.
-   Leur activation peut entraîner des traitements
-   de données et le dépôt de traceurs par Google.
+   Les vidéos YouTube intégrées se chargent automatiquement à l’ouverture d’une œuvre qui en possède une. Le lecteur en mode de confidentialité avancée peut transmettre des données de connexion à Google et utiliser des traceurs. Consultez la politique de confidentialité de Google ci-dessous.
   </p>
 
   <p>
@@ -1593,24 +1588,12 @@ footer h4{
 
   <h5>Cookies et stockage local</h5>
   <p>
-   Le site mémorise vos préférences de confidentialité
-   afin de respecter votre choix.
-   Le stockage facultatif de la collection sur votre
-   appareil est activé uniquement avec votre accord.
+   Le site utilise le cache HTTP ordinaire du navigateur pour les ressources publiques. Il n'enregistre pas de cache facultatif de la collection dans le stockage local.
   </p>
 
   <p>
-   Vous pouvez refuser l'ensemble des usages facultatifs
-   sans perdre l'accès à la galerie ni au formulaire.
-   Les vidéos externes restent désactivées en cas de refus.
-   Ce site n'intègre pas de publicité personnalisée
-   ni de script d'analyse d'audience dans son code.
+   Le lecteur YouTube est chargé automatiquement uniquement à l’ouverture d’une fiche contenant une vidéo. Le site n’intègre pas directement de script publicitaire ou d’analyse d’audience. YouTube peut appliquer ses propres traitements.
   </p>
-
-  <button class="cookie-btn" type="button"
-   id="paCookieSettingsLegal">
-   Modifier mes préférences
-  </button>
 
   <h5>Vos droits</h5>
   <p>
@@ -1666,21 +1649,10 @@ footer h4{
    <img id="modalImage" alt="">
    <iframe id="modalVideo"
     title="Vidéo de l'œuvre"
-    allow="encrypted-media; picture-in-picture"
-    referrerpolicy="no-referrer"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+    referrerpolicy="strict-origin-when-cross-origin"
     allowfullscreen hidden></iframe>
-
-   <div class="video-notice" id="paVideoNotice" hidden>
-    <p>
-     Cette vidéo est hébergée par YouTube.
-     Sa lecture nécessite votre autorisation
-     concernant les contenus externes.
-    </p>
-    <button class="cookie-btn" type="button"
-     id="paEnableVideo">
-     Autoriser les vidéos YouTube
-    </button>
-   </div>
+   <a id="paVideoFallback" class="pa-video-fallback" target="_blank" rel="noopener noreferrer" hidden>Regarder directement sur YouTube ↗</a>
   </div>
 
   <div class="modal-info">
@@ -1907,95 +1879,6 @@ footer h4{
  </div>
 </div>
 
-<!-- BANDEAU DE CONFIDENTIALITE -->
-
-<aside id="paCookieBanner"
- aria-labelledby="paCookieTitle" hidden>
-
- <small class="eyebrow">PETER ANTS</small>
-
- <h2 id="paCookieTitle">
-  Respect de votre vie privée
- </h2>
-
- <p>
-  Nous mémorisons vos préférences pour respecter
-  vos choix. Avec votre autorisation, le site peut
-  conserver temporairement la collection sur votre
-  appareil et charger des vidéos YouTube.
- </p>
-
- <p>
-  Vous pouvez refuser ces usages facultatifs
-  sans perdre l'accès aux œuvres ni au formulaire.
-  Vos choix peuvent être modifiés à tout moment.
- </p>
-
- <p>
-  <a class="legal-link" href="#confidentialite"
-   data-legal id="paBannerPrivacy">
-   Politique de confidentialité
-  </a>
- </p>
-
- <div class="cookie-options" id="paCookieOptions" hidden>
-
-  <label>
-   <input type="checkbox" checked disabled>
-   <span>
-    Préférences nécessaires
-    <small>Mémorisation de vos choix.</small>
-   </span>
-  </label>
-
-  <label>
-   <input type="checkbox" id="paCookieCache">
-   <span>
-    Cache de la collection
-    <small>
-     Conservation temporaire pour faciliter le chargement.
-    </small>
-   </span>
-  </label>
-
-  <label>
-   <input type="checkbox" id="paCookieVideos">
-   <span>
-    Vidéos YouTube
-    <small>
-     Autorisation des contenus externes et
-     des traceurs pouvant leur être associés.
-    </small>
-   </span>
-  </label>
-
- </div>
-
- <div class="cookie-actions">
-
-  <button class="cookie-btn" type="button"
-   id="paRejectAll">
-   Tout refuser
-  </button>
-
-  <button class="cookie-btn" type="button"
-   id="paAcceptAll">
-   Tout accepter
-  </button>
-
-  <button class="cookie-btn cookie-wide" type="button"
-   id="paCustomize">
-   Personnaliser mes préférences
-  </button>
-
-  <button class="cookie-btn cookie-wide" type="button"
-   id="paSavePreferences" hidden>
-   Enregistrer mes choix
-  </button>
-
- </div>
-</aside>
-
 <script>
 "use strict";
 
@@ -2025,11 +1908,6 @@ let paLiveLoaded = false;
 let paSending = false;
 let paPreviewUrl = "";
 let paPreviousFocus = null;
-let paConsent = {
- cache: false,
- videos: false,
- date: 0
-};
 
 /* COMPATIBILITE */
 
@@ -2048,158 +1926,24 @@ if (!Element.prototype.replaceChildren) {
    CONFIDENTIALITE ET CONSENTEMENT
    ================================================== */
 
-function paReadConsent() {
- try {
-  const saved = JSON.parse(
-   localStorage.getItem(PA_CONSENT_KEY) || "null"
-  );
-
-  if (
-   saved &&
-   typeof saved.cache === "boolean" &&
-   typeof saved.videos === "boolean" &&
-   Number.isFinite(saved.date) &&
-   Date.now() >= saved.date &&
-   Date.now() - saved.date < 180*24*60*60*1000
-  ) {
-   paConsent = saved;
-   return true;
-  }
- } catch(error) {
-  console.warn("Préférences non disponibles.");
- }
-
- return false;
-}
-
+/* Aucun stockage local facultatif ni bandeau de consentement.
+   Attention : le chargement direct de YouTube peut impliquer des
+   traceurs nécessitant un consentement préalable. Vérifier avant publication. */
 function paClearCache() {
- try {
-  localStorage.removeItem(PA_CACHE_KEY);
- } catch(error) {}
+ try { localStorage.removeItem(PA_CACHE_KEY); } catch(error) {}
 }
-
-function paOpenPreferences(customize) {
- $("paCookieCache").checked = paConsent.cache;
- $("paCookieVideos").checked = paConsent.videos;
- $("paCookieOptions").hidden = !customize;
- $("paSavePreferences").hidden = !customize;
- $("paCookieBanner").hidden = false;
-}
-
-function paSaveConsent(cache,videos) {
- paConsent = {
-  cache: Boolean(cache),
-  videos: Boolean(videos),
-  date: Date.now()
- };
-
- try {
-  localStorage.setItem(
-   PA_CONSENT_KEY,
-   JSON.stringify(paConsent)
-  );
- } catch(error) {}
-
- if (!paConsent.cache) {
-  paClearCache();
- } else if (PA.currentData) {
-  paSauvegarderCache(PA.currentData);
- }
-
- $("paCookieBanner").hidden = true;
-
- if (PA.currentItem) {
-  paUpdateVideo(PA.currentItem);
- }
-}
-
-$("paAcceptAll").addEventListener("click",function(){
- paSaveConsent(true,true);
-});
-
-$("paRejectAll").addEventListener("click",function(){
- paSaveConsent(false,false);
-});
-
-$("paCustomize").addEventListener("click",function(){
- paOpenPreferences(true);
-});
-
-$("paSavePreferences").addEventListener("click",function(){
- paSaveConsent(
-  $("paCookieCache").checked,
-  $("paCookieVideos").checked
- );
-});
-
-$("paCookieSettings").addEventListener("click",function(){
- paOpenPreferences(true);
-});
-
-$("paCookieSettingsLegal").addEventListener("click",function(){
- paOpenPreferences(true);
-});
-
-$("paEnableVideo").addEventListener("click",function(){
- paSaveConsent(paConsent.cache,true);
-});
-
-const paHasConsent = paReadConsent();
-
+paClearCache();
 try {
+ localStorage.removeItem(PA_CONSENT_KEY);
  localStorage.removeItem("PETER_ANTS_COLLECTION_V6");
 } catch(error) {}
-
-if (!paConsent.cache) {
- paClearCache();
-}
-
-if (!paHasConsent) {
- paOpenPreferences(false);
-}
 
 /* ==================================================
    GESTION DU CACHE
    ================================================== */
 
-function paSauvegarderCache(data) {
- if (!paConsent.cache) return;
-
- try {
-  localStorage.setItem(
-   PA_CACHE_KEY,
-   JSON.stringify({
-    date: Date.now(),
-    data: data
-   })
-  );
- } catch(error) {}
-}
-
-function paLireCache() {
- if (!paConsent.cache) return null;
-
- try {
-  const saved = JSON.parse(
-   localStorage.getItem(PA_CACHE_KEY) || "null"
-  );
-
-  if (
-   saved &&
-   Date.now() >= saved.date &&
-   Date.now()-saved.date < 86400000 &&
-   paDonneesValides(saved.data)
-  ) {
-   return saved.data;
-  }
-
-  paClearCache();
- } catch(error) {
-  paClearCache();
- }
-
- return null;
-}
+function paSauvegarderCache(data) {}
+function paLireCache() { return null; }
 
 /* ==================================================
    GESTION DES URL ET IMAGES
@@ -2308,33 +2052,38 @@ function paChargerImage(img,value,largeur,eager) {
  }
 }
 
-function paVideoUrl(value) {
- const safe = paSafeUrl(value);
- if (!safe) return "";
-
+function paYoutubeId(value) {
+ const text = String(value || "").trim();
+ if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+ if (!text) return "";
  try {
-  const url = new URL(safe);
-  const host = url.hostname.replace(/^www\./,"");
+  const clean = text.replace(/&amp;/g,"&");
+  const url = new URL(/^https?:\/\//i.test(clean) ? clean : "https://" + clean);
+  if (!["https:","http:"].includes(url.protocol)) return "";
+  const host = url.hostname.toLowerCase().replace(/^www\./,"");
+  const parts = url.pathname.split("/").filter(Boolean);
   let id = "";
-
-  if (host === "youtu.be") {
-   id = url.pathname.split("/")[1];
-  } else if (
-   host === "youtube.com" ||
-   host === "m.youtube.com" ||
-   host === "youtube-nocookie.com"
-  ) {
-   id = url.searchParams.get("v") ||
-    url.pathname.split("/")[2] || "";
+  if (host === "youtu.be") id = parts[0] || "";
+  else if (["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host)) {
+   id = url.searchParams.get("v") || (["embed","shorts","live","v"].includes(parts[0]) ? parts[1] : "") || "";
   }
+  return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+ } catch(error) { return ""; }
+}
 
-  return /^[A-Za-z0-9_-]{11}$/.test(id)
-   ? "https://www.youtube-nocookie.com/embed/" + id
-   : "";
-
- } catch(error) {
-  return "";
+function paVideoId(item) {
+ if (!item) return "";
+ for (const value of [item.video,item.URL_VIDEO,item.url_video,item.videoUrl,item.urlVideo,item.youtube]) {
+  const raw = value && typeof value === "object" ? (value.url || value.href || value.id || "") : value;
+  const id = paYoutubeId(raw);
+  if (id) return id;
  }
+ return "";
+}
+
+function paVideoUrl(value) {
+ const id = paYoutubeId(value);
+ return id ? "https://www.youtube-nocookie.com/embed/" + id : "";
 }
 
 function paText(id,value) {
@@ -2537,30 +2286,25 @@ function paAppliquerConfiguration(data) {
    ================================================== */
 
 function paUpdateVideo(item) {
-
  const img = $("modalImage");
  const video = $("modalVideo");
- const notice = $("paVideoNotice");
- const videoUrl = paVideoUrl(item.video);
-
- if (videoUrl && paConsent.videos) {
-
-  img.hidden = true;
-  notice.hidden = true;
-  video.hidden = false;
-
-  if (video.getAttribute("src") !== videoUrl) {
-   video.src = videoUrl;
-  }
-
- } else {
-
+ const fallback = $("paVideoFallback");
+ const id = paVideoId(item);
+ const watch = id ? "https://www.youtube.com/watch?v=" + id : "";
+ fallback.hidden = !id;
+ if (id) fallback.href = watch;
+ else fallback.removeAttribute("href");
+ if (!id) {
   video.removeAttribute("src");
   video.hidden = true;
   img.hidden = false;
-  notice.hidden = !videoUrl;
-
+  return;
  }
+ const url = "https://www.youtube-nocookie.com/embed/" + id +
+  "?autoplay=1&mute=1&playsinline=1&controls=1&rel=0";
+ img.hidden = true;
+ video.hidden = false;
+ if (video.getAttribute("src") !== url) video.src = url;
 }
 
 function paOuvrirOeuvre(id) {
@@ -2594,11 +2338,10 @@ function paOuvrirOeuvre(id) {
   true
  );
 
- paUpdateVideo(item);
- padAfficher(item);
-
  $("antModal").classList.add("active");
  document.body.classList.add("locked");
+ paUpdateVideo(item);
+ padAfficher(item);
  $("fermerOeuvre").focus();
 }
 
@@ -2606,6 +2349,8 @@ function paFermerOeuvre() {
  $("antModal").classList.remove("active");
  $("modalVideo").removeAttribute("src");
  $("modalVideo").hidden = true;
+ $("paVideoFallback").hidden = true;
+ $("paVideoFallback").removeAttribute("href");
  document.body.classList.remove("locked");
  PA.currentItem = null;
 
@@ -3439,11 +3184,6 @@ document.addEventListener("keydown",function(event){
 
  if (event.key === "Escape") {
 
-  if (!$("paCookieBanner").hidden) {
-   $("paCookieBanner").hidden = true;
-   return;
-  }
-
   if ($("commandeModal").classList.contains("active")) {
    paFermerCommande();
   } else if ($("antModal").classList.contains("active")) {
@@ -3495,305 +3235,16 @@ $("year").textContent = new Date().getFullYear();
 
 window.addEventListener("online",paChargerDonnees);
 
-/* DEMARRAGE */
-
-function paStart() {
-
- paChargerDonnees();
-
- const hash = location.hash.slice(1);
-
- if ([
-  "mentions-legales",
-  "conditions-vente",
-  "confidentialite",
-  "retractation"
- ].includes(hash)) {
-  paOpenLegal(hash);
- }
-
-}
-
-if (document.readyState === "loading") {
- document.addEventListener("DOMContentLoaded",paStart);
-} else {
- paStart();
-}
-
-</script>
-<style>
-#paVideoNotice,
-.pa-youtube-link {
-  display: none !important;
-}
-
-#modalVideo {
-  width: 100%;
-  min-height: 550px;
-  border: 0;
-  background: #000;
-}
-
-@media(max-width:850px) {
-  #modalVideo {
-    min-height: 350px;
-  }
-}
-</style>
-
-<script>
-/* PETER ANTS - LECTURE DIRECTE YOUTUBE */
-
-paUpdateVideo = function(item) {
-
-  const img = document.getElementById("modalImage");
-  const video = document.getElementById("modalVideo");
-  const notice = document.getElementById("paVideoNotice");
-
-  const videoUrl = paVideoUrl(item.video);
-
-  if (notice) {
-    notice.hidden = true;
-  }
-
-  if (videoUrl) {
-
-    img.hidden = true;
-    img.style.display = "none";
-
-    video.hidden = false;
-    video.style.display = "block";
-
-    video.setAttribute(
-      "referrerpolicy",
-      "strict-origin-when-cross-origin"
-    );
-
-    video.setAttribute(
-      "allow",
-      "autoplay; encrypted-media; picture-in-picture; fullscreen"
-    );
-
-    video.setAttribute("allowfullscreen", "");
-
-    video.src = videoUrl +
-      "?autoplay=1&mute=1&playsinline=1&rel=0";
-
-  } else {
-
-    video.removeAttribute("src");
-    video.hidden = true;
-    video.style.display = "none";
-
-    img.hidden = false;
-    img.style.display = "block";
-
-  }
-
-};
-</script>
-</body>
-</html>
-
-<!-- PETER ANTS - CORRECTION DEFINITIVE DU CONFLIT VIDEO -->
-
-<style>
-#paVideoNotice {
-  display: none !important;
-}
-
-#modalVideo {
-  width: 100%;
-  min-height: 550px;
-  border: 0;
-  background: #000;
-}
-
-#modalVideo[hidden] {
-  display: none !important;
-}
-
-#paVideoFallback {
-  display: block;
-  padding: 15px;
-  text-align: center;
-  color: #e2b86a;
-  font-size: 13px;
-  text-decoration: underline;
-}
-
-#paVideoFallback[hidden] {
-  display: none !important;
-}
-
-@media(max-width:850px) {
-  #modalVideo {
-    min-height: 350px;
-  }
-}
-</style>
-
-<script>
-(function() {
-  "use strict";
-
-  function paYoutubeId(value) {
-
-    const text = String(value || "").trim();
-
-    if (/^[A-Za-z0-9_-]{11}$/.test(text)) {
-      return text;
-    }
-
-    try {
-
-      const url = new URL(text);
-      const host = url.hostname.replace(/^www\./, "");
-      let id = "";
-
-      if (host === "youtu.be") {
-
-        id = url.pathname.split("/")[1];
-
-      } else if (
-        host === "youtube.com" ||
-        host === "m.youtube.com" ||
-        host === "youtube-nocookie.com"
-      ) {
-
-        id = url.searchParams.get("v") ||
-             url.pathname.split("/")[2] || "";
-
-      }
-
-      return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
-
-    } catch(error) {
-      return "";
-    }
-
-  }
-
-  const iframe = document.getElementById("modalVideo");
-
-  iframe.setAttribute(
-    "referrerpolicy",
-    "strict-origin-when-cross-origin"
-  );
-
-  iframe.setAttribute(
-    "allow",
-    "autoplay; encrypted-media; picture-in-picture; fullscreen"
-  );
-
-  iframe.setAttribute("allowfullscreen", "");
-
-  const fallback = document.createElement("a");
-
-  fallback.id = "paVideoFallback";
-  fallback.target = "_blank";
-  fallback.rel = "noopener noreferrer";
-  fallback.textContent = "Regarder directement sur YouTube";
-  fallback.hidden = true;
-
-  iframe.insertAdjacentElement("afterend", fallback);
-
-  paUpdateVideo = function(item) {
-
-    const img = document.getElementById("modalImage");
-    const notice = document.getElementById("paVideoNotice");
-
-    const id = paYoutubeId(item.video);
-
-    if (notice) {
-      notice.hidden = true;
-    }
-
-    if (id) {
-
-      img.hidden = true;
-      img.style.display = "none";
-
-      iframe.hidden = false;
-      iframe.style.display = "block";
-
-      iframe.src =
-        "https://www.youtube-nocookie.com/embed/" +
-        id +
-        "?autoplay=1" +
-        "&mute=1" +
-        "&playsinline=1" +
-        "&controls=1" +
-        "&rel=0";
-
-      fallback.href =
-        "https://www.youtube.com/watch?v=" + id;
-
-      fallback.hidden = false;
-
-    } else {
-
-      iframe.removeAttribute("src");
-      iframe.hidden = true;
-      iframe.style.display = "none";
-
-      fallback.hidden = true;
-      fallback.removeAttribute("href");
-
-      img.hidden = false;
-      img.style.display = "block";
-
-    }
-
-  };
-
-  console.log("Peter Ants : lecteur YouTube actif.");
-
-})();
-</script>
-
-</body>
-</html>
-
-<style>
-.pa-youtube-link{min-height:40px;padding:8px 14px;margin-top:12px;font-size:13px;letter-spacing:.5px;text-transform:none}
-</style>
-<script>
-/* PETER ANTS — Optimisation photos + accès direct YouTube */
+/* PETER ANTS — Optimisation photos et galerie */
 (function(){
  "use strict";
  const cards=new Map(), readySources=new Map();
  let configSignature="";
  const imgKey=value=>paDriveId(value)?"drive:"+paDriveId(value):paSafeUrl(value);
- const videoLink=value=>{
-  const embed=paVideoUrl(value);
-  return embed?"https://www.youtube.com/watch?v="+embed.split("/").pop():"";
+ const videoLink=item=>{
+  const id=paVideoId(item);
+  return id?"https://www.youtube.com/watch?v="+id:"";
  };
- // Aucune lecture intégrée de YouTube et aucun cache applicatif facultatif.
- paConsent={cache:false,videos:false,date:0};
- paLireCache=function(){return null;};
- paSauvegarderCache=function(){};
- paOpenPreferences=function(){};
- paSaveConsent=function(){};
- try {
-  ["PETER_ANTS_COLLECTION_V6",PA_CACHE_KEY,PA_CONSENT_KEY].forEach(k=>localStorage.removeItem(k));
- } catch(e){}
- ["paCookieBanner","paCookieSettings","paCookieSettingsLegal"].forEach(id=>{
-  const el=$(id); if(el)el.hidden=true;
- });
- // Actualisation des informations RGPD, sans toucher aux autres textes légaux.
- const privacy=$("confidentialite");
- if(privacy){
-  privacy.querySelectorAll("li").forEach(el=>{
-   if(/Préférences de confidentialité|Cache facultatif de la galerie/i.test(el.textContent))el.remove();
-  });
-  privacy.querySelectorAll("p").forEach(el=>{
-   const t=el.textContent.replace(/\s+/g," ").trim();
-   if(t.startsWith("Les vidéos YouTube intégrées"))el.textContent="Les vidéos sont accessibles par des liens externes vers YouTube. Aucun lecteur YouTube n'est chargé sur Peter Ants. En ouvrant un lien, vous accédez à un service tiers régi par sa propre politique de confidentialité et ses choix de cookies.";
-   else if(t.startsWith("Le site mémorise vos préférences"))el.textContent="Le site utilise le cache HTTP ordinaire du navigateur pour accélérer le chargement des ressources publiques. Il n'enregistre plus de cache facultatif de la galerie dans le stockage local.";
-   else if(t.startsWith("Vous pouvez refuser l'ensemble"))el.textContent="L'accès aux œuvres et au formulaire ne nécessite pas d'autoriser les vidéos externes. Le site n'intègre pas de publicité personnalisée ni de script d'analyse d'audience dans son code.";
-  });
- }
  // Même URL pour la miniature et la fiche : réutilisation de la photo déjà chargée.
  paChargerImage=function(img,value,largeur,eager){
   const key=imgKey(value), id=paDriveId(value);
@@ -3846,19 +3297,6 @@ paUpdateVideo = function(item) {
   a.addEventListener("click",e=>e.stopPropagation());
   return a;
  }
- paUpdateVideo=function(item){
-  const video=$("modalVideo"), img=$("modalImage"), notice=$("paVideoNotice");
-  video.removeAttribute("src"); video.hidden=true;
-  img.hidden=false;
-  notice.replaceChildren();
-  const url=videoLink(item.video);
-  notice.hidden=!url;
-  if(url){
-   const p=document.createElement("p");
-   p.textContent="Vidéo de cette œuvre — ouverture directe sur YouTube.";
-   notice.appendChild(p); notice.appendChild(makeLink(url));
-  }
- };
  function createCard(key){
   const record={};
   const card=document.createElement("article");
@@ -3899,7 +3337,7 @@ paUpdateVideo = function(item) {
    r.price.textContent=item.price||"";
    r.img.alt=item.title?"Sculpture Peter Ants : "+item.title:"Œuvre artistique Peter Ants";
    paChargerImage(r.img,item.image,1200,index<4);
-   const url=videoLink(item.video);
+   const url=videoLink(item);
    if(r.video!==url){r.linkbox.replaceChildren();if(url)r.linkbox.appendChild(makeLink(url));r.video=url;}
    if(gallery.children[index]!==r.card)gallery.insertBefore(r.card,gallery.children[index]||null);
   });
@@ -3917,8 +3355,36 @@ paUpdateVideo = function(item) {
  // URL stable : Cloudflare et le navigateur peuvent réutiliser le fichier JSON.
  paChargerSecours=function(){
   return paLireJSON(PA_SECOURS_URL,10000).then(data=>{
-   if(!paLiveLoaded)paAfficherDonnees(data);
+   if(!paLiveLoaded){paAfficherDonnees(data);paSauvegarderCache(data);}
   }).catch(()=>console.warn("Collection de secours indisponible."));
  };
 })();
+
+/* DEMARRAGE */
+
+function paStart() {
+
+ paChargerDonnees();
+
+ const hash = location.hash.slice(1);
+
+ if ([
+  "mentions-legales",
+  "conditions-vente",
+  "confidentialite",
+  "retractation"
+ ].includes(hash)) {
+  paOpenLegal(hash);
+ }
+
+}
+
+if (document.readyState === "loading") {
+ document.addEventListener("DOMContentLoaded",paStart);
+} else {
+ paStart();
+}
+
 </script>
+</body>
+</html>
