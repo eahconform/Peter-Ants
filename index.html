@@ -3521,7 +3521,77 @@ if (document.readyState === "loading") {
 }
 
 </script>
+<style>
+#paVideoNotice,
+.pa-youtube-link {
+  display: none !important;
+}
 
+#modalVideo {
+  width: 100%;
+  min-height: 550px;
+  border: 0;
+  background: #000;
+}
+
+@media(max-width:850px) {
+  #modalVideo {
+    min-height: 350px;
+  }
+}
+</style>
+
+<script>
+/* PETER ANTS - LECTURE DIRECTE YOUTUBE */
+
+paUpdateVideo = function(item) {
+
+  const img = document.getElementById("modalImage");
+  const video = document.getElementById("modalVideo");
+  const notice = document.getElementById("paVideoNotice");
+
+  const videoUrl = paVideoUrl(item.video);
+
+  if (notice) {
+    notice.hidden = true;
+  }
+
+  if (videoUrl) {
+
+    img.hidden = true;
+    img.style.display = "none";
+
+    video.hidden = false;
+    video.style.display = "block";
+
+    video.setAttribute(
+      "referrerpolicy",
+      "strict-origin-when-cross-origin"
+    );
+
+    video.setAttribute(
+      "allow",
+      "autoplay; encrypted-media; picture-in-picture; fullscreen"
+    );
+
+    video.setAttribute("allowfullscreen", "");
+
+    video.src = videoUrl +
+      "?autoplay=1&mute=1&playsinline=1&rel=0";
+
+  } else {
+
+    video.removeAttribute("src");
+    video.hidden = true;
+    video.style.display = "none";
+
+    img.hidden = false;
+    img.style.display = "block";
+
+  }
+
+};
+</script>
 </body>
 </html>
 <style>
