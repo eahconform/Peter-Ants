@@ -149,7 +149,7 @@
       "subtitle": "La richesse",
       "price": "1 300€",
       "image": "https://drive.google.com/thumbnail?id=1TD_xPvh5ftquxDwA9yHlWLnsgHL3KBck&sz=w1600",
-      "video": "",
+      "video": "fourmilliardaire.mp4",
       "story": " La fourmilliardaire est une fourmi au reflet doré et au corps de lingot. Elle incarne l’opulence, figée dans un éclat jaune brillant qui semble posé, plus détaché, comme une richesse qui n’a plus rien à prouver.",
       "parallel": "Chez les humains, la richesse est souvent le fruit d’un parcours, d’une ambition et d’une réussite. Elle offre la liberté de choisir, de réaliser ses rêves et de profiter pleinement des plaisirs de la vie. Mais elle prend toute sa valeur lorsqu’elle s’accompagne de générosité et de partage.",
       "message": "La richesse est un privilège, le bonheur est une richesse.",
@@ -169,7 +169,7 @@
       "subtitle": "La richesse",
       "price": "1 300€",
       "image": "https://drive.google.com/thumbnail?id=1pjVyn76WPD8QAbZaVn19pd_Hli_IIDYE&sz=w1600",
-      "video": "",
+      "video": "fourmillionaire.mp4",
       "story": "La Fourmillionnaire est une fourmi aux reflets argentés, au corps métallique, qui occupe une place d’organisation du travail, juste en dessous de la reine, mais au-dessus des ouvrières",
       "parallel": "La Fourmillionnaire symbolise l’énergie de celles qui avancent encore, pleines de responsabilité et de mouvement, au même titre qu’un entrepreneur qui se soucie de la rentabilité de son entreprise",
       "message": "La réussite, c’est aussi la beauté de ce que l’on fait grandir et l’équilibre de vie que l’on cultive",
@@ -424,5 +424,5 @@
       "image": ""
     }
   },
-  "updatedAt": "2026-12-22T18:11:02.128Z"
+  "updatedAt": "2026-12-22T19:02:57.394Z"
 }
