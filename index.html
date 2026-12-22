@@ -181,10 +181,12 @@ nav a:hover{color:var(--gold-light)}
  position:relative;
  overflow:hidden;
 }
-.hero-image img{
+.hero-image video{
+ position:absolute;
+ inset:0;
  width:100%;
  height:100%;
- object-fit:contain;
+ object-fit:cover;
  object-position:center;
 }
 .hero-image::after{
@@ -859,9 +861,9 @@ footer h4{
  </div>
 
  <div class="hero-image">
-  <img id="heroImage" src="guide.jpg"
-   alt="Sculpture de fourmi - création artistique Peter Ants"
-   fetchpriority="high">
+  <video autoplay muted loop playsinline preload="auto" poster="guide.jpg" aria-hidden="true">
+   <source src="accueil.mp4" type="video/mp4">
+  </video>
  </div>
 </section>
 
@@ -2209,7 +2211,6 @@ function paAppliquerConfiguration(data) {
  paText("heroTitre",paConfig(accueil,"HERO_TITRE"));
  paText("heroSousTitre",paConfig(accueil,"HERO_SOUS_TITRE"));
  paText("heroDescription",paConfig(accueil,"HERO_DESCRIPTION"));
- paImage("heroImage",paConfigImage(accueil,"HERO_IMAGE"));
 
  paText("collectionTitre",
   paConfig(accueil,"COLLECTION_TITRE"));
