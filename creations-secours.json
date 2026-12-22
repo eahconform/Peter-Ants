@@ -189,7 +189,7 @@
       "subtitle": "La nature",
       "price": "1 800€",
       "image": "https://drive.google.com/thumbnail?id=1VxqNWDdDeHqGQUY5EwZ9YAZ7dwE3SOFj&sz=w1600",
-      "video": "",
+      "video": "Fourmi-hauteur.mp4",
       "story": "La Fourmi hauteur représente une fourmi en pleine ascension sur une brindille, au cœur de son environnement naturel. Dans son univers terreux, elle progresse avec détermination, explorant son territoire à la recherche de nourriture ou d’une nouvelle découverte. Une scène de vie miniature saisie dans toute sa dynamique",
       "parallel": "comme la fourmi qui s’élève le long de sa brindille, nous avançons nous aussi, pas à pas, à travers les étapes de la vie, avec la volonté de construire et de protéger ceux qui comptent",
       "message": "Ce n’est pas seulement arriver au sommet qui compte, mais tout ce qu’on a accompli pour y parvenir.",
@@ -289,7 +289,7 @@
       "subtitle": "La musique",
       "price": "1 300€",
       "image": "https://drive.google.com/thumbnail?id=1L8-aqFWTNGBH1qWwEElppaCtPjKtahEm&sz=w1600",
-      "video": "",
+      "video": "fourmicro.mp4",
       "story": "« La Fourmicro, sculpture de la série des Fourmidables.\nparticularité unique : un micro, né d’une commande spéciale du Canada. Elle n’appartient pas à l’art fonctionnel, mais porte une histoire singulière : une cigale qui chante. Une pièce contemporaine, pleine de caractère et d’humour. »",
       "parallel": "",
       "message": "La fourmi n’ayant rien fait de tout l’été\r\nN’eut aucun ami en vue\r\nQuand la bise fut venu\r\nPas un seul ami en plus\r\nPas de puceron ni même de puces\r\nElle demanda des conseils\r\nChez la cigale qui chante à merveille,\r\nLa priant de lui prêter\r\nUn micro pour chanter\r\nJusqu'à la saison nouvelle.\r\nJe vous paierai, lui dit-elle,\r\nAvant l'Oût, foi d'animal,\r\nIntérêt et principal.\r\nLa cigale est aguicheuse \r\nC’est là sa grande qualité\r\n« Que faisiez-vous au temps chaud ?\r\nDit-elle à cette emprunteuse\r\n- Nuit et jour dans ma fourmilière \r\nJe dormais au frais, ne vous déplaise.\r\n- Vous dormiez ? j'en suis fort aise.\r\nEh bien ! chantez maintenant. »",
@@ -424,5 +424,5 @@
       "image": ""
     }
   },
-  "updatedAt": "2026-12-22T20:32:56.149Z"
+  "updatedAt": "2026-12-22T20:48:03.920Z"
 }
