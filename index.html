@@ -470,9 +470,9 @@ footer h4{
  background:#15110c;
 }
 
-/* LECTEUR YOUTUBE */
-#modalVideo {display:block;width:100%;min-height:0;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
-#modalVideo[hidden],#paVideoNotice[hidden],#paVideoFallback[hidden]{display:none!important}
+/* LECTEURS VIDEO */
+#modalVideo,#modalNativeVideo {display:block;width:100%;min-height:0;max-height:none;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border:0}
+#modalVideo[hidden],#modalNativeVideo[hidden],#paVideoNotice[hidden],#paVideoFallback[hidden]{display:none!important}
 .pa-video-fallback{display:block;color:var(--gold-light);padding:14px;text-align:center;font-size:12px;text-decoration:underline}
 .pa-youtube-link{min-height:40px;padding:8px 14px;margin-top:12px;font-size:13px;letter-spacing:.5px;text-transform:none}
 @media(max-width:1100px){#modalVideo{min-height:0;max-height:none;height:auto}.modal-media:has(#modalVideo:not([hidden])){min-height:0}}
@@ -1571,7 +1571,7 @@ footer h4{
   </p>
 
   <p>
-   Les vidéos YouTube intégrées se chargent automatiquement à l’ouverture d’une œuvre qui en possède une. Le lecteur en mode de confidentialité avancée peut transmettre des données de connexion à Google et utiliser des traceurs. Consultez la politique de confidentialité de Google ci-dessous.
+   Les lecteurs vidéo YouTube et Google Drive se chargent à l’ouverture d’une œuvre qui en possède un. Ces lecteurs peuvent transmettre des données de connexion à Google et utiliser des traceurs. Consultez la politique de confidentialité de Google ci-dessous.
   </p>
 
   <p>
@@ -1593,7 +1593,7 @@ footer h4{
   </p>
 
   <p>
-   Le lecteur YouTube est chargé automatiquement uniquement à l’ouverture d’une fiche contenant une vidéo. Le site n’intègre pas directement de script publicitaire ou d’analyse d’audience. YouTube peut appliquer ses propres traitements.
+   Les lecteurs YouTube et Google Drive sont chargés uniquement à l’ouverture d’une fiche contenant une vidéo correspondante. Le site n’intègre pas directement de script publicitaire ou d’analyse d’audience. Google peut appliquer ses propres traitements.
   </p>
 
   <h5>Vos droits</h5>
@@ -1653,7 +1653,8 @@ footer h4{
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
     referrerpolicy="strict-origin-when-cross-origin"
     allowfullscreen hidden></iframe>
-   <a id="paVideoFallback" class="pa-video-fallback" target="_blank" rel="noopener noreferrer" hidden>Regarder directement sur YouTube ↗</a>
+   <video id="modalNativeVideo" controls autoplay muted playsinline preload="metadata" hidden></video>
+   <a id="paVideoFallback" class="pa-video-fallback" target="_blank" rel="noopener noreferrer" hidden>Regarder la vidéo ↗</a>
   </div>
 
   <div class="modal-info">
@@ -1928,7 +1929,7 @@ if (!Element.prototype.replaceChildren) {
    ================================================== */
 
 /* Aucun stockage local facultatif ni bandeau de consentement.
-   Attention : le chargement direct de YouTube peut impliquer des
+   Attention : le chargement direct de YouTube ou Google Drive peut impliquer des
    traceurs nécessitant un consentement préalable. Vérifier avant publication. */
 function paClearCache() {
  try { localStorage.removeItem(PA_CACHE_KEY); } catch(error) {}
@@ -2085,6 +2086,44 @@ function paVideoId(item) {
 function paVideoUrl(value) {
  const id = paYoutubeId(value);
  return id ? "https://www.youtube-nocookie.com/embed/" + id : "";
+}
+
+/* Reconnaissance du lien vidéo : YouTube, Google Drive, MP4 ou WebM. */
+function paVideoSource(item) {
+ if (!item) return null;
+ const values=[item.video,item.URL_VIDEO,item.url_video,item.videoUrl,item.urlVideo,item.youtube];
+ for (const value of values) {
+  const raw=value && typeof value==="object" ? (value.url || value.href || value.id || "") : value;
+  if (!String(raw || "").trim()) continue;
+  const youtube=paYoutubeId(raw);
+  if (youtube) return {
+   kind:"youtube",
+   src:"https://www.youtube-nocookie.com/embed/"+youtube+"?autoplay=1&mute=1&playsinline=1&controls=1&rel=0",
+   fallback:"https://www.youtube.com/watch?v="+youtube,
+   label:"Regarder directement sur YouTube ↗"
+  };
+  const safe=paSafeUrl(raw);
+  if (!safe) continue;
+  const url=new URL(safe);
+  if (url.hostname==="drive.google.com") {
+   const id=paDriveId(safe);
+   if (!id) continue;
+   const base="https://drive.google.com/file/d/"+encodeURIComponent(id);
+   const preview=new URL(base+"/preview");
+   const view=new URL(base+"/view");
+   const key=url.searchParams.get("resourcekey");
+   if (key) {
+    preview.searchParams.set("resourcekey",key);
+    view.searchParams.set("resourcekey",key);
+   }
+   preview.searchParams.set("autoplay","1");
+   return {kind:"drive",src:preview.href,fallback:view.href,label:"Ouvrir la vidéo sur Google Drive ↗"};
+  }
+  if (/\.(mp4|webm|m4v|ogv)$/i.test(url.pathname)) {
+   return {kind:"native",src:safe,fallback:safe,label:"Ouvrir la vidéo ↗"};
+  }
+ }
+ return null;
 }
 
 function paText(id,value) {
@@ -2285,26 +2324,45 @@ function paAppliquerConfiguration(data) {
    VIDEOS ET FICHES OEUVRES
    ================================================== */
 
+function paResetVideo() {
+ const frame=$("modalVideo");
+ const native=$("modalNativeVideo");
+ const fallback=$("paVideoFallback");
+ frame.removeAttribute("src");
+ frame.hidden=true;
+ if (native.hasAttribute("src")) {
+  native.pause();
+  native.removeAttribute("src");
+  native.load();
+ }
+ native.hidden=true;
+ fallback.hidden=true;
+ fallback.removeAttribute("href");
+}
+
 function paUpdateVideo(item) {
- const img = $("modalImage");
- const video = $("modalVideo");
- const fallback = $("paVideoFallback");
- const id = paVideoId(item);
- const watch = id ? "https://www.youtube.com/watch?v=" + id : "";
- fallback.hidden = !id;
- if (id) fallback.href = watch;
- else fallback.removeAttribute("href");
- if (!id) {
-  video.removeAttribute("src");
-  video.hidden = true;
-  img.hidden = false;
+ const img=$("modalImage");
+ const frame=$("modalVideo");
+ const native=$("modalNativeVideo");
+ const fallback=$("paVideoFallback");
+ paResetVideo();
+ img.hidden=false;
+ const source=paVideoSource(item);
+ if (!source) return;
+ fallback.href=source.fallback;
+ fallback.textContent=source.label;
+ fallback.hidden=false;
+ if (source.kind==="native") {
+  native.hidden=false;
+  native.muted=true;
+  native.src=source.src;
+  native.play().catch(function(){});
   return;
  }
- const url = "https://www.youtube-nocookie.com/embed/" + id +
-  "?autoplay=1&mute=1&playsinline=1&controls=1&rel=0";
- img.hidden = true;
- video.hidden = false;
- if (video.getAttribute("src") !== url) video.src = url;
+ // Préserve le comportement YouTube existant ; Drive s'affiche sous la photo.
+ if (source.kind==="youtube") img.hidden=true;
+ frame.hidden=false;
+ frame.src=source.src;
 }
 
 function paOuvrirOeuvre(id) {
@@ -2347,10 +2405,7 @@ function paOuvrirOeuvre(id) {
 
 function paFermerOeuvre() {
  $("antModal").classList.remove("active");
- $("modalVideo").removeAttribute("src");
- $("modalVideo").hidden = true;
- $("paVideoFallback").hidden = true;
- $("paVideoFallback").removeAttribute("href");
+ paResetVideo();
  document.body.classList.remove("locked");
  PA.currentItem = null;
 
